@@ -3,6 +3,8 @@ import { DADOS } from '../sistemas/dados.js';
 import { derivados } from '../sistemas/atributos.js';
 import { carregar } from '../sistemas/save.js';
 import { musica, som } from '../motor/audio.js';
+import { nomeClasse, descClasse } from '../sistemas/racas.js';
+import { musicaDaRaca } from './Vitrine.js';
 
 const DESCR = {
   humano: 'Versáteis e equilibrados.', silvano: 'Ágeis e ligados à magia da mata.', umbral: 'Velozes, nascidos na penumbra.', gigante: 'Fortes e duros como rocha.', anao: 'Baixos, largos e teimosos como a montanha.', feral: 'Ágeis e ferozes, meio fera.',
@@ -16,6 +18,7 @@ export function mostrarMenu({ aoNovo, aoContinuar, aoEscolher }) {
   musica('menu');
 
   function inicio() {
+    musica('menu');
     aoEscolher?.(save?.ficha || f);
     tela.innerHTML = `<div class="capa"><h1>Ecos da Fronteira</h1><div class="lema">Duas facções, uma terra partida. Mire bem, desvie a tempo.</div>
       <div class="col">${save ? `<button class="bt" data-a="continuar">Continuar · ${esc(save.ficha.nome)}, nível ${save.ficha.nivel}</button>` : ''}
@@ -36,15 +39,17 @@ export function mostrarMenu({ aoNovo, aoContinuar, aoEscolher }) {
     const classes = DADOS.racas[f.raca].classes;
     if (!classes.includes(f.classe)) f.classe = classes[0];
     const d = derivados({ ...f, nivel: 1 }), p = d.primarios;
+    musica(musicaDaRaca(f.raca)); // cada raça tem seu tema na criação
     aoEscolher?.(f);
     const card = (grupo, id, titulo, txt) => `<div class="card ${f[grupo] === id ? 'sel' : ''}" data-g="${grupo}" data-v="${id}"><b>${titulo}</b>${txt}</div>`;
     const modos = Object.entries(DADOS.dificuldade).filter(([k]) => !k.startsWith('_'));
     tela.innerHTML = `<div class="caixa criar"><div class="titulo" style="font-size:22px">Novo personagem</div>
       <div style="margin-bottom:12px">Nome: <input id="nome" maxlength="16" value="${esc2(f.nome)}" placeholder="Seu nome"></div>
       <div class="titulo">Facção</div><div class="opcoes">${Object.entries(DADOS.faccoes).map(([k, v]) => card('faccao', k, v.nome, v.descricao)).join('')}</div>
-      <div class="titulo">Raça</div><div class="opcoes">${racas.map(r => card('raca', r, DADOS.racas[r].nome, DESCR[r])).join('')}</div>
-      <div class="titulo">Classe</div><div class="opcoes">${classes.map(c => card('classe', c, DADOS.classes[c].nome, DESCR[c])).join('')}</div>
-      <div class="titulo">Aparência</div><div class="opcoes">${card('aparencia', '', 'Clássica', 'Bonecos estilizados (KayKit).')}${DADOS.personagens.filter(p => !p.faccao || p.faccao === f.faccao).map(p => card('aparencia', p.id, p.nome, 'Personagem anime (VRoid).')).join('')}</div>
+      <div class="titulo">Raça</div><div class="opcoes">${racas.map(r => card('raca', r, DADOS.racas[r].nome, DADOS.racas[r].resumo)).join('')}</div>
+      <div class="lore" style="font-size:12.5px;font-style:italic;color:#e9dcc0;line-height:1.55;margin:6px 0 10px;padding:8px 10px;border-left:3px solid ${DADOS.faccoes[f.faccao].cor};background:rgba(0,0,0,.25)">${esc(DADOS.racas[f.raca].lore)}</div>
+      <div class="titulo">Classe</div><div class="opcoes">${classes.map(c => card('classe', c, nomeClasse({ raca: f.raca, classe: c }), descClasse(f.raca, c))).join('')}</div>
+      <div class="titulo">Aparência</div><div class="opcoes">${card('aparencia', '', 'Clássica', 'Visual próprio da raça e da classe.')}${DADOS.personagens.filter(p => !p.faccao || p.faccao === f.faccao).map(p => card('aparencia', p.id, p.nome, 'Personagem anime (VRoid).')).join('')}</div>
       <div class="titulo">Dificuldade</div><div class="opcoes">${modos.map(([k, v]) => card('modo', k, v.nome, `XP ${v.xpMult}x · ${v.pontosAtributo} pts/nível${v.morteDefinitiva ? ' · morte definitiva' : ''}`)).join('')}</div>
       <div class="prev">Nível 1: Vida ${d.vidaMax} · Mana ${d.manaMax} · Ataque ${d.ataque} (${d.tipoDano}, alcance ${d.alcance > 5 ? 'longo' : 'curto'}) · Defesa ${d.defesa} · Crítico ${(d.critico * 100).toFixed(1)}%<br>
         FOR ${p.FOR} · DES ${p.DES} · VIT ${p.VIT} · INT ${p.INT} · SAB ${p.SAB} · SOR ${p.SOR}</div>

@@ -1,10 +1,12 @@
 // HUD em HTML sobre o canvas: status (vida/mana/XP/buffs), alvo, minimapa, atalhos, dicas, avisos.
 import { DADOS } from '../sistemas/dados.js';
+import { nomeClasse } from '../sistemas/racas.js';
 import { xpNecessario } from '../sistemas/progressao.js';
 import { daClasse, rank, custoMana } from '../sistemas/habilidades.js';
 import { indiceDe } from '../sistemas/itens.js';
 import { patenteDe } from '../sistemas/guerra.js';
-import { ativas, progresso } from '../sistemas/missoes.js';
+import { ativas, progresso, txt } from '../sistemas/missoes.js';
+const npcNome = (f, id) => { for (const mp of Object.values(DADOS.mapas)) { const n = mp.npcs?.find(x => x.id === id); if (n) return ((f.faccao === 'pacto' && n.pacto?.nome) || n.nome).split(',')[0]; } return 'o NPC'; };
 import { horaJogo } from '../motor/tempo.js';
 
 export function criarHud(mundo) {
@@ -44,9 +46,9 @@ export function criarHud(mundo) {
   function atualizar() {
     const s = j.stats, need = xpNecessario(f.nivel);
     const hr = Math.floor(horaJogo()), mn = Math.floor((horaJogo() % 1) * 60);
-    $('#status .nome').textContent = `${f.nome}  ·  Nível ${f.nivel}`;
+    $('#status .nome').textContent = `${f.nome}  ·  Nível ${f.nivel}/${DADOS.dificuldade._curva.nivelMax}${f.nivel >= DADOS.dificuldade._curva.nivelMax ? ' (máximo)' : ''}`;
     $('#mapa .nome').textContent = `${mundo.mapa.nome} · ${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')}${mundo.clima === 'chuva' ? ' · chuva' : mundo.clima === 'nevoa' ? ' · névoa' : ''}`;
-    $('#status .sub').textContent = `${DADOS.racas[f.raca].nome} ${DADOS.classes[f.classe].nome}  ·  ${DADOS.faccoes[f.faccao].nome}  ·  ${patenteDe(f).nome}`;
+    $('#status .sub').textContent = `${DADOS.racas[f.raca].nome} ${nomeClasse(f)}  ·  ${DADOS.faccoes[f.faccao].nome}  ·  ${patenteDe(f).nome}`;
     set('#status .vida', j.vida / s.vidaMax, `${Math.round(j.vida)} / ${s.vidaMax}`);
     set('#status .mana', j.mana / s.manaMax, `${Math.round(j.mana)} / ${s.manaMax}`);
     set('#status .xp', f.xp / need, '');
@@ -75,7 +77,7 @@ export function criarHud(mundo) {
     $('#dica').textContent = mundo.dica() || '';
     const at = ativas(f), em = $('#missoes');
     em.style.display = at.length ? 'block' : 'none';
-    if (at.length) em.innerHTML = '<div style="color:var(--ouro);font-size:13px">Missões</div>' + at.map(m => { const p = progresso(f, m); return `<b>${m.nome}</b><span class="${p >= m.qtd ? 'ok' : ''}">${p >= m.qtd ? 'Concluída: volte ao NPC' : (m.tipo === 'coletar' ? 'Itens' : 'Abates') + ` ${p} / ${m.qtd}`}</span>`; }).join('');
+    if (at.length) em.innerHTML = '<div style="color:var(--ouro);font-size:13px">Missões</div>' + at.map(m => { const p = progresso(f, m); return `<b>${txt(f, m, 'nome')}</b><span class="${p >= m.qtd ? 'ok' : ''}">${m.tipo === 'falar' ? 'Fale com ' + npcNome(f, m.npc) : p >= m.qtd ? 'Concluída: volte a ' + npcNome(f, m.npc) : (m.tipo === 'coletar' ? 'Itens' : 'Abates') + ` ${p} / ${m.qtd}`}</span>`; }).join('');
     const g = mundo.placarGuerra?.();
     $('#guerra').style.display = g ? 'block' : 'none'; if (g) $('#guerra').innerHTML = g;
     // minimapa

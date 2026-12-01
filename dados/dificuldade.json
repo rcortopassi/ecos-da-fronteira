@@ -1,7 +1,43 @@
 {
-  "facil":   { "nome": "Fácil",   "xpMult": 1.5, "pontosAtributo": 5, "pontosHabilidade": 3, "perdaXpMorte": 0,    "danoRecebidoMult": 0.8,  "morteDefinitiva": false },
-  "normal":  { "nome": "Normal",  "xpMult": 1.0, "pontosAtributo": 5, "pontosHabilidade": 3, "perdaXpMorte": 0.02, "danoRecebidoMult": 1.0,  "morteDefinitiva": false },
-  "dificil": { "nome": "Difícil", "xpMult": 0.8, "pontosAtributo": 7, "pontosHabilidade": 4, "perdaXpMorte": 0.05, "danoRecebidoMult": 1.15, "morteDefinitiva": false },
-  "extremo": { "nome": "Extremo", "xpMult": 0.7, "pontosAtributo": 9, "pontosHabilidade": 5, "perdaXpMorte": 0.08, "danoRecebidoMult": 1.25, "morteDefinitiva": true },
-  "_curva": { "base": 100, "expoente": 1.6, "nivelMax": 60 }
+ "facil": {
+  "nome": "Fácil",
+  "xpMult": 1.5,
+  "pontosAtributo": 5,
+  "pontosHabilidade": 3,
+  "perdaXpMorte": 0,
+  "danoRecebidoMult": 0.8,
+  "morteDefinitiva": false
+ },
+ "normal": {
+  "nome": "Normal",
+  "xpMult": 1.0,
+  "pontosAtributo": 5,
+  "pontosHabilidade": 3,
+  "perdaXpMorte": 0.02,
+  "danoRecebidoMult": 1.0,
+  "morteDefinitiva": false
+ },
+ "dificil": {
+  "nome": "Difícil",
+  "xpMult": 0.8,
+  "pontosAtributo": 7,
+  "pontosHabilidade": 4,
+  "perdaXpMorte": 0.05,
+  "danoRecebidoMult": 1.15,
+  "morteDefinitiva": false
+ },
+ "extremo": {
+  "nome": "Extremo",
+  "xpMult": 0.7,
+  "pontosAtributo": 9,
+  "pontosHabilidade": 5,
+  "perdaXpMorte": 0.08,
+  "danoRecebidoMult": 1.25,
+  "morteDefinitiva": true
+ },
+ "_curva": {
+  "base": 100,
+  "expoente": 1.6,
+  "nivelMax": 20
+ }
 }

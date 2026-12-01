@@ -2,6 +2,7 @@
 // estiver dentro no impacto), projétil em linha reta para classes à distância (pode errar),
 // rolamento de esquiva com invulnerabilidade (Espaço). Também: atributos, XP, buffs, habilidades.
 import { alturaEm, naAgua, aguaEm } from '../motor/terreno.js';
+import { visualMx } from '../sistemas/racas.js';
 import { derivados } from '../sistemas/atributos.js';
 import { DADOS } from '../sistemas/dados.js';
 import { calcularGolpe, aplicarDano } from '../sistemas/combate.js';
@@ -39,11 +40,11 @@ export async function criarJogador(cena, sombras, camera, entrada, obstaculos, f
     const M = DADOS.modelos, cc = M.classes[ficha.classe], rc = M.racas[ficha.raca] || {};
     const cfg = { ...cc, escala: rc.escala, largura: rc.largura, tinta: rc.tinta || cc.tinta, capa: M.faccoes[ficha.faccao] };
     const vrm = ficha.aparencia && DADOS.personagens.find(p => p.id === ficha.aparencia);
-    const mx = !vrm && M.mixamo?.classes?.[ficha.classe];
+    const mx = !vrm && visualMx(ficha.raca, ficha.classe);
     let m = null;
-    if (mx) { try { m = await mundo.mixamo.instanciar({ ...mx, escala: rc.escala || 1, tinta: rc.tinta }, sombras); an = animador(m.anims, mx.anim); } catch (e) { console.warn('Mixamo indisponível, usando KayKit', e); m = null; } }
+    if (mx) { try { m = await mundo.mixamo.instanciar(mx, sombras); an = animador(m.anims, mx.anim); } catch (e) { console.warn('Mixamo indisponível, usando KayKit', e); m = null; } }
     if (!m) m = vrm ? await instanciarVrm(cena, vrm.url, sombras, USADAS, { escala: 1.08 * (rc.escala || 1) }) : await mundo.modelos.instanciar(cfg, sombras);
-    m.pivo.parent = pivo; j.modelo = m.pivo; modeloInst = m; j.sinalNado = m.versao === 0 ? -1 : 1;
+    m.pivo.parent = pivo; j.modelo = m.pivo; modeloInst = m; j.sinalNado = m.mixamo ? 0 : m.versao === 0 ? -1 : 1; // Mixamo: a animação de nado já deita o corpo
     // armas nativas do modelo saem; a arma desenhada passa a seguir o item equipado
     const naoArma = new Set([...M._capas, ...M._chapeus]);
     nativas = m.malhas.filter(x => M._extras.some(e => x.name.endsWith(e) && !naoArma.has(e)) && x.isEnabled());
@@ -223,7 +224,9 @@ export async function criarJogador(cena, sombras, camera, entrada, obstaculos, f
     nova.x = Math.max(-lim, Math.min(lim, nova.x)); nova.z = Math.max(-lim, Math.min(lim, nova.z));
     // encostas íngremes bloqueiam (penhascos, montanhas); tenta deslizar por um eixo
     const y0 = alturaEm(pivo.position.x, pivo.position.z), sobe = (x, z) => alturaEm(x, z) - y0 > 0.05 + Math.hypot(x - pivo.position.x, z - pivo.position.z) * 1.6;
-    if (sobe(nova.x, nova.z)) { if (!sobe(nova.x, pivo.position.z)) nova.z = pivo.position.z; else if (!sobe(pivo.position.x, nova.z)) nova.x = pivo.position.x; else return; }
+    // na água: qualquer margem até ~1,3 m acima do nível dá para escalar (sair do rio)
+    const ag = aguaEm(pivo.position.x, pivo.position.z), saida = ag && alturaEm(nova.x, nova.z) <= ag.nivel + 1.3;
+    if (!saida && sobe(nova.x, nova.z)) { if (!sobe(nova.x, pivo.position.z)) nova.z = pivo.position.z; else if (!sobe(pivo.position.x, nova.z)) nova.x = pivo.position.x; else return; }
     pivo.position.x = nova.x; pivo.position.z = nova.z;
   };
 
@@ -276,7 +279,7 @@ export async function criarJogador(cena, sombras, camera, entrada, obstaculos, f
       pivo.position.y = alturaEm(pivo.position.x, pivo.position.z);
       inclinacao += (0 - inclinacao) * Math.min(1, dt * 6);
     }
-    if (j.modelo) { j.modelo.rotation.x = inclinacao * (j.sinalNado || 1); j.modelo.position.y = j.nadando ? inclinacao * 0.55 : j.montado ? 0.95 : 0; }
+    if (j.modelo) { j.modelo.rotation.x = inclinacao * (j.sinalNado ?? 1); j.modelo.position.y = j.nadando ? (j.sinalNado ? inclinacao * 0.55 : 0.25) : j.montado ? 0.95 : 0; }
     camera.target.copyFrom(pivo.position).addInPlace(new BABYLON.Vector3(0, 1.4, 0));
   });
   j.virarImediato = virarImediato;

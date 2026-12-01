@@ -4,12 +4,15 @@ import { DADOS } from './dados.js';
 import { adicionar, item } from './itens.js';
 
 const lista = () => DADOS.missoes;
+// texto conforme a facção (no Pacto a história é contada do outro lado)
+export const txt = (f, m, campo) => (f.faccao === 'pacto' && m.pacto?.[campo]) || m[campo];
 export const missao = id => lista().find(m => m.id === id);
 const est = (f, id) => f.missoes?.[id];
 const contar = (f, id) => f.inventario.reduce((t, s) => t + (s?.id === id ? s.qtd : 0), 0);
 
 export function progresso(f, m) {
   const e = est(f, m.id); if (!e) return 0;
+  if (m.tipo === 'falar') return m.qtd; // capítulo de conversa: pronto ao aceitar
   return m.tipo === 'coletar' ? Math.min(m.qtd, contar(f, m.item)) : Math.min(m.qtd, e.prog || 0);
 }
 export const pronta = (f, m) => est(f, m.id)?.estado === 'ativa' && progresso(f, m) >= m.qtd;
@@ -52,5 +55,5 @@ export function entregar(f, id, darXp) {
   f.moedas += m.recompensa.moedas || 0;
   for (const [iid, q] of m.recompensa.itens || []) adicionar(f, iid, q);
   darXp(m.recompensa.xp || 0);
-  return { ok: true, texto: `+${m.recompensa.xp} XP${m.recompensa.moedas ? `, +${m.recompensa.moedas} moedas` : ''}${(m.recompensa.itens || []).map(([iid, q]) => `, ${q > 1 ? q + 'x ' : ''}${item(iid).nome}`).join('')}` };
+  return { ok: true, conclusao: txt(f, m, 'conclusao'), fim: !!m.fim, titulo: txt(f, m, 'nome'), texto: `+${m.recompensa.xp} XP${m.recompensa.moedas ? `, +${m.recompensa.moedas} moedas` : ''}${(m.recompensa.itens || []).map(([iid, q]) => `, ${q > 1 ? q + 'x ' : ''}${item(iid).nome}`).join('')}` };
 }

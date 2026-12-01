@@ -14,30 +14,89 @@
    "lutador",
    "guardiao",
    "arqueiro",
-   "curandeiro",
-   "runico"
-  ]
+   "curandeiro"
+  ],
+  "nomes": {
+   "lutador": "Espadachim",
+   "guardiao": "Escudeiro",
+   "arqueiro": "Batedor",
+   "curandeiro": "Sacerdote"
+  },
+  "descricoes": {
+   "lutador": "Espada e coragem, dano alto de perto.",
+   "guardiao": "Escudo da Aurora: aguenta e protege.",
+   "arqueiro": "Flechas certeiras de longe.",
+   "curandeiro": "Cura a si e castiga com luz."
+  },
+  "resumo": "Teimosos e leais, reconstroem o que a guerra derruba.",
+  "lore": "Os Humanos de Alvorada viviam no coração do antigo Reino de Valtera, unido por um só rei. Quando o conselho traiu esse rei e a terra se partiu na Fenda, foram eles que ergueram as primeiras muralhas da Aurora. Não têm a magia dos elfos nem a força dos nodor, mas nunca abandonam um companheiro caído."
  },
- "silvano": {
-  "nome": "Silvano",
+ "elfo": {
+  "nome": "Elfo",
   "faccao": "aurora",
   "base": {
    "FOR": 8,
    "DES": 12,
-   "VIT": 8,
+   "VIT": 9,
    "INT": 12,
    "SAB": 11,
-   "SOR": 9
+   "SOR": 8
   },
   "classes": [
-   "furtivo",
+   "lutador",
+   "guardiao",
    "arqueiro",
-   "mago",
    "curandeiro"
-  ]
+  ],
+  "nomes": {
+   "lutador": "Dançarino de Lâminas",
+   "guardiao": "Sentinela de Raiz",
+   "arqueiro": "Arqueiro Lunar",
+   "curandeiro": "Oráculo da Seiva"
+  },
+  "descricoes": {
+   "lutador": "Golpes rápidos em giros de duas lâminas.",
+   "guardiao": "Casca viva: segura a linha da floresta.",
+   "arqueiro": "Atira sob a luz da lua, sem errar.",
+   "curandeiro": "A seiva das árvores fecha qualquer ferida."
+  },
+  "resumo": "Antigos guardiões das matas, ligados à lua e à seiva.",
+  "lore": "Os Elfos de Lunária dormiam sob as árvores-mãe quando a Fenda rasgou o chão e matou metade das florestas. Juntaram-se à Aurora por dívida antiga: foi um rei humano quem os salvou do primeiro incêndio. Vivem séculos, e cada um carrega o nome de uma árvore que perdeu."
  },
- "umbral": {
-  "nome": "Umbral",
+ "nodor": {
+  "nome": "Nodor",
+  "faccao": "pacto",
+  "base": {
+   "FOR": 13,
+   "DES": 8,
+   "VIT": 13,
+   "INT": 8,
+   "SAB": 8,
+   "SOR": 10
+  },
+  "classes": [
+   "carrasco",
+   "runico",
+   "furtivo",
+   "mago"
+  ],
+  "nomes": {
+   "carrasco": "Carrasco",
+   "runico": "Forjador de Runas",
+   "furtivo": "Rastejador",
+   "mago": "Xamã de Brasa"
+  },
+  "descricoes": {
+   "carrasco": "Machado pesado e fúria: quanto mais apanha, mais bate.",
+   "runico": "Martela runas de fogo no próprio aço.",
+   "furtivo": "Emboscadas nas sombras das minas.",
+   "mago": "Invoca brasa e cinza contra o inimigo."
+  },
+  "resumo": "Brutos das minas de cinza, forjados no calor da Fenda.",
+  "lore": "Os Nodor eram mineiros escravizados pelo conselho de Valtera, presos nas profundezas quando a Fenda se abriu. O calor do abismo endureceu sua pele e seu coração. Saíram das cinzas jurando que nunca mais obedeceriam a ninguém, e hoje servem ao Pacto porque o Pacto lhes prometeu a terra dos que os enterraram."
+ },
+ "veil": {
+  "nome": "Veil",
   "faccao": "pacto",
   "base": {
    "FOR": 9,
@@ -48,65 +107,24 @@
    "SOR": 10
   },
   "classes": [
-   "furtivo",
-   "arqueiro",
-   "mago",
-   "curandeiro",
-   "runico"
-  ]
- },
- "gigante": {
-  "nome": "Gigante de Pedra",
-  "faccao": "pacto",
-  "base": {
-   "FOR": 13,
-   "DES": 8,
-   "VIT": 13,
-   "INT": 7,
-   "SAB": 9,
-   "SOR": 10
-  },
-  "classes": [
-   "lutador",
-   "guardiao",
-   "arqueiro",
-   "curandeiro"
-  ]
- },
- "anao": {
-  "nome": "Anão das Rochas",
-  "faccao": "aurora",
-  "base": {
-   "FOR": 12,
-   "DES": 8,
-   "VIT": 13,
-   "INT": 8,
-   "SAB": 10,
-   "SOR": 9
-  },
-  "classes": [
-   "lutador",
-   "guardiao",
+   "carrasco",
    "runico",
-   "curandeiro"
-  ]
- },
- "feral": {
-  "nome": "Feral",
-  "faccao": "pacto",
-  "base": {
-   "FOR": 11,
-   "DES": 12,
-   "VIT": 10,
-   "INT": 7,
-   "SAB": 9,
-   "SOR": 11
-  },
-  "classes": [
-   "lutador",
    "furtivo",
-   "arqueiro",
-   "runico"
-  ]
+   "mago"
+  ],
+  "nomes": {
+   "carrasco": "Ceifador do Véu",
+   "runico": "Duelista Rúnico",
+   "furtivo": "Lâmina Silenciosa",
+   "mago": "Arcanista do Véu"
+  },
+  "descricoes": {
+   "carrasco": "Foice e sangue: rouba vida a cada golpe.",
+   "runico": "Esgrima elegante movida a runas escuras.",
+   "furtivo": "Some no véu e reaparece pelas costas.",
+   "mago": "Domina gelo e fogo arrancados do outro lado."
+  },
+  "resumo": "Nobres que atravessaram o véu da morte e voltaram diferentes.",
+  "lore": "Os Veil foram a corte de Valtera. Quando o reino caiu, os nobres tentaram fugir da morte atravessando o véu entre os mundos. Voltaram pálidos, belos e frios, com memórias que não são suas. Lideram o Pacto com elegância e crueldade, e escondem que alguns deles foram os traidores do rei."
  }
 }

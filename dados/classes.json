@@ -134,5 +134,25 @@
    "duas_maos",
    "espada"
   ]
+ },
+ "carrasco": {
+  "nome": "Carrasco",
+  "papel": "dano bruto e roubo de vida",
+  "alcance": 2.4,
+  "tipoDano": "fisico",
+  "atributoAtaque": "FOR",
+  "bonus": {
+   "FOR": 5,
+   "VIT": 1
+  },
+  "porNivel": {
+   "vida": 15,
+   "mana": 2
+  },
+  "armas": [
+   "machado",
+   "duas_maos",
+   "espada"
+  ]
  }
 }

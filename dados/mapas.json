@@ -150,7 +150,10 @@
      "montante_ferro",
      "pocao_vida_maior"
     ],
-    "criacao": "alquimia"
+    "criacao": "alquimia",
+    "pacto": {
+     "nome": "Brena, a Contrabandista"
+    }
    },
    {
     "id": "ferreiro",
@@ -164,7 +167,10 @@
     ],
     "fala": "Traga sua arma e Pedras Lúmen. O fogo não perdoa, mas recompensa.",
     "acao": "refino",
-    "criacao": "forja"
+    "criacao": "forja",
+    "pacto": {
+     "nome": "Tórin, o Forjador de Correntes"
+    }
    },
    {
     "id": "capita",
@@ -177,7 +183,11 @@
      0.7
     ],
     "fala": "Os Campos do Vento ficam ao sul. No Bosque Sombrio, a leste dos campos, dorme o Golem de Musgo. E na Fronteira Partida as duas facções se enfrentam sem trégua: cada inimigo abatido lá conta para a sua patente.",
-    "acao": "patente"
+    "acao": "patente",
+    "pacto": {
+     "nome": "Comandante Vasska",
+     "fala": "O Pacto não alimenta covardes. Os campos ao sul estão cheios de presas, e a Fronteira está cheia de inimigos da Aurora. Traga sangue, e você terá lugar à minha mesa."
+    }
    },
    {
     "id": "sabio",
@@ -189,7 +199,11 @@
      0.45,
      0.35
     ],
-    "fala": "As matas guardam segredos antigos. Traga-me provas, e eu lhe ensino o que valem."
+    "fala": "As matas guardam segredos antigos. Traga-me provas, e eu lhe ensino o que valem.",
+    "pacto": {
+     "nome": "Morvel, o Vidente",
+     "fala": "Vejo cinzas no seu futuro, e uma coroa partida. Faça o que eu peço, e talvez ela seja sua."
+    }
    },
    {
     "id": "cavalarica",
@@ -206,7 +220,26 @@
      "apito_corcel",
      "apito_corcel_branco",
      "filhote_raposa"
-    ]
+    ],
+    "pacto": {
+     "nome": "Dorin, o Domador"
+    }
+   },
+   {
+    "id": "lira",
+    "nome": "Lira, a Batedora",
+    "x": 5,
+    "z": 18,
+    "cor": [
+     0.7,
+     0.35,
+     0.3
+    ],
+    "fala": "Você de novo? Ainda bem. Tenho a sensação de que, quando você está por perto, as coisas dão certo.",
+    "pacto": {
+     "nome": "Sael, a Desertora",
+     "fala": "Não me olhe assim. Fugi da Aurora, e o Pacto me aceitou. Eu e você somos iguais: ninguém confia na gente."
+    }
    }
   ],
   "portais": [

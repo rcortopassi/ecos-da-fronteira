@@ -283,5 +283,46 @@
   "descricao": "Escudo de runas: defesa, resistência e ataque."
  },
  "_rankMax": 5,
- "_manaPorRank": 0.15
+ "_manaPorRank": 0.15,
+ "machadada": {
+  "classe": "carrasco",
+  "nome": "Machadada",
+  "tipo": "dano",
+  "mult": 2.0,
+  "multPorRank": 0.16,
+  "mana": 12,
+  "recarga": 7,
+  "nivelMin": 1,
+  "descricao": "Um golpe que racha escudos."
+ },
+ "redemoinho_sangue": {
+  "classe": "carrasco",
+  "nome": "Redemoinho de Sangue",
+  "tipo": "dano",
+  "proprio": true,
+  "area": 3.8,
+  "mult": 1.0,
+  "multPorRank": 0.1,
+  "efeito": {
+   "lento": 2
+  },
+  "mana": 20,
+  "recarga": 11,
+  "nivelMin": 2,
+  "descricao": "Gira o machado ferindo e atrasando todos ao redor."
+ },
+ "sede_sangue": {
+  "classe": "carrasco",
+  "nome": "Sede de Sangue",
+  "tipo": "buff",
+  "buff": {
+   "ataque": 0.25
+  },
+  "buffPorRank": 0.05,
+  "duracao": 12,
+  "mana": 15,
+  "recarga": 28,
+  "nivelMin": 3,
+  "descricao": "Entra em fúria e bate muito mais forte."
+ }
 }

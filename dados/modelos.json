@@ -159,51 +159,51 @@
     ],
     "habilidade": "2H_Melee_Attack_Spinning"
    }
+  },
+  "carrasco": {
+   "arquivo": "Barbarian.glb",
+   "mostrar": [
+    "2H_Axe",
+    "Barbarian_Hat",
+    "Barbarian_Cape"
+   ],
+   "anim": {
+    "parado": "2H_Melee_Idle",
+    "ataque": [
+     "2H_Melee_Attack_Chop",
+     "2H_Melee_Attack_Slice"
+    ],
+    "habilidade": "2H_Melee_Attack_Spin"
+   }
   }
  },
  "racas": {
   "humano": {
    "escala": 1.0
   },
-  "silvano": {
-   "escala": 0.97,
+  "elfo": {
+   "escala": 1.04,
    "tinta": [
-    0.95,
+    0.92,
     1.05,
     0.95
    ]
   },
-  "umbral": {
+  "nodor": {
+   "escala": 1.12,
+   "largura": 1.12,
+   "tinta": [
+    0.95,
+    0.85,
+    0.78
+   ]
+  },
+  "veil": {
    "escala": 1.0,
    "tinta": [
-    0.78,
-    0.74,
-    0.92
-   ]
-  },
-  "gigante": {
-   "escala": 1.17,
-   "tinta": [
-    0.92,
-    0.88,
-    0.85
-   ]
-  },
-  "anao": {
-   "escala": 0.86,
-   "largura": 1.18,
-   "tinta": [
-    1.05,
-    0.95,
-    0.88
-   ]
-  },
-  "feral": {
-   "escala": 1.03,
-   "tinta": [
-    0.95,
     0.82,
-    0.7
+    0.8,
+    0.95
    ]
   }
  },
@@ -651,6 +651,27 @@
      "habilidade": "magia_area",
      "especial": "giro"
     }
+   },
+   "carrasco": {
+    "personagem": "brute",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "mut_idle",
+     "andar": "ss_walk",
+     "correr": "mut_correr",
+     "ataque": [
+      "mut_ataque",
+      "gs_slash"
+     ],
+     "habilidade": "giro",
+     "especial": "giro"
+    }
    }
   },
   "npcs": {
@@ -716,6 +737,26 @@
    },
    "sabio": {
     "personagem": "feiticeira",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "respirar",
+     "andar": "andar",
+     "correr": "correr"
+    }
+   },
+   "lira": {
+    "personagem": "arqueira",
+    "tinta": [
+     1.05,
+     0.95,
+     0.9
+    ],
     "anim": {
      "esquiva": "rolar",
      "golpe": "impacto",
@@ -945,6 +986,416 @@
       "mut_ataque"
      ],
      "especial": "mut_ataque"
+    }
+   }
+  },
+  "racas": {
+   "humano": {
+    "lutador": {
+     "personagem": "cavaleiro",
+     "escala": 1,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "ss_idle",
+      "andar": "ss_walk",
+      "correr": "ss_run",
+      "ataque": [
+       "gs_slash",
+       "ss_slash"
+      ],
+      "habilidade": "giro",
+      "especial": "giro"
+     }
+    },
+    "guardiao": {
+     "personagem": "paladino",
+     "escala": 1,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "ss_idle",
+      "andar": "ss_walk",
+      "correr": "ss_run",
+      "ataque": [
+       "ss_slash",
+       "ss_attack"
+      ],
+      "habilidade": "ss_attack",
+      "especial": "giro"
+     },
+     "armaPropria": true
+    },
+    "arqueiro": {
+     "personagem": "arqueira",
+     "escala": 1,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "arco_mirar",
+      "andar": "ss_walk",
+      "correr": "ss_run",
+      "ataque": [
+       "arco_tiro"
+      ],
+      "habilidade": "arco_tiro"
+     },
+     "armaPropria": true
+    },
+    "curandeiro": {
+     "personagem": "feiticeira",
+     "escala": 1,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "ss_idle",
+      "andar": "ss_walk",
+      "correr": "ss_run",
+      "ataque": [
+       "magia1"
+      ],
+      "habilidade": "cura"
+     }
+    }
+   },
+   "elfo": {
+    "lutador": {
+     "personagem": "heraklios",
+     "escala": 1.03,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "respirar",
+      "andar": "andar",
+      "correr": "correr",
+      "ataque": [
+       "ss_slash",
+       "giro"
+      ],
+      "habilidade": "giro",
+      "especial": "giro"
+     },
+     "tinta": [
+      0.9,
+      1.05,
+      0.92
+     ]
+    },
+    "guardiao": {
+     "personagem": "guarda1",
+     "escala": 1.05,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "respirar",
+      "andar": "andar",
+      "correr": "correr",
+      "ataque": [
+       "ss_slash",
+       "ss_attack"
+      ],
+      "habilidade": "ss_attack",
+      "especial": "giro"
+     },
+     "tinta": [
+      0.85,
+      1.08,
+      0.9
+     ]
+    },
+    "arqueiro": {
+     "personagem": "arqueira",
+     "escala": 1.06,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "arco_mirar",
+      "andar": "andar",
+      "correr": "correr",
+      "ataque": [
+       "arco_tiro"
+      ],
+      "habilidade": "arco_tiro"
+     },
+     "tinta": [
+      0.85,
+      1.0,
+      1.1
+     ],
+     "armaPropria": true
+    },
+    "curandeiro": {
+     "personagem": "camponesa",
+     "escala": 1.04,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "respirar",
+      "andar": "andar",
+      "correr": "correr",
+      "ataque": [
+       "magia1"
+      ],
+      "habilidade": "cura"
+     },
+     "tinta": [
+      0.95,
+      1.08,
+      1.0
+     ]
+    }
+   },
+   "nodor": {
+    "carrasco": {
+     "personagem": "brute",
+     "escala": 1.1,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "mut_idle",
+      "andar": "ss_walk",
+      "correr": "mut_correr",
+      "ataque": [
+       "mut_ataque",
+       "gs_slash"
+      ],
+      "habilidade": "giro",
+      "especial": "giro"
+     },
+     "tinta": [
+      1.05,
+      0.9,
+      0.8
+     ]
+    },
+    "runico": {
+     "personagem": "warrok",
+     "escala": 1.0,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "mut_idle",
+      "andar": "ss_walk",
+      "correr": "mut_correr",
+      "ataque": [
+       "mut_ataque",
+       "gs_slash"
+      ],
+      "habilidade": "magia_area",
+      "especial": "giro"
+     },
+     "tinta": [
+      1.0,
+      0.85,
+      0.75
+     ]
+    },
+    "furtivo": {
+     "personagem": "guarda2",
+     "escala": 1.02,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "mut_idle",
+      "andar": "ss_walk",
+      "correr": "mut_correr",
+      "ataque": [
+       "mut_ataque",
+       "ss_attack"
+      ],
+      "habilidade": "giro"
+     },
+     "tinta": [
+      0.8,
+      0.7,
+      0.65
+     ]
+    },
+    "mago": {
+     "personagem": "mago",
+     "escala": 1.05,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "mut_idle",
+      "andar": "ss_walk",
+      "correr": "mut_correr",
+      "ataque": [
+       "magia1"
+      ],
+      "habilidade": "magia_area"
+     },
+     "tinta": [
+      1.12,
+      0.85,
+      0.72
+     ]
+    }
+   },
+   "veil": {
+    "carrasco": {
+     "personagem": "vampiro",
+     "escala": 1.0,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "respirar",
+      "andar": "ss_walk",
+      "correr": "ss_run",
+      "ataque": [
+       "gs_slash",
+       "ss_slash"
+      ],
+      "habilidade": "giro",
+      "especial": "giro"
+     },
+     "tinta": [
+      0.85,
+      0.8,
+      1.0
+     ]
+    },
+    "runico": {
+     "personagem": "runico",
+     "escala": 1.0,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "respirar",
+      "andar": "ss_walk",
+      "correr": "ss_run",
+      "ataque": [
+       "gs_slash"
+      ],
+      "habilidade": "magia_area",
+      "especial": "giro"
+     },
+     "tinta": [
+      0.85,
+      0.82,
+      1.05
+     ]
+    },
+    "furtivo": {
+     "personagem": "ninja",
+     "escala": 1.0,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "ss_idle",
+      "andar": "ss_walk",
+      "correr": "ss_run",
+      "ataque": [
+       "ss_slash",
+       "ss_attack"
+      ],
+      "habilidade": "giro"
+     },
+     "tinta": [
+      0.8,
+      0.78,
+      0.95
+     ]
+    },
+    "mago": {
+     "personagem": "nightshade",
+     "escala": 1.0,
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "respirar",
+      "andar": "ss_walk",
+      "correr": "ss_run",
+      "ataque": [
+       "magia1"
+      ],
+      "habilidade": "magia_area"
+     },
+     "tinta": [
+      0.9,
+      0.85,
+      1.05
+     ]
     }
    }
   }

@@ -4,19 +4,19 @@
   "cor": "#e8c45a",
   "racas": [
    "humano",
-   "silvano",
-   "anao"
+   "elfo"
   ],
-  "descricao": "Guardiões da luz antiga, organizados em ordens e votos."
+  "descricao": "O lado da luz. Juram proteger os fracos e reerguer o reino partido.",
+  "alinhamento": "bem"
  },
  "pacto": {
   "nome": "Pacto Cinzento",
   "cor": "#7d5ba6",
   "racas": [
-   "umbral",
-   "gigante",
-   "feral"
+   "nodor",
+   "veil"
   ],
-  "descricao": "Clãs unidos pela sobrevivência nas terras de cinza."
+  "descricao": "O lado da sombra. Acreditam que só o forte merece a terra e tomam o que querem.",
+  "alinhamento": "mal"
  }
 }

@@ -161,7 +161,8 @@ export async function criarMundo(engine, canvas, estado, nav) {
   }
 
   // NPCs (modelo KayKit quando houver; marcador ! ou ? de missão)
-  for (const n of M.npcs || []) {
+  for (const n0 of M.npcs || []) {
+    const n = ficha.faccao === 'pacto' && n0.pacto ? { ...n0, ...n0.pacto } : n0; // no Pacto, a vila é um acampamento de outro lado
     const no = new BABYLON.TransformNode('npc', cena);
     no.position.set(n.x, alturaEm(n.x, n.z), n.z); no.rotation.y = Math.atan2(-n.x, -n.z + 6);
     const cfg = DADOS.modelos.npcs[n.id], mxn = DADOS.modelos.mixamo?.npcs?.[n.id];

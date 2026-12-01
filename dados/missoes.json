@@ -1,5 +1,208 @@
 [
  {
+  "id": "h1_cinzas",
+  "historia": 1,
+  "npc": "capita",
+  "nome": "Capítulo 1: Cinzas na Estrada",
+  "nivel": 1,
+  "tipo": "falar",
+  "texto": "Você chega a Alvorada carregando o corpo do seu mestre, Corvin, morto por saqueadores na estrada. A Capitã Ilsa reconhece o broche dele: Corvin foi o último cavaleiro do velho rei. \"Ele morreu protegendo você. Agora a sua vida é dívida com a Aurora.\"",
+  "conclusao": "Ilsa enterra Corvin sob o carvalho da vila. \"Os saqueadores levaram algo dele, um selo de cera com uma coroa partida. Descubra quem paga essa gente. E fique vivo: Corvin não morreu para nada.\"",
+  "pacto": {
+   "nome": "Capítulo 1: Sangue na Estrada",
+   "texto": "Você chega ao acampamento do Pacto arrastando o corpo do seu mestre, Corvin, morto por uma patrulha da Aurora. A Comandante Vasska ri: \"Um velho a menos. Mas você parece útil. Quer vingança? Aqui ela tem preço.\"",
+   "conclusao": "Vasska joga o corpo de Corvin na vala comum. \"Ele tinha um selo com uma coroa partida. Gente importante paga por esse selo. Descubra quem, e cobre caro.\""
+  },
+  "recompensa": {
+   "xp": 80,
+   "moedas": 20
+  },
+  "qtd": 1
+ },
+ {
+  "id": "h2_errantes",
+  "historia": 2,
+  "npc": "capita",
+  "nome": "Capítulo 2: O Rastro dos Errantes",
+  "nivel": 3,
+  "tipo": "matar",
+  "texto": "Os saqueadores que mataram Corvin acampam nos Campos do Vento. Cace 6 deles e procure quem os paga.",
+  "conclusao": "No bolso do líder havia uma carta lacrada com a coroa partida: \"Pagamento pelo velho. O resto quando o coração do bosque for meu.\" Ilsa empalidece. \"Esse selo era do antigo conselho do rei. Eles deviam estar mortos há cem anos.\"",
+  "pacto": {
+   "nome": "Capítulo 2: Os Errantes",
+   "texto": "Os saqueadores dos Campos do Vento são ladrões que nem o Pacto controla. Elimine 6 deles e tome o que carregam.",
+   "conclusao": "Você encontra uma carta com o selo da coroa partida: \"Pagamento pelo velho.\" Alguém mandou matar Corvin, e não foi a Aurora. Vasska sorri: \"Então a sua vingança tem outro dono.\""
+  },
+  "recompensa": {
+   "xp": 260,
+   "moedas": 60
+  },
+  "alvo": [
+   "saqueador"
+  ],
+  "qtd": 6,
+  "requer": "h1_cinzas"
+ },
+ {
+  "id": "h3_batedora",
+  "historia": 3,
+  "npc": "lira",
+  "nome": "Capítulo 3: A Batedora",
+  "nivel": 3,
+  "tipo": "falar",
+  "texto": "Ilsa manda você falar com Lira, a batedora que conhece cada trilha da Fronteira. Ela perdeu o irmão na guerra e não confia em ninguém.",
+  "conclusao": "Lira examina a carta por muito tempo. \"Meu irmão Teo morreu na Fronteira levando uma carta igual a esta. Disseram que foi o Pacto. Agora não sei mais.\" Pela primeira vez ela sorri para você. \"Parece que temos o mesmo inimigo.\"",
+  "pacto": {
+   "nome": "Capítulo 3: A Desertora",
+   "texto": "Vasska manda você até Sael, uma desertora da Aurora que conhece as trilhas da Fronteira. Ela fugiu depois que o irmão morreu.",
+   "conclusao": "Sael reconhece o selo. \"Meu irmão Teo carregava uma carta assim quando morreu. A Aurora me disse que foi o Pacto. Eu fugi para cá para me vingar.\" Ela segura sua mão um instante a mais. \"E se nós dois estivermos sendo usados?\""
+  },
+  "recompensa": {
+   "xp": 120,
+   "moedas": 30
+  },
+  "qtd": 1,
+  "requer": "h2_errantes"
+ },
+ {
+  "id": "h4_fronteira",
+  "historia": 4,
+  "npc": "lira",
+  "nome": "Capítulo 4: Sangue na Fronteira",
+  "nivel": 4,
+  "tipo": "abates",
+  "texto": "Lira quer voltar ao lugar onde Teo caiu, no meio da Fronteira Partida. Derrote 6 soldados inimigos para abrir caminho.",
+  "conclusao": "No lugar onde Teo morreu, Lira encontra o broche dele, ainda com o selo da coroa partida no verso. \"Não foi o Pacto. Foi alguém do nosso lado.\" Ela chora no seu ombro, e quando para, não solta mais a sua mão.",
+  "pacto": {
+   "nome": "Capítulo 4: Sangue na Fronteira",
+   "texto": "Sael quer ver o lugar onde Teo caiu. Derrote 6 soldados da Aurora para abrir caminho.",
+   "conclusao": "Sael acha o broche de Teo com o selo da coroa partida. \"Não foi a Aurora nem o Pacto. Foi quem paga os dois.\" Ela te beija sem aviso. \"Não me deixe sozinha nisso.\""
+  },
+  "recompensa": {
+   "xp": 420,
+   "moedas": 90
+  },
+  "qtd": 6,
+  "requer": "h3_batedora"
+ },
+ {
+  "id": "h5_coracao",
+  "historia": 5,
+  "npc": "sabio",
+  "nome": "Capítulo 5: O Pedido do Sábio",
+  "nivel": 7,
+  "tipo": "matar",
+  "texto": "Aldren, o Sábio, diz que o Golem de Musgo, no Bosque Sombrio, enlouqueceu. \"Traga o coração dele antes que destrua a vila. Confie em mim.\"",
+  "conclusao": "Você entrega o coração de musgo, que ainda pulsa. Aldren o guarda depressa demais. \"Excelente. Agora a Aurora estará segura.\" Lira, atrás de você, não tira os olhos dele.",
+  "pacto": {
+   "nome": "Capítulo 5: O Pedido do Vidente",
+   "texto": "Morvel, o Vidente, quer o coração do Golem de Musgo do Bosque Sombrio. \"Com ele, o Pacto vencerá a guerra. E você terá a coroa que eu vi.\"",
+   "conclusao": "Morvel segura o coração pulsante e ri baixo. \"Você não faz ideia do que acabou de me dar.\" Sael aperta o seu braço: \"Eu não gosto desse velho.\""
+  },
+  "recompensa": {
+   "xp": 700,
+   "moedas": 150
+  },
+  "alvo": [
+   "golem_musgo"
+  ],
+  "qtd": 1,
+  "requer": "h4_fronteira"
+ },
+ {
+  "id": "h6_traicao",
+  "historia": 6,
+  "npc": "lira",
+  "nome": "Capítulo 6: A Verdade de Lira",
+  "nivel": 8,
+  "tipo": "falar",
+  "texto": "Lira está esperando por você, pálida. Ela invadiu a torre de Aldren enquanto vocês conversavam.",
+  "conclusao": "Lira mostra o anel de Aldren: a coroa partida. \"Ele era do conselho que traiu o rei Varnath há cem anos. Ele pagou os saqueadores que mataram Corvin e mandou matar Teo. Agora fugiu para as Ruínas de Cinza com o coração do bosque para acordar Varnath e controlar o exército dos mortos.\" Ela pega o arco. \"Eu vou atrás dele. Com você ou sem você.\"",
+  "pacto": {
+   "nome": "Capítulo 6: A Verdade de Sael",
+   "texto": "Sael está esperando por você, com sangue na manga. Ela invadiu a tenda de Morvel.",
+   "conclusao": "Sael mostra o anel de Morvel: a coroa partida. \"Morvel e Aldren, o sábio da Aurora, são a mesma pessoa. Ele joga as duas facções uma contra a outra há cem anos. Mandou matar Corvin e Teo. Agora levou o coração para as Ruínas de Cinza para acordar o rei morto.\" Ela sorri torto. \"Vamos tirar dele tudo o que ele tirou da gente.\""
+  },
+  "recompensa": {
+   "xp": 300,
+   "moedas": 60
+  },
+  "qtd": 1,
+  "requer": "h5_coracao"
+ },
+ {
+  "id": "h7_ossos",
+  "historia": 7,
+  "npc": "capita",
+  "nome": "Capítulo 7: Ossos e Juramentos",
+  "nivel": 9,
+  "tipo": "matar",
+  "texto": "Lira partiu sozinha antes do amanhecer. Ilsa recebeu notícia: ela foi capturada nas Ruínas de Cinza. Derrube 10 mortos-vivos e abra caminho até ela.",
+  "conclusao": "Você encontra Lira acorrentada, ferida mas viva. \"Eu sabia que você vinha\", ela sussurra. Do fundo das ruínas, um sino toca sozinho: Varnath despertou.",
+  "pacto": {
+   "nome": "Capítulo 7: Ossos e Juramentos",
+   "texto": "Sael foi sozinha às ruínas e não voltou. Vasska dá de ombros: \"Problema seu.\" Derrube 10 mortos-vivos e vá buscá-la.",
+   "conclusao": "Sael está acorrentada, mas ainda provoca: \"Demorou.\" Você a solta. Do fundo das ruínas, um sino toca sozinho: Varnath despertou."
+  },
+  "recompensa": {
+   "xp": 900,
+   "moedas": 180
+  },
+  "alvo": [
+   "esqueleto_lacaio",
+   "esqueleto_guerreiro",
+   "esqueleto_mago"
+  ],
+  "qtd": 10,
+  "requer": "h6_traicao"
+ },
+ {
+  "id": "h8_rei",
+  "historia": 8,
+  "npc": "capita",
+  "nome": "Capítulo 8: O Rei sem Coroa",
+  "nivel": 12,
+  "tipo": "matar",
+  "texto": "Aldren usou o coração para acordar Varnath, mas o rei morto não obedece a ninguém. Enfrente Varnath, o Rei sem Coroa, no coração das Ruínas de Cinza.",
+  "conclusao": "Varnath cai de joelhos e a luz volta aos olhos dele. \"Cem anos de ódio... e foi o meu próprio conselheiro quem me traiu.\" Ele olha para Lira e reconhece o broche de Teo. \"Vocês têm o meu sangue. Corvin os protegeu por mim.\" Antes de virar pó, ele esmaga Aldren com a última força que tem. A vingança está feita, e o rei finalmente descansa.",
+  "pacto": {
+   "nome": "Capítulo 8: O Rei sem Coroa",
+   "texto": "Morvel acordou Varnath, mas o rei morto não obedece a ninguém. Enfrente Varnath no coração das Ruínas de Cinza.",
+   "conclusao": "Varnath cai e, por um instante, volta a ser homem. \"Fui traído pelo meu conselho... e agora vocês, do Pacto, me libertam?\" Ele olha para Sael. \"Você tem o meu sangue.\" Com a última força, ele arrasta Morvel para o pó junto com ele. O trono vazio fica para quem tiver coragem de tomá-lo."
+  },
+  "recompensa": {
+   "xp": 2000,
+   "moedas": 500
+  },
+  "alvo": [
+   "rei_esqueleto"
+  ],
+  "qtd": 1,
+  "requer": "h7_ossos"
+ },
+ {
+  "id": "h9_epilogo",
+  "historia": 9,
+  "npc": "lira",
+  "nome": "Capítulo 9: Depois das Cinzas",
+  "nivel": 12,
+  "tipo": "falar",
+  "texto": "A guerra não acabou, mas o homem que a alimentava está morto. Lira espera por você embaixo do carvalho onde Corvin foi enterrado.",
+  "conclusao": "Lira põe o broche de Teo ao lado do túmulo de Corvin. \"Eles podem descansar agora. E nós?\" Ela segura as suas mãos. \"Fique. Reerguer Valtera vai levar uma vida inteira, e eu não quero fazer isso sem você.\" A Aurora tem um novo cavaleiro, e você tem um lar.",
+  "pacto": {
+   "nome": "Capítulo 9: Depois das Cinzas",
+   "texto": "O manipulador das duas facções está morto. Sael espera por você junto à vala onde Corvin foi jogado.",
+   "conclusao": "Sael tira o pó do broche de Teo. \"O Pacto queria uma arma. A Aurora queria um herói. Eu só queria você.\" Ela olha o horizonte. \"O trono de Varnath está vazio. Vamos tomá-lo juntos, e dessa vez ninguém vai nos usar.\" O Pacto tem um novo senhor, e você não está mais sozinho."
+  },
+  "recompensa": {
+   "xp": 500,
+   "moedas": 300
+  },
+  "qtd": 1,
+  "requer": "h8_rei",
+  "fim": true
+ },
+ {
   "id": "limpeza_brejo",
   "npc": "capita",
   "nome": "Limpeza do Brejo",

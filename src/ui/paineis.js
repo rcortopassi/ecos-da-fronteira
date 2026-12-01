@@ -1,6 +1,7 @@
 // Painéis em HTML: ficha (C), mochila/equipamento (I; com o ferreiro, refino e gemas), habilidades (K),
 // diálogo com NPC, loja, pausa (Esc) e fim de jogo.
 import { DADOS } from '../sistemas/dados.js';
+import { nomeClasse } from '../sistemas/racas.js';
 import { PRIMARIOS } from '../sistemas/atributos.js';
 import { xpNecessario, distribuirPonto, modo } from '../sistemas/progressao.js';
 import { item, equipar, desequipar, usar, podeEquipar, bonusInstancia, nomeInstancia, comprar, vender, precoVenda } from '../sistemas/itens.js';
@@ -13,7 +14,7 @@ import { pecasConjunto } from '../sistemas/itens.js';
 import { receitas, podeCriar, criar, contar, nivelProf } from '../sistemas/profissoes.js';
 import { livres as talLivres, pontosTotais, rankT, aprenderTalento } from '../sistemas/talentos.js';
 import { lerOpcoes, salvarOpcoes, preset, telaCheia } from '../motor/opcoes.js';
-import { doNpc, aceitar as aceitarMissao, entregar, progresso } from '../sistemas/missoes.js';
+import { doNpc, aceitar as aceitarMissao, entregar, progresso, txt } from '../sistemas/missoes.js';
 
 const NOMES = { FOR: 'Força', DES: 'Destreza', VIT: 'Vitalidade', INT: 'Inteligência', SAB: 'Sabedoria', SOR: 'Sorte' };
 const SLOTS = { arma: 'Arma', escudo: 'Escudo', elmo: 'Elmo', peitoral: 'Peitoral', calcas: 'Calças', luvas: 'Luvas', botas: 'Botas', anel: 'Anel', colar: 'Colar' };
@@ -55,7 +56,7 @@ export function criarPaineis(mundo) {
 
   function render() {
     if (!atual) return;
-    ({ ficha, inventario, habilidades, dialogo, loja, pausa, fim, talentos, mundi, criacao }[atual])();
+    ({ ficha, inventario, habilidades, dialogo, loja, pausa, fim, talentos, mundi, criacao, cena, epilogo }[atual])();
     el.querySelectorAll('[data-a]').forEach(b => b.onclick = ev => { ev.stopPropagation(); acao(b.dataset.a, b.dataset.v); });
     el.querySelectorAll('[data-h]').forEach(b => b.onmouseenter = () => { const i = el.querySelector('.info'); if (i) i.textContent = b.dataset.h; });
     el.querySelectorAll('select[data-op], input[type=checkbox][data-op]').forEach(c => c.onchange = () => {
@@ -113,7 +114,7 @@ export function criarPaineis(mundo) {
 
   function habilidades() {
     pos(true);
-    el.innerHTML = fx + `<div class="titulo">Habilidades de ${DADOS.classes[f.classe].nome} · pontos: ${f.pontosHabilidade}</div>` +
+    el.innerHTML = fx + `<div class="titulo">Habilidades de ${nomeClasse(f)} · pontos: ${f.pontosHabilidade}</div>` +
       daClasse(f.classe).map((h, i) => { const r = rank(f, h.id), p = podeAprender(f, h.id);
         return `<div class="hab"><div class="lin"><b style="color:var(--ouro)">[${i + 2}] ${h.nome} ${r ? '· nv ' + r : '<small>(não aprendida)</small>'}</b>
           <button class="bt" data-a="aprender" data-v="${h.id}" ${p.ok ? '' : 'disabled'}>${r ? 'Evoluir' : 'Aprender'}</button></div>
@@ -131,9 +132,9 @@ export function criarPaineis(mundo) {
     let extra = '';
     if (n.acao === 'patente') { const p = patenteDe(f), prox = proximaPatente(f); extra = `<p>Sua patente: <b style="color:var(--ouro)">${p.nome}</b> · ${f.abates || 0} abates.${prox ? ` Faltam ${prox.abates - (f.abates || 0)} para ${prox.nome}.` : ' Você chegou ao topo.'}</p>`; }
     const ms = doNpc(f, n.id);
-    const htmlM = ms.length ? `<div class="titulo" style="font-size:14px;margin-top:6px">Missões</div>` + ms.map(({ m, sit }) => `<div class="hab"><div class="lin"><b style="color:${sit === 'pronta' ? '#9be37a' : 'var(--ouro)'}">${sit === 'pronta' ? '? ' : sit === 'disponivel' ? '! ' : ''}${esc(m.nome)}</b>
-      ${sit === 'disponivel' ? `<button class="bt" data-a="aceitarM" data-v="${m.id}">Aceitar</button>` : sit === 'pronta' ? `<button class="bt" data-a="entregarM" data-v="${m.id}">Entregar</button>` : sit === 'ativa' ? `<small>${progresso(f, m)} / ${m.qtd}</small>` : `<small>nível ${m.nivel}</small>`}</div>
-      <div style="font-size:12.5px">${esc(m.texto)}</div><small style="color:var(--suave)">Recompensa: ${m.recompensa.xp} XP${m.recompensa.moedas ? ' · ' + m.recompensa.moedas + ' moedas' : ''}${(m.recompensa.itens || []).map(([i, q]) => ' · ' + (q > 1 ? q + 'x ' : '') + item(i).nome).join('')}</small></div>`).join('') : '';
+    const htmlM = ms.length ? `<div class="titulo" style="font-size:14px;margin-top:6px">Missões</div>` + ms.map(({ m, sit }) => `<div class="hab"><div class="lin"><b style="color:${sit === 'pronta' ? '#9be37a' : 'var(--ouro)'}">${sit === 'pronta' ? '? ' : sit === 'disponivel' ? '! ' : ''}${esc(txt(f, m, 'nome'))}</b>
+      ${sit === 'disponivel' ? `<button class="bt" data-a="aceitarM" data-v="${m.id}">Aceitar</button>` : sit === 'pronta' ? `<button class="bt" data-a="entregarM" data-v="${m.id}">${m.tipo === 'falar' ? 'Conversar' : 'Entregar'}</button>` : sit === 'ativa' ? `<small>${progresso(f, m)} / ${m.qtd}</small>` : `<small>nível ${m.nivel}</small>`}</div>
+      <div style="font-size:12.5px${m.historia ? ';font-style:italic;color:#f1e3c0' : ''}">${esc(txt(f, m, 'texto'))}</div><small style="color:var(--suave)">Recompensa: ${m.recompensa.xp} XP${m.recompensa.moedas ? ' · ' + m.recompensa.moedas + ' moedas' : ''}${(m.recompensa.itens || []).map(([i, q]) => ' · ' + (q > 1 ? q + 'x ' : '') + item(i).nome).join('')}</small></div>`).join('') : '';
     el.innerHTML = fx + `<div class="titulo">${esc(n.nome)}</div><div class="npcfala">"${esc(n.fala)}"</div>${extra}${htmlM}<div style="margin-top:8px">${bts.join(' ')} <button class="bt" data-a="fechar">Até logo</button></div><div style="color:#9be37a;margin-top:6px">${esc(msgInv)}</div>`;
   }
 
@@ -190,6 +191,17 @@ export function criarPaineis(mundo) {
       `<div style="color:#9be37a">${esc(msgInv)}</div><small style="color:var(--suave)">Minério e ervas se coletam nos mapas com a tecla E.</small>`;
   }
 
+  function cena() { // conclusão de capítulo da história
+    pos(true); const r = opts.cena;
+    el.innerHTML = `<div class="titulo">${esc(r.titulo)}</div><div class="npcfala" style="font-style:italic;line-height:1.6;max-width:560px">${esc(r.conclusao)}</div><small style="color:#9be37a">${esc(r.texto)}</small><div style="margin-top:10px"><button class="bt" data-a="fechar">Continuar</button></div>`;
+  }
+  function epilogo() {
+    pos(true); const r = opts.cena;
+    el.innerHTML = `<div class="titulo" style="font-size:22px">${esc(r.titulo)}</div><div class="npcfala" style="font-style:italic;line-height:1.7;max-width:600px">${esc(r.conclusao)}</div>
+      <div class="titulo" style="text-align:center;font-size:26px;margin:14px 0 4px">Fim</div><p style="text-align:center">Obrigado por jogar Ecos da Fronteira. O mundo continua aberto: suba até o nível ${DADOS.dificuldade._curva.nivelMax} e domine a Fronteira.</p>
+      <div style="text-align:center"><button class="bt" data-a="fechar">Continuar jogando</button></div>`;
+  }
+
   function fim() {
     pos(true);
     el.innerHTML = `<div class="titulo" style="color:#ff6060">Morte definitiva</div><p>${esc(f.nome)} caiu no nível ${f.nivel}. No modo Extremo não há volta: o save foi apagado.</p><button class="bt" data-a="menu">Voltar ao menu</button>`;
@@ -236,7 +248,7 @@ export function criarPaineis(mundo) {
       case 'abrirVenda': abrir('inventario', { loja: true, npc: opts.npc }); return;
       case 'comprar': { const r = comprar(f, v); msgInv = r.ok ? '' : r.motivo; if (r.ok) som('moeda'); break; }
       case 'aceitarM': aceitarMissao(f, v); som('item'); msgInv = 'Missão aceita.'; break;
-      case 'entregarM': { const r = entregar(f, v, xp => j.darXp(xp)); msgInv = r.ok ? 'Missão concluída! ' + r.texto : r.motivo; if (r.ok) { som('nivel'); j.recalcular(); } break; }
+      case 'entregarM': { const r = entregar(f, v, xp => j.darXp(xp)); msgInv = r.ok ? 'Missão concluída! ' + r.texto : r.motivo; if (r.ok) { som('nivel'); j.recalcular(); if (r.conclusao) { opts = { ...opts, cena: r }; atual = r.fim ? 'epilogo' : 'cena'; } } break; }
       case 'salvar': mundo.salvar(); mundo.hud.aviso('Jogo salvo'); fechar(); return;
       case 'sair': mundo.salvar(); mundo.sairAoMenu(); return;
       case 'menu': mundo.sairAoMenu(); return;
