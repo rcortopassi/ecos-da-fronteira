@@ -11,15 +11,16 @@ export function criarEntrada(cena, canvas) {
     teclas.add(e.code);
   };
   const ku = e => teclas.delete(e.code);
-  const pd = e => { if (e.button === 0) ent.atacando = true; ent.usandoGp = false; };
-  const pm = () => { ent.usandoGp = false; };
-  const pu = e => { if (e.button === 0) ent.atacando = false; };
+  // ataque só com clique esquerdo puro (Ctrl/Alt/Cmd + clique gira a câmera no trackpad do Mac)
+  const pd = e => { if (e.button === 0 && !e.ctrlKey && !e.altKey && !e.metaKey) ent.atacando = true; ent.usandoGp = false; };
+  const pm = e => { ent.usandoGp = false; if (ent.atacando && e.pointerType === 'mouse' && !(e.buttons & 1)) ent.atacando = false; }; // soltou fora da janela
+  const pu = e => { if (e.button === 0 || e.type === 'pointercancel') ent.atacando = false; };
   const bl = () => { teclas.clear(); ent.atacando = false; };
   window.addEventListener('keydown', kd); window.addEventListener('keyup', ku);
-  canvas.addEventListener('pointerdown', pd); canvas.addEventListener('pointermove', pm); window.addEventListener('pointerup', pu); window.addEventListener('blur', bl);
+  canvas.addEventListener('pointerdown', pd); canvas.addEventListener('pointermove', pm); window.addEventListener('pointerup', pu); window.addEventListener('pointercancel', pu); window.addEventListener('blur', bl); document.addEventListener('visibilitychange', bl);
   ent.destruir = () => {
     window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
-    canvas.removeEventListener('pointerdown', pd); canvas.removeEventListener('pointermove', pm); window.removeEventListener('pointerup', pu); window.removeEventListener('blur', bl);
+    canvas.removeEventListener('pointerdown', pd); canvas.removeEventListener('pointermove', pm); window.removeEventListener('pointerup', pu); window.removeEventListener('pointercancel', pu); window.removeEventListener('blur', bl); document.removeEventListener('visibilitychange', bl);
   };
   // Gamepad: analógico esquerdo move, direito gira a câmera (Mundo), RT ataca, botões viram teclas
   const MAPA_GP = { 0: 'Space', 1: 'Digit4', 2: 'Digit2', 3: 'Digit3', 4: 'KeyQ', 5: 'KeyR', 6: 'KeyP', 8: 'KeyM', 9: 'Escape', 12: 'KeyI', 13: 'KeyC', 14: 'KeyK', 15: 'KeyT' };

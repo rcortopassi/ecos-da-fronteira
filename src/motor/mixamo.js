@@ -19,6 +19,18 @@ export function criarBibliotecaMx(cena) {
   const container = nome => { if (!conts.has(nome)) conts.set(nome, bytes(caminho(nome)).then(u => BABYLON.SceneLoader.LoadAssetContainerAsync('', u, cena, null, '.glb'))); return conts.get(nome); };
   const animacao = nome => { if (!anims.has(nome)) anims.set(nome, container('anim_' + nome).then(c => c.animationGroups[0])); return anims.get(nome); };
 
+  // trajes do Mixamo são muito escuros (couro preto, aço): ergue o brilho médio da textura até ~115/255
+  const clareadas = new WeakSet();
+  function clarear(tex) {
+    if (clareadas.has(tex)) return; clareadas.add(tex);
+    const medir = () => tex.readPixels()?.then(px => {
+      if (!px) return; let soma = 0, n = 0;
+      for (let i = 0; i < px.length; i += 4 * 37) { if (px[i + 3] < 128) continue; soma += 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]; n++; }
+      const media = n ? soma / n : 115; tex.level = Math.min(2.4, Math.max(1, 115 / Math.max(media, 1)));
+    }).catch(() => {});
+    tex.isReady() ? medir() : tex.onLoadObservable?.addOnce(medir);
+  }
+
   // cfg: { personagem, anim: { parado: 'nome' | [...], ... }, escala, tinta }
   async function instanciar(cfg, sombras) {
     const c = await container(cfg.personagem);
@@ -27,16 +39,23 @@ export function criarBibliotecaMx(cena) {
     const raiz = inst.rootNodes[0], pivo = new BABYLON.TransformNode('mx', cena); raiz.parent = pivo;
     pivo.scaling.setAll(0.01 * (cfg.escala || 1));
     const malhas = raiz.getChildMeshes(false);
+    // FBX com unidade errada (feiticeira 10x menor, rúnico 10x maior): normaliza para ~1,8 m
+    let fatorUn = 1; // ≠ 1 quando o arquivo veio em outra unidade
+    { let mn = 1e9, mx = -1e9; raiz.computeWorldMatrix(true); raiz.getDescendants(false).forEach(n => n.computeWorldMatrix?.(true));
+      for (const m of malhas) { if (!m.getTotalVertices()) continue; m.refreshBoundingInfo({ applySkeleton: true }); const b = m.getBoundingInfo().boundingBox; mn = Math.min(mn, b.minimumWorld.y); mx = Math.max(mx, b.maximumWorld.y); }
+      const h = (mx - mn) / pivo.scaling.y; // em unidades do arquivo (esperado ~180)
+      if (h > 0 && (h < 90 || h > 360)) { fatorUn = 180 / h; pivo.scaling.scaleInPlace(fatorUn); } }
     for (const m of malhas) {
       if (!m.material) continue;
       const o = m.material, chave = o.name + '|' + (cfg.tinta || '');
       if (!mats.has(chave)) {
         const s = new BABYLON.StandardMaterial(chave, cena);
         s.diffuseTexture = o.albedoTexture || null; if (o.bumpTexture) { s.bumpTexture = o.bumpTexture; s.invertNormalMapY = true; }
-        const base = o.albedoColor || BABYLON.Color3.White(), t = cfg.tinta || [1, 1, 1];
-        s.diffuseColor = new BABYLON.Color3(base.r * t[0], base.g * t[1], base.b * t[2]);
+        const t = cfg.tinta || [1, 1, 1]; // o fator 0,6 que o conversor grava escurecia tudo: ignorado
+        s.diffuseColor = new BABYLON.Color3(t[0], t[1], t[2]);
+        if (s.diffuseTexture) clarear(s.diffuseTexture);
         s.specularColor = new BABYLON.Color3(0.45, 0.45, 0.45); s.specularPower = 40; // brilho de metal e couro
-        s.emissiveTexture = s.diffuseTexture; s.emissiveColor = s.diffuseColor.scale(0.55); // texturas do Mixamo são escuras: luz própria realça o detalhe
+        s.emissiveTexture = s.diffuseTexture; s.emissiveColor = s.diffuseColor.scale(0.6); // texturas do Mixamo são escuras: luz própria realça o detalhe
         if (s.bumpTexture) s.bumpTexture.level = 0.8;
         if (o.needAlphaTesting?.() || o.transparencyMode) { s.useAlphaFromDiffuseTexture = true; if (s.diffuseTexture) s.diffuseTexture.hasAlpha = true; s.transparencyMode = BABYLON.Material.MATERIAL_ALPHATEST; }
         s.backFaceCulling = false; mats.set(chave, s);
@@ -55,6 +74,7 @@ export function criarBibliotecaMx(cena) {
       for (const ta of fonte.targetedAnimations) {
         const prop = ta.animation.targetProperty;
         if (prop === 'scaling') continue;
+        if (prop === 'position' && fatorUn !== 1) continue; // posições das animações estão em cm: no modelo em outra unidade o quadril voaria
         for (const alvo of porNome.get(ta.target.name) || []) {
           if (prop === 'rotationQuaternion' && !alvo.rotationQuaternion) alvo.rotationQuaternion = BABYLON.Quaternion.FromEulerVector(alvo.rotation);
           g.addTargetedAnimation(ta.animation, alvo);
@@ -77,7 +97,7 @@ export function criarBibliotecaMx(cena) {
         malha.rotationQuaternion = BABYLON.Quaternion.FromRotationMatrix(rot);
         malha.position.copyFrom(dedo.position.scale(0.55)).addInPlace(lamina.scale(-dedo.position.length() * 0.15));
       } else { malha.position.set(0, 8, 2); malha.rotationQuaternion = BABYLON.Quaternion.RotationYawPitchRoll(0, Math.PI / 2, -Math.PI / 2); }
-      malha.scaling.setAll(72 / (cfg.escala || 1));
+      malha.scaling.setAll(72 / (cfg.escala || 1) / fatorUn);
       return malha;
     };
     return { pivo, raiz, anims: grupos, malhas, ossoMao, prender, mixamo: true, armaPropria: !!cfg.armaPropria, versao: 1 };
