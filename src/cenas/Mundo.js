@@ -359,6 +359,9 @@ export async function criarMundo(engine, canvas, estado, nav) {
     }
     for (const n of nos) if (n.volta > 0 && (n.volta -= dt) <= 0) { n.volta = 0; n.no.setEnabled(true); }
     // gamepad: analógico direito gira a câmera; mira automática no inimigo à frente
+    const ax0 = entrada.eixo();
+    if (ax0.camGiro) camera.alpha -= ax0.camGiro * dt * 2.2;
+    if (ax0.camAltura) camera.beta = Math.max(0.3, Math.min(1.45, camera.beta + ax0.camAltura * dt * 1.2));
     const gp = entrada.gp;
     if (gp) { camera.alpha -= (Math.abs(gp.axes[2]) > 0.2 ? gp.axes[2] : 0) * dt * 2.6; camera.beta = Math.max(0.3, Math.min(1.45, camera.beta + (Math.abs(gp.axes[3]) > 0.2 ? gp.axes[3] : 0) * dt * 1.6)); }
     if (entrada.usandoGp && j) {

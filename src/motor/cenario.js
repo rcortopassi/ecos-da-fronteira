@@ -67,7 +67,12 @@ export function construirCenario(cena, sombras, M) {
     for (const lado of [-1, 1]) for (let t = -comp / 2; t <= comp / 2 + 0.01; t += comp / 6) { const k2 = 1 - Math.abs(t) / (comp / 2), y = Math.sin(Math.min(1, k2 * 1.6) * Math.PI / 2) * 0.9;
       caixa(0.16, 1.1, 0.16, lado * larg / 2, y + 0.55, t, madeiraEsc, ponte); }
     for (const lado of [-1, 1]) { const corrimao = caixa(0.1, 0.1, comp, lado * larg / 2, 1.5, 0, madeira, ponte); corrimao.scaling.y = 1; }
-    P.plataformas.push({ x: pt[0], z: pt[1], w: larg, d: comp, ang, y: yBase, arco: 0.9 });
+    P.plataformas.push({ x: pt[0], z: pt[1], w: larg + 0.5, d: comp + 0.4, ang, y: yBase, arco: 0.9 });
+    // corrimãos seguram: obstáculos ao longo das duas laterais (entra-se só pelas pontas)
+    const c0 = Math.cos(ang), s0 = Math.sin(ang);
+    for (const lado of [-1, 1]) for (let t = -comp / 2 + 0.4; t <= comp / 2 - 0.4; t += 0.5) {
+      const lx = lado * (larg / 2 + 0.15); obst.push({ x: pt[0] + lx * c0 + t * s0, z: pt[1] - lx * s0 + t * c0, r: 0.22 });
+    }
     livres.push({ x: pt[0], z: pt[1], r: comp / 2 + 2 });
   }
   // ---------- cachoeiras ----------

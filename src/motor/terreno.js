@@ -76,7 +76,8 @@ export function alturaChao(x, z) {
 export function alturaEm(x, z) {
   let h = alturaChao(x, z);
   for (const p of P.plataformas) { // pontes e passarelas: retângulo girado
-    const c = Math.cos(-p.ang), s = Math.sin(-p.ang), lx = (x - p.x) * c - (z - p.z) * s, lz = (x - p.x) * s + (z - p.z) * c;
+    // inverso da rotação Y do Babylon (mundo -> local da ponte)
+    const c = Math.cos(p.ang), s = Math.sin(p.ang), lx = (x - p.x) * c - (z - p.z) * s, lz = (x - p.x) * s + (z - p.z) * c;
     if (Math.abs(lx) <= p.w / 2 && Math.abs(lz) <= p.d / 2) { const k = 1 - Math.abs(lz) / (p.d / 2); h = Math.max(h, p.y + Math.sin(Math.min(1, k * 1.6) * Math.PI / 2) * (p.arco || 0.6)); }
   }
   return h;

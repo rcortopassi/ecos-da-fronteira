@@ -1,4 +1,4 @@
-// Entrada: WASD/setas (Shift anda), mouse mira no chão (ponto sob o cursor), botão esquerdo
+// Entrada: WASD move (Shift anda), setas giram a câmera, mouse mira no chão (ponto sob o cursor), botão esquerdo
 // segurado ataca, botão direito gira a câmera, Espaço esquiva. Teclas ignoradas ao digitar em campos.
 export function criarEntrada(cena, canvas) {
   const teclas = new Set();
@@ -6,7 +6,7 @@ export function criarEntrada(cena, canvas) {
   const digitando = e => ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName);
   const kd = e => {
     if (digitando(e)) return;
-    if (e.code === 'Tab' || e.code === 'Space') e.preventDefault();
+    if (['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
     if (!e.repeat) ent.aoTecla?.(e.code);
     teclas.add(e.code);
   };
@@ -44,8 +44,10 @@ export function criarEntrada(cena, canvas) {
   ent.eixo = () => {
     const t = c => teclas.has(c) ? 1 : 0;
     return {
-      frente: Math.max(-1, Math.min(1, t('KeyW') + t('ArrowUp') - t('KeyS') - t('ArrowDown') - zona(ent.gp?.axes[1] || 0))),
-      lado: Math.max(-1, Math.min(1, t('KeyD') + t('ArrowRight') - t('KeyA') - t('ArrowLeft') + zona(ent.gp?.axes[0] || 0))),
+      frente: Math.max(-1, Math.min(1, t('KeyW') - t('KeyS') - zona(ent.gp?.axes[1] || 0))),
+      lado: Math.max(-1, Math.min(1, t('KeyD') - t('KeyA') + zona(ent.gp?.axes[0] || 0))),
+      // setas giram a câmera (Mundo)
+      camGiro: t('ArrowRight') - t('ArrowLeft'), camAltura: t('ArrowDown') - t('ArrowUp'),
       devagar: teclas.has('ShiftLeft') || teclas.has('ShiftRight'),
     };
   };
