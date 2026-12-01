@@ -12,9 +12,9 @@ export function criarCamera(cena, canvas, alvo) {
   const limitar = () => { cam.beta = Math.max(cam.lowerBetaLimit, Math.min(cam.upperBetaLimit, cam.beta)); };
   let arrastando = null;
   const giraBotao = e => e.button === 2 || e.button === 1 || (e.button === 0 && (e.ctrlKey || e.altKey || e.metaKey));
-  const pd = e => { if (!giraBotao(e)) return; arrastando = e.pointerId; canvas.setPointerCapture?.(e.pointerId); e.preventDefault(); };
+  const pd = e => { if (!giraBotao(e)) return; arrastando = e.pointerId; try { canvas.setPointerCapture(e.pointerId); } catch {} e.preventDefault(); };
   const pm = e => { if (arrastando !== e.pointerId) return; cam.alpha -= e.movementX * 0.006; cam.beta -= e.movementY * 0.005; limitar(); };
-  const pu = e => { if (arrastando === e.pointerId) { arrastando = null; canvas.releasePointerCapture?.(e.pointerId); } };
+  const pu = e => { if (arrastando === e.pointerId) { arrastando = null; try { canvas.releasePointerCapture(e.pointerId); } catch {} } };
   const rd = e => { // trackpad: dois dedos para os lados giram; para cima/baixo continua dando zoom (Babylon)
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !e.ctrlKey) { cam.alpha -= e.deltaX * 0.004; e.preventDefault(); e.stopImmediatePropagation(); }
   };
