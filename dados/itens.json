@@ -1,0 +1,706 @@
+{
+ "espada_ferro": {
+  "nome": "Espada de Ferro",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "espada",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "ataque": 6
+  },
+  "preco": 20
+ },
+ "espada_aco": {
+  "nome": "Espada de Aço Temperado",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "espada",
+  "nivelMin": 4,
+  "raridade": "incomum",
+  "bonus": {
+   "ataque": 13,
+   "FOR": 1
+  },
+  "preco": 90
+ },
+ "maca_ferro": {
+  "nome": "Maça de Ferro",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "maca",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "ataque": 6
+  },
+  "preco": 20
+ },
+ "adaga_ferro": {
+  "nome": "Adaga de Ferro",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "adaga",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "ataque": 5,
+   "SOR": 1
+  },
+  "preco": 20
+ },
+ "arco_curto": {
+  "nome": "Arco Curto",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "arco",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "ataque": 6
+  },
+  "preco": 20
+ },
+ "arco_longo": {
+  "nome": "Arco Longo de Teixo",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "arco",
+  "nivelMin": 4,
+  "raridade": "incomum",
+  "bonus": {
+   "ataque": 13,
+   "DES": 1
+  },
+  "preco": 90
+ },
+ "cajado_carvalho": {
+  "nome": "Cajado de Carvalho",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "cajado",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "ataque": 7,
+   "INT": 1
+  },
+  "preco": 20
+ },
+ "orbe_cristal": {
+  "nome": "Orbe de Cristal",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "orbe",
+  "nivelMin": 4,
+  "raridade": "incomum",
+  "bonus": {
+   "ataque": 13,
+   "INT": 2
+  },
+  "preco": 90
+ },
+ "cetro_simples": {
+  "nome": "Cetro Simples",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "cetro",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "ataque": 5,
+   "SAB": 2
+  },
+  "preco": 20
+ },
+ "escudo_madeira": {
+  "nome": "Escudo de Madeira",
+  "tipo": "armadura",
+  "slot": "escudo",
+  "tipoArma": "escudo",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "defesa": 5
+  },
+  "preco": 15,
+  "visual": {
+   "e": "shield_round_barbarian.gltf"
+  }
+ },
+ "elmo_couro": {
+  "nome": "Elmo de Couro",
+  "tipo": "armadura",
+  "slot": "elmo",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "defesa": 3
+  },
+  "preco": 12,
+  "conjunto": "couro"
+ },
+ "peitoral_couro": {
+  "nome": "Peitoral de Couro",
+  "tipo": "armadura",
+  "slot": "peitoral",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "defesa": 6
+  },
+  "preco": 18,
+  "conjunto": "couro"
+ },
+ "peitoral_malha": {
+  "nome": "Cota de Malha",
+  "tipo": "armadura",
+  "slot": "peitoral",
+  "nivelMin": 3,
+  "raridade": "incomum",
+  "bonus": {
+   "defesa": 11,
+   "VIT": 1
+  },
+  "preco": 70
+ },
+ "calcas_couro": {
+  "nome": "Calças de Couro",
+  "tipo": "armadura",
+  "slot": "calcas",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "defesa": 4
+  },
+  "preco": 14,
+  "conjunto": "couro"
+ },
+ "luvas_couro": {
+  "nome": "Luvas de Couro",
+  "tipo": "armadura",
+  "slot": "luvas",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "defesa": 2,
+   "acerto": 2
+  },
+  "preco": 10,
+  "conjunto": "couro"
+ },
+ "botas_couro": {
+  "nome": "Botas de Couro",
+  "tipo": "armadura",
+  "slot": "botas",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "defesa": 2
+  },
+  "preco": 10,
+  "conjunto": "couro"
+ },
+ "anel_sorte": {
+  "nome": "Anel do Trevo",
+  "tipo": "acessorio",
+  "slot": "anel",
+  "nivelMin": 1,
+  "raridade": "raro",
+  "bonus": {
+   "SOR": 3,
+   "DES": 1
+  },
+  "preco": 150
+ },
+ "colar_sabio": {
+  "nome": "Colar do Eremita",
+  "tipo": "acessorio",
+  "slot": "colar",
+  "nivelMin": 2,
+  "raridade": "raro",
+  "bonus": {
+   "SAB": 2,
+   "INT": 2,
+   "resistMagica": 4
+  },
+  "preco": 150
+ },
+ "pocao_vida_menor": {
+  "nome": "Poção de Vida Menor",
+  "tipo": "consumivel",
+  "empilha": 20,
+  "efeito": {
+   "vida": 80
+  },
+  "raridade": "comum",
+  "preco": 5
+ },
+ "pocao_mana_menor": {
+  "nome": "Poção de Mana Menor",
+  "tipo": "consumivel",
+  "empilha": 20,
+  "efeito": {
+   "mana": 60
+  },
+  "raridade": "comum",
+  "preco": 5
+ },
+ "pele_lobo": {
+  "nome": "Pele de Lobo",
+  "tipo": "material",
+  "empilha": 50,
+  "raridade": "comum",
+  "preco": 3
+ },
+ "gosma_seca": {
+  "nome": "Gosma Seca",
+  "tipo": "material",
+  "empilha": 50,
+  "raridade": "comum",
+  "preco": 1
+ },
+ "pedra_lumen": {
+  "nome": "Pedra Lúmen",
+  "tipo": "material",
+  "empilha": 50,
+  "raridade": "incomum",
+  "preco": 15,
+  "descricao": "Consumida a cada tentativa de refino."
+ },
+ "pergaminho_protecao": {
+  "nome": "Pergaminho de Proteção",
+  "tipo": "material",
+  "empilha": 20,
+  "raridade": "raro",
+  "preco": 120,
+  "descricao": "Evita perder níveis de refino numa falha."
+ },
+ "gema_rubi": {
+  "nome": "Rubi Bruto",
+  "tipo": "gema",
+  "empilha": 20,
+  "raridade": "incomum",
+  "bonus": {
+   "FOR": 2
+  },
+  "preco": 40
+ },
+ "gema_esmeralda": {
+  "nome": "Esmeralda Bruta",
+  "tipo": "gema",
+  "empilha": 20,
+  "raridade": "incomum",
+  "bonus": {
+   "DES": 2
+  },
+  "preco": 40
+ },
+ "gema_agata": {
+  "nome": "Ágata Bruta",
+  "tipo": "gema",
+  "empilha": 20,
+  "raridade": "incomum",
+  "bonus": {
+   "VIT": 2
+  },
+  "preco": 40
+ },
+ "gema_safira": {
+  "nome": "Safira Bruta",
+  "tipo": "gema",
+  "empilha": 20,
+  "raridade": "incomum",
+  "bonus": {
+   "INT": 2
+  },
+  "preco": 40
+ },
+ "gema_topazio": {
+  "nome": "Topázio Bruto",
+  "tipo": "gema",
+  "empilha": 20,
+  "raridade": "incomum",
+  "bonus": {
+   "SAB": 2
+  },
+  "preco": 40
+ },
+ "gema_onix": {
+  "nome": "Ônix Bruto",
+  "tipo": "gema",
+  "empilha": 20,
+  "raridade": "incomum",
+  "bonus": {
+   "SOR": 2
+  },
+  "preco": 40
+ },
+ "espada_raiz": {
+  "nome": "Lâmina de Raiz Antiga",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "espada",
+  "nivelMin": 6,
+  "raridade": "epico",
+  "bonus": {
+   "ataque": 26,
+   "FOR": 3,
+   "VIT": 2
+  },
+  "preco": 600,
+  "visual": {
+   "d": "sword_2handed_color.gltf"
+  }
+ },
+ "arco_raiz": {
+  "nome": "Arco de Raiz Antiga",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "arco",
+  "nivelMin": 6,
+  "raridade": "epico",
+  "bonus": {
+   "ataque": 26,
+   "DES": 3,
+   "SOR": 2
+  },
+  "preco": 600
+ },
+ "cajado_raiz": {
+  "nome": "Cajado de Raiz Antiga",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "cajado",
+  "nivelMin": 6,
+  "raridade": "epico",
+  "bonus": {
+   "ataque": 27,
+   "INT": 3,
+   "SAB": 2
+  },
+  "preco": 600
+ },
+ "coracao_musgo": {
+  "nome": "Coração de Musgo",
+  "tipo": "material",
+  "empilha": 10,
+  "raridade": "epico",
+  "preco": 250,
+  "descricao": "Troféu do Guardião do Bosque."
+ },
+ "pocao_vida_media": {
+  "nome": "Poção de Vida Média",
+  "tipo": "consumivel",
+  "empilha": 20,
+  "efeito": {
+   "vida": 220
+  },
+  "raridade": "incomum",
+  "preco": 18
+ },
+ "montante_ferro": {
+  "nome": "Montante de Ferro",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "duas_maos",
+  "nivelMin": 1,
+  "raridade": "comum",
+  "bonus": {
+   "ataque": 9
+  },
+  "preco": 30
+ },
+ "elmo_ossos": {
+  "nome": "Elmo de Ossos",
+  "tipo": "armadura",
+  "slot": "elmo",
+  "nivelMin": 8,
+  "raridade": "incomum",
+  "bonus": {
+   "defesa": 12,
+   "VIT": 2
+  },
+  "preco": 220,
+  "conjunto": "ossos"
+ },
+ "coroa_varnath": {
+  "nome": "Coroa Partida de Varnath",
+  "tipo": "material",
+  "empilha": 5,
+  "raridade": "epico",
+  "preco": 600,
+  "descricao": "Troféu do Rei sem Coroa."
+ },
+ "montante_varnath": {
+  "nome": "Montante do Rei sem Coroa",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "duas_maos",
+  "nivelMin": 10,
+  "raridade": "epico",
+  "bonus": {
+   "ataque": 40,
+   "FOR": 4,
+   "INT": 3
+  },
+  "preco": 1500,
+  "visual": {
+   "d": "sword_2handed_color.gltf"
+  }
+ },
+ "arco_varnath": {
+  "nome": "Arco Ossudo de Varnath",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "arco",
+  "nivelMin": 10,
+  "raridade": "epico",
+  "bonus": {
+   "ataque": 38,
+   "DES": 5
+  },
+  "preco": 1500
+ },
+ "orbe_varnath": {
+  "nome": "Orbe da Coroa Partida",
+  "tipo": "arma",
+  "slot": "arma",
+  "tipoArma": "orbe",
+  "nivelMin": 10,
+  "raridade": "epico",
+  "bonus": {
+   "ataque": 40,
+   "INT": 5,
+   "SAB": 2
+  },
+  "preco": 1500
+ },
+ "apito_corcel": {
+  "nome": "Apito do Corcel",
+  "tipo": "montaria",
+  "raridade": "raro",
+  "preco": 350,
+  "descricao": "Tecla R chama ou dispensa o corcel (fora de combate). Corre quase o dobro.",
+  "montaria": {
+   "cor": [
+    0.45,
+    0.3,
+    0.18
+   ],
+   "vel": 1.9
+  }
+ },
+ "pocao_vida_maior": {
+  "nome": "Poção de Vida Maior",
+  "tipo": "consumivel",
+  "empilha": 20,
+  "efeito": {
+   "vida": 500
+  },
+  "raridade": "raro",
+  "preco": 45
+ },
+ "peitoral_ossos": {
+  "nome": "Couraça de Ossos",
+  "tipo": "armadura",
+  "slot": "peitoral",
+  "nivelMin": 9,
+  "raridade": "incomum",
+  "bonus": {
+   "defesa": 20,
+   "VIT": 2
+  },
+  "preco": 260,
+  "conjunto": "ossos"
+ },
+ "calcas_ossos": {
+  "nome": "Grevas de Ossos",
+  "tipo": "armadura",
+  "slot": "calcas",
+  "nivelMin": 9,
+  "raridade": "incomum",
+  "bonus": {
+   "defesa": 13
+  },
+  "preco": 200,
+  "conjunto": "ossos"
+ },
+ "botas_ossos": {
+  "nome": "Botas de Ossos",
+  "tipo": "armadura",
+  "slot": "botas",
+  "nivelMin": 9,
+  "raridade": "incomum",
+  "bonus": {
+   "defesa": 8,
+   "DES": 1
+  },
+  "preco": 180,
+  "conjunto": "ossos"
+ },
+ "minerio_ferro": {
+  "nome": "Minério de Ferro",
+  "tipo": "material",
+  "empilha": 50,
+  "raridade": "comum",
+  "preco": 4,
+  "descricao": "Coletado em veios de rocha. Usado na forja."
+ },
+ "minerio_prata": {
+  "nome": "Minério de Prata",
+  "tipo": "material",
+  "empilha": 50,
+  "raridade": "incomum",
+  "preco": 12,
+  "descricao": "Veios brilhantes do bosque e das ruínas."
+ },
+ "erva_verde": {
+  "nome": "Erva-de-Cura",
+  "tipo": "material",
+  "empilha": 50,
+  "raridade": "comum",
+  "preco": 3,
+  "descricao": "Usada em poções de vida."
+ },
+ "flor_lunar": {
+  "nome": "Flor Lunar",
+  "tipo": "material",
+  "empilha": 50,
+  "raridade": "incomum",
+  "preco": 10,
+  "descricao": "Floresce no bosque. Poções fortes."
+ },
+ "apito_corcel_branco": {
+  "nome": "Apito do Corcel Branco",
+  "tipo": "montaria",
+  "montaria": {
+   "cor": [
+    0.92,
+    0.9,
+    0.86
+   ],
+   "vel": 2.15
+  },
+  "raridade": "raro",
+  "preco": 1200,
+  "descricao": "Corcel de crina prateada, mais rápido."
+ },
+ "apito_lobo_guerra": {
+  "nome": "Trompa do Lobo de Guerra",
+  "tipo": "montaria",
+  "montaria": {
+   "cor": [
+    0.28,
+    0.28,
+    0.32
+   ],
+   "vel": 2.05,
+   "lobo": true
+  },
+  "raridade": "raro",
+  "preco": 900,
+  "descricao": "Montaria de guerra. Dada a quem chega a Sargento."
+ },
+ "filhote_raposa": {
+  "nome": "Filhote de Raposa de Brasa",
+  "tipo": "pet",
+  "raridade": "raro",
+  "preco": 600,
+  "descricao": "Tecla P chama ou guarda. Ataca seu alvo e recolhe saque por perto."
+ },
+ "_raridades": {
+  "comum": "#e8e8e8",
+  "incomum": "#5fd35f",
+  "raro": "#4aa3ff",
+  "epico": "#c070ff"
+ },
+ "_slots": [
+  "arma",
+  "escudo",
+  "elmo",
+  "peitoral",
+  "calcas",
+  "luvas",
+  "botas",
+  "anel",
+  "colar"
+ ],
+ "_iniciais": {
+  "lutador": [
+   "espada_ferro",
+   "peitoral_couro"
+  ],
+  "guardiao": [
+   "maca_ferro",
+   "escudo_madeira",
+   "peitoral_couro"
+  ],
+  "furtivo": [
+   "adaga_ferro",
+   "peitoral_couro"
+  ],
+  "arqueiro": [
+   "arco_curto",
+   "peitoral_couro"
+  ],
+  "mago": [
+   "cajado_carvalho"
+  ],
+  "curandeiro": [
+   "cetro_simples"
+  ],
+  "todos": [
+   [
+    "pocao_vida_menor",
+    5
+   ],
+   [
+    "pedra_lumen",
+    5
+   ],
+   [
+    "gema_rubi",
+    1
+   ]
+  ],
+  "runico": [
+   "montante_ferro",
+   "peitoral_couro"
+  ]
+ },
+ "_conjuntos": {
+  "couro": {
+   "nome": "Traje do Viajante",
+   "bonus": {
+    "2": {
+     "defesa": 3
+    },
+    "3": {
+     "VIT": 2,
+     "defesa": 3
+    },
+    "5": {
+     "ataque": 6,
+     "defesa": 6,
+     "DES": 2
+    }
+   }
+  },
+  "ossos": {
+   "nome": "Armadura do Rei Caído",
+   "bonus": {
+    "2": {
+     "defesa": 8,
+     "VIT": 2
+    },
+    "4": {
+     "ataque": 14,
+     "FOR": 3,
+     "INT": 3,
+     "resistMagica": 10
+    }
+   }
+  }
+ }
+}

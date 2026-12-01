@@ -1,0 +1,287 @@
+{
+ "golpe_brutal": {
+  "classe": "lutador",
+  "nome": "Golpe Brutal",
+  "tipo": "dano",
+  "mult": 1.8,
+  "multPorRank": 0.15,
+  "mana": 12,
+  "recarga": 6,
+  "nivelMin": 1,
+  "descricao": "Golpe pesado no alvo."
+ },
+ "giro_cortante": {
+  "classe": "lutador",
+  "nome": "Giro Cortante",
+  "tipo": "dano",
+  "proprio": true,
+  "area": 3.5,
+  "mult": 1.1,
+  "multPorRank": 0.1,
+  "mana": 20,
+  "recarga": 10,
+  "nivelMin": 2,
+  "descricao": "Gira a arma ferindo todos ao redor."
+ },
+ "grito_guerra": {
+  "classe": "lutador",
+  "nome": "Grito de Guerra",
+  "tipo": "buff",
+  "buff": {
+   "ataque": 0.2
+  },
+  "buffPorRank": 0.04,
+  "duracao": 15,
+  "mana": 15,
+  "recarga": 30,
+  "nivelMin": 3,
+  "descricao": "Aumenta o próprio ataque."
+ },
+ "pancada_escudo": {
+  "classe": "guardiao",
+  "nome": "Pancada de Escudo",
+  "tipo": "dano",
+  "mult": 1.3,
+  "multPorRank": 0.1,
+  "efeito": {
+   "atordoar": 2
+  },
+  "mana": 14,
+  "recarga": 9,
+  "nivelMin": 1,
+  "descricao": "Atinge e atordoa o alvo."
+ },
+ "tremor": {
+  "classe": "guardiao",
+  "nome": "Tremor",
+  "tipo": "dano",
+  "proprio": true,
+  "area": 4,
+  "mult": 0.9,
+  "multPorRank": 0.1,
+  "efeito": {
+   "lento": 4
+  },
+  "mana": 18,
+  "recarga": 12,
+  "nivelMin": 2,
+  "descricao": "Golpeia o chão, ferindo e desacelerando ao redor."
+ },
+ "muralha": {
+  "classe": "guardiao",
+  "nome": "Muralha",
+  "tipo": "buff",
+  "buff": {
+   "defesa": 0.4
+  },
+  "buffPorRank": 0.08,
+  "duracao": 12,
+  "mana": 15,
+  "recarga": 30,
+  "nivelMin": 3,
+  "descricao": "Aumenta muito a defesa."
+ },
+ "punhalada": {
+  "classe": "furtivo",
+  "nome": "Punhalada",
+  "tipo": "dano",
+  "mult": 2.2,
+  "multPorRank": 0.15,
+  "mana": 12,
+  "recarga": 7,
+  "nivelMin": 1,
+  "descricao": "Estocada precisa e letal."
+ },
+ "lamina_venenosa": {
+  "classe": "furtivo",
+  "nome": "Lâmina Venenosa",
+  "tipo": "dano",
+  "mult": 0.9,
+  "multPorRank": 0.05,
+  "efeito": {
+   "veneno": {
+    "mult": 0.25,
+    "duracao": 6
+   }
+  },
+  "mana": 14,
+  "recarga": 10,
+  "nivelMin": 2,
+  "descricao": "Envenena o alvo, que perde vida por alguns segundos."
+ },
+ "passo_sombrio": {
+  "classe": "furtivo",
+  "nome": "Passo Sombrio",
+  "tipo": "buff",
+  "buff": {
+   "critico": 0.2,
+   "esquiva": 0.1
+  },
+  "buffPorRank": 0.03,
+  "duracao": 10,
+  "mana": 15,
+  "recarga": 30,
+  "nivelMin": 3,
+  "descricao": "Aumenta crítico e esquiva."
+ },
+ "tiro_certeiro": {
+  "classe": "arqueiro",
+  "nome": "Tiro Certeiro",
+  "tipo": "dano",
+  "mult": 2.0,
+  "multPorRank": 0.15,
+  "mana": 12,
+  "recarga": 6,
+  "nivelMin": 1,
+  "descricao": "Disparo carregado no alvo."
+ },
+ "chuva_flechas": {
+  "classe": "arqueiro",
+  "nome": "Chuva de Flechas",
+  "tipo": "dano",
+  "area": 4,
+  "mult": 1.0,
+  "multPorRank": 0.1,
+  "mana": 22,
+  "recarga": 12,
+  "nivelMin": 2,
+  "descricao": "Atinge o alvo e todos perto dele."
+ },
+ "flecha_atordoante": {
+  "classe": "arqueiro",
+  "nome": "Flecha Atordoante",
+  "tipo": "dano",
+  "mult": 0.9,
+  "multPorRank": 0.08,
+  "efeito": {
+   "atordoar": 2
+  },
+  "mana": 14,
+  "recarga": 12,
+  "nivelMin": 3,
+  "descricao": "Atordoa o alvo."
+ },
+ "lanca_gelo": {
+  "classe": "mago",
+  "nome": "Lança de Gelo",
+  "tipo": "dano",
+  "mult": 1.8,
+  "multPorRank": 0.15,
+  "efeito": {
+   "lento": 3
+  },
+  "mana": 16,
+  "recarga": 5,
+  "nivelMin": 1,
+  "descricao": "Fere e desacelera o alvo."
+ },
+ "bola_fogo": {
+  "classe": "mago",
+  "nome": "Bola de Fogo",
+  "tipo": "dano",
+  "area": 3,
+  "mult": 1.5,
+  "multPorRank": 0.12,
+  "mana": 26,
+  "recarga": 9,
+  "nivelMin": 2,
+  "descricao": "Explode no alvo, ferindo quem está perto."
+ },
+ "escudo_arcano": {
+  "classe": "mago",
+  "nome": "Escudo Arcano",
+  "tipo": "buff",
+  "buff": {
+   "defesa": 0.3,
+   "resistMagica": 0.3
+  },
+  "buffPorRank": 0.06,
+  "duracao": 15,
+  "mana": 20,
+  "recarga": 30,
+  "nivelMin": 3,
+  "descricao": "Aumenta defesa e resistência mágica."
+ },
+ "luz_restauradora": {
+  "classe": "curandeiro",
+  "nome": "Luz Restauradora",
+  "tipo": "cura",
+  "mult": 1.6,
+  "multPorRank": 0.2,
+  "mana": 18,
+  "recarga": 6,
+  "nivelMin": 1,
+  "descricao": "Recupera a própria vida."
+ },
+ "castigo_sagrado": {
+  "classe": "curandeiro",
+  "nome": "Castigo Sagrado",
+  "tipo": "dano",
+  "mult": 1.6,
+  "multPorRank": 0.12,
+  "mana": 14,
+  "recarga": 5,
+  "nivelMin": 2,
+  "descricao": "Luz que fere o alvo."
+ },
+ "bencao": {
+  "classe": "curandeiro",
+  "nome": "Bênção",
+  "tipo": "buff",
+  "buff": {
+   "defesa": 0.25,
+   "ataque": 0.1
+  },
+  "buffPorRank": 0.04,
+  "duracao": 20,
+  "mana": 20,
+  "recarga": 30,
+  "nivelMin": 3,
+  "descricao": "Fortalece defesa e ataque."
+ },
+ "corte_runico": {
+  "classe": "runico",
+  "nome": "Corte Rúnico",
+  "tipo": "dano",
+  "mult": 1.7,
+  "multPorRank": 0.15,
+  "efeito": {
+   "lento": 3
+  },
+  "mana": 14,
+  "recarga": 6,
+  "nivelMin": 1,
+  "descricao": "Golpe carregado de runas que desacelera."
+ },
+ "explosao_runica": {
+  "classe": "runico",
+  "nome": "Explosão Rúnica",
+  "tipo": "dano",
+  "proprio": true,
+  "area": 3.8,
+  "mult": 1.3,
+  "multPorRank": 0.12,
+  "mana": 24,
+  "recarga": 11,
+  "nivelMin": 2,
+  "descricao": "As runas explodem ao seu redor."
+ },
+ "egide_runica": {
+  "classe": "runico",
+  "nome": "Égide Rúnica",
+  "tipo": "buff",
+  "buff": {
+   "defesa": 0.25,
+   "resistMagica": 0.25,
+   "ataque": 0.1
+  },
+  "buffPorRank": 0.04,
+  "duracao": 15,
+  "mana": 18,
+  "recarga": 30,
+  "nivelMin": 3,
+  "descricao": "Escudo de runas: defesa, resistência e ataque."
+ },
+ "_rankMax": 5,
+ "_manaPorRank": 0.15
+}

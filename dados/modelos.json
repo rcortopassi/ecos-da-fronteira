@@ -1,0 +1,952 @@
+{
+ "_fontes": {
+  "aventureiros": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/",
+  "esqueletos": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Characters/gltf/",
+  "armasEsq": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/",
+  "licenca": "KayKit (Kay Lousberg), CC0",
+  "armasAv": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/"
+ },
+ "_extras": [
+  "1H_Sword_Offhand",
+  "Badge_Shield",
+  "Rectangle_Shield",
+  "Round_Shield",
+  "Spike_Shield",
+  "1H_Sword",
+  "2H_Sword",
+  "Knight_Helmet",
+  "Knight_Cape",
+  "1H_Axe_Offhand",
+  "Barbarian_Round_Shield",
+  "1H_Axe",
+  "2H_Axe",
+  "Mug",
+  "Barbarian_Hat",
+  "Barbarian_Cape",
+  "Spellbook",
+  "Spellbook_open",
+  "1H_Wand",
+  "2H_Staff",
+  "Mage_Hat",
+  "Mage_Cape",
+  "Knife_Offhand",
+  "1H_Crossbow",
+  "2H_Crossbow",
+  "Knife",
+  "Throwable",
+  "Rogue_Cape",
+  "Rogue_Head_Hooded"
+ ],
+ "_capas": [
+  "Knight_Cape",
+  "Barbarian_Cape",
+  "Mage_Cape",
+  "Rogue_Cape"
+ ],
+ "_escala": 0.74,
+ "classes": {
+  "lutador": {
+   "arquivo": "Barbarian.glb",
+   "mostrar": [
+    "2H_Axe",
+    "Barbarian_Hat",
+    "Barbarian_Cape"
+   ],
+   "anim": {
+    "parado": "2H_Melee_Idle",
+    "ataque": [
+     "2H_Melee_Attack_Chop",
+     "2H_Melee_Attack_Slice"
+    ],
+    "habilidade": "2H_Melee_Attack_Spin"
+   }
+  },
+  "guardiao": {
+   "arquivo": "Knight.glb",
+   "mostrar": [
+    "1H_Sword",
+    "Badge_Shield",
+    "Knight_Helmet",
+    "Knight_Cape"
+   ],
+   "anim": {
+    "ataque": [
+     "1H_Melee_Attack_Chop",
+     "1H_Melee_Attack_Slice_Horizontal"
+    ],
+    "habilidade": "Block_Attack"
+   }
+  },
+  "furtivo": {
+   "arquivo": "Rogue_Hooded.glb",
+   "mostrar": [
+    "Knife",
+    "Knife_Offhand",
+    "Rogue_Cape",
+    "Rogue_Head_Hooded"
+   ],
+   "anim": {
+    "ataque": [
+     "Dualwield_Melee_Attack_Stab",
+     "Dualwield_Melee_Attack_Chop"
+    ],
+    "habilidade": "Dualwield_Melee_Attack_Slice"
+   }
+  },
+  "arqueiro": {
+   "arquivo": "Rogue.glb",
+   "mostrar": [
+    "2H_Crossbow",
+    "Rogue_Cape"
+   ],
+   "anim": {
+    "parado": "2H_Ranged_Aiming",
+    "ataque": [
+     "2H_Ranged_Shoot"
+    ],
+    "habilidade": "2H_Ranged_Shoot"
+   }
+  },
+  "mago": {
+   "arquivo": "Mage.glb",
+   "mostrar": [
+    "2H_Staff",
+    "Mage_Hat",
+    "Mage_Cape"
+   ],
+   "anim": {
+    "ataque": [
+     "Spellcast_Shoot"
+    ],
+    "habilidade": "Spellcast_Long"
+   }
+  },
+  "curandeiro": {
+   "arquivo": "Mage.glb",
+   "mostrar": [
+    "1H_Wand",
+    "Spellbook_open",
+    "Mage_Cape"
+   ],
+   "tinta": [
+    0.95,
+    0.95,
+    1.1
+   ],
+   "anim": {
+    "ataque": [
+     "Spellcast_Shoot"
+    ],
+    "habilidade": "Spellcast_Raise"
+   }
+  },
+  "runico": {
+   "arquivo": "Knight.glb",
+   "mostrar": [
+    "2H_Sword",
+    "Knight_Cape"
+   ],
+   "tinta": [
+    0.9,
+    0.95,
+    1.15
+   ],
+   "anim": {
+    "parado": "2H_Melee_Idle",
+    "ataque": [
+     "2H_Melee_Attack_Slice",
+     "2H_Melee_Attack_Stab"
+    ],
+    "habilidade": "2H_Melee_Attack_Spinning"
+   }
+  }
+ },
+ "racas": {
+  "humano": {
+   "escala": 1.0
+  },
+  "silvano": {
+   "escala": 0.97,
+   "tinta": [
+    0.95,
+    1.05,
+    0.95
+   ]
+  },
+  "umbral": {
+   "escala": 1.0,
+   "tinta": [
+    0.78,
+    0.74,
+    0.92
+   ]
+  },
+  "gigante": {
+   "escala": 1.17,
+   "tinta": [
+    0.92,
+    0.88,
+    0.85
+   ]
+  },
+  "anao": {
+   "escala": 0.86,
+   "largura": 1.18,
+   "tinta": [
+    1.05,
+    0.95,
+    0.88
+   ]
+  },
+  "feral": {
+   "escala": 1.03,
+   "tinta": [
+    0.95,
+    0.82,
+    0.7
+   ]
+  }
+ },
+ "faccoes": {
+  "aurora": [
+   1.0,
+   0.85,
+   0.35
+  ],
+  "pacto": [
+   0.55,
+   0.3,
+   0.75
+  ]
+ },
+ "mobs": {
+  "saqueador": {
+   "arquivo": "Barbarian.glb",
+   "mostrar": [
+    "1H_Axe",
+    "Barbarian_Round_Shield"
+   ],
+   "tinta": [
+    0.75,
+    0.55,
+    0.5
+   ],
+   "capa": [
+    0.45,
+    0.12,
+    0.1
+   ],
+   "anim": {
+    "ataque": [
+     "1H_Melee_Attack_Chop"
+    ]
+   }
+  },
+  "arqueiro_espectral": {
+   "arquivo": "Skeleton_Rogue.glb",
+   "fonte": "esqueletos",
+   "arma": "Skeleton_Crossbow.gltf",
+   "tinta": [
+    0.7,
+    1.0,
+    1.0
+   ],
+   "brilho": [
+    0.05,
+    0.25,
+    0.25
+   ],
+   "anim": {
+    "parado": "2H_Ranged_Aiming",
+    "ataque": [
+     "2H_Ranged_Shoot"
+    ]
+   }
+  },
+  "esqueleto_lacaio": {
+   "arquivo": "Skeleton_Minion.glb",
+   "fonte": "esqueletos",
+   "arma": "Skeleton_Blade.gltf",
+   "anim": {
+    "ataque": [
+     "1H_Melee_Attack_Chop",
+     "1H_Melee_Attack_Slice_Diagonal"
+    ]
+   }
+  },
+  "esqueleto_guerreiro": {
+   "arquivo": "Skeleton_Warrior.glb",
+   "fonte": "esqueletos",
+   "arma": "Skeleton_Axe.gltf",
+   "escudo": "Skeleton_Shield_Large_A.gltf",
+   "anim": {
+    "ataque": [
+     "1H_Melee_Attack_Chop"
+    ]
+   }
+  },
+  "esqueleto_mago": {
+   "arquivo": "Skeleton_Mage.glb",
+   "fonte": "esqueletos",
+   "arma": "Skeleton_Staff.gltf",
+   "brilho": [
+    0.15,
+    0.05,
+    0.2
+   ],
+   "anim": {
+    "parado": "Idle",
+    "ataque": [
+     "Spellcast_Shoot"
+    ]
+   }
+  },
+  "rei_esqueleto": {
+   "arquivo": "Skeleton_Warrior.glb",
+   "fonte": "esqueletos",
+   "arma": "Skeleton_Blade.gltf",
+   "escudo": "Skeleton_Shield_Large_B.gltf",
+   "tinta": [
+    0.62,
+    0.56,
+    0.6
+   ],
+   "brilho": [
+    0.12,
+    0.0,
+    0.01
+   ],
+   "anim": {
+    "parado": "2H_Melee_Idle",
+    "ataque": [
+     "1H_Melee_Attack_Jump_Chop",
+     "1H_Melee_Attack_Chop"
+    ],
+    "especial": "2H_Melee_Attack_Spinning"
+   }
+  }
+ },
+ "soldados": {
+  "aurora": [
+   {
+    "arquivo": "Knight.glb",
+    "mostrar": [
+     "1H_Sword",
+     "Round_Shield",
+     "Knight_Helmet",
+     "Knight_Cape"
+    ],
+    "anim": {
+     "ataque": [
+      "1H_Melee_Attack_Chop"
+     ]
+    }
+   },
+   {
+    "arquivo": "Rogue.glb",
+    "mostrar": [
+     "2H_Crossbow",
+     "Rogue_Cape"
+    ],
+    "anim": {
+     "parado": "2H_Ranged_Aiming",
+     "ataque": [
+      "2H_Ranged_Shoot"
+     ]
+    }
+   }
+  ],
+  "pacto": [
+   {
+    "arquivo": "Barbarian.glb",
+    "mostrar": [
+     "1H_Axe",
+     "Barbarian_Round_Shield",
+     "Barbarian_Hat",
+     "Barbarian_Cape"
+    ],
+    "tinta": [
+     0.85,
+     0.8,
+     0.95
+    ],
+    "anim": {
+     "ataque": [
+      "1H_Melee_Attack_Chop"
+     ]
+    }
+   },
+   {
+    "arquivo": "Rogue_Hooded.glb",
+    "mostrar": [
+     "2H_Crossbow",
+     "Rogue_Cape",
+     "Rogue_Head_Hooded"
+    ],
+    "tinta": [
+     0.8,
+     0.75,
+     0.9
+    ],
+    "anim": {
+     "parado": "2H_Ranged_Aiming",
+     "ataque": [
+      "2H_Ranged_Shoot"
+     ]
+    }
+   }
+  ]
+ },
+ "npcs": {
+  "mercadora": {
+   "arquivo": "Rogue.glb",
+   "mostrar": [
+    "Rogue_Cape"
+   ],
+   "capa": [
+    0.6,
+    0.25,
+    0.5
+   ]
+  },
+  "ferreiro": {
+   "arquivo": "Barbarian.glb",
+   "mostrar": [
+    "2H_Axe"
+   ],
+   "tinta": [
+    1.0,
+    0.9,
+    0.85
+   ]
+  },
+  "capita": {
+   "arquivo": "Knight.glb",
+   "mostrar": [
+    "1H_Sword",
+    "Badge_Shield",
+    "Knight_Cape"
+   ],
+   "capa": [
+    0.25,
+    0.35,
+    0.8
+   ]
+  },
+  "sabio": {
+   "arquivo": "Mage.glb",
+   "mostrar": [
+    "Spellbook_open",
+    "Mage_Hat",
+    "Mage_Cape"
+   ],
+   "capa": [
+    0.2,
+    0.45,
+    0.35
+   ]
+  },
+  "cavalarica": {
+   "arquivo": "Barbarian.glb",
+   "mostrar": [
+    "Barbarian_Hat"
+   ],
+   "tinta": [
+    0.95,
+    0.9,
+    0.8
+   ],
+   "capa": [
+    0.4,
+    0.3,
+    0.15
+   ]
+  }
+ },
+ "_chapeus": [
+  "Knight_Helmet",
+  "Barbarian_Hat",
+  "Mage_Hat",
+  "Rogue_Head_Hooded"
+ ],
+ "_armasItem": {
+  "espada": {
+   "d": "sword_1handed.gltf"
+  },
+  "duas_maos": {
+   "d": "sword_2handed.gltf"
+  },
+  "machado": {
+   "d": "axe_1handed.gltf"
+  },
+  "maca": {
+   "d": "axe_2handed.gltf"
+  },
+  "adaga": {
+   "d": "dagger.gltf",
+   "e": "dagger.gltf"
+  },
+  "arco": {
+   "d": "crossbow_2handed.gltf"
+  },
+  "besta": {
+   "d": "crossbow_1handed.gltf"
+  },
+  "cajado": {
+   "d": "staff.gltf"
+  },
+  "orbe": {
+   "d": "wand.gltf",
+   "e": "spellbook_open.gltf"
+  },
+  "cetro": {
+   "d": "wand.gltf",
+   "e": "spellbook_closed.gltf"
+  },
+  "escudo": {
+   "e": "shield_round.gltf"
+  }
+ },
+ "_texturas": "assets/texturas/",
+ "_mixamo": "mixamo/glb/",
+ "mixamo": {
+  "classes": {
+   "guardiao": {
+    "personagem": "paladino",
+    "armaPropria": true,
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "ss_idle",
+     "andar": "ss_walk",
+     "correr": "ss_run",
+     "ataque": [
+      "ss_slash",
+      "ss_attack"
+     ],
+     "habilidade": "ss_attack",
+     "especial": "giro"
+    }
+   },
+   "lutador": {
+    "personagem": "cavaleiro",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "ss_idle",
+     "andar": "ss_walk",
+     "correr": "ss_run",
+     "ataque": [
+      "gs_slash",
+      "ss_slash"
+     ],
+     "habilidade": "giro",
+     "especial": "giro"
+    }
+   },
+   "arqueiro": {
+    "personagem": "arqueira",
+    "armaPropria": true,
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "arco_mirar",
+     "andar": "andar",
+     "correr": "correr",
+     "ataque": [
+      "arco_tiro"
+     ],
+     "habilidade": "arco_tiro"
+    }
+   },
+   "furtivo": {
+    "personagem": "ninja",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "respirar",
+     "andar": "andar",
+     "correr": "correr",
+     "ataque": [
+      "ss_slash",
+      "ss_attack"
+     ],
+     "habilidade": "giro"
+    }
+   },
+   "mago": {
+    "personagem": "mago",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "respirar",
+     "andar": "andar",
+     "correr": "correr",
+     "ataque": [
+      "magia1"
+     ],
+     "habilidade": "magia_area"
+    }
+   },
+   "curandeiro": {
+    "personagem": "feiticeira",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "respirar",
+     "andar": "andar",
+     "correr": "correr",
+     "ataque": [
+      "magia1"
+     ],
+     "habilidade": "cura"
+    }
+   },
+   "runico": {
+    "personagem": "runico",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "ss_idle",
+     "andar": "ss_walk",
+     "correr": "ss_run",
+     "ataque": [
+      "gs_slash"
+     ],
+     "habilidade": "magia_area",
+     "especial": "giro"
+    }
+   }
+  },
+  "npcs": {
+   "mercadora": {
+    "personagem": "camponesa",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "respirar",
+     "andar": "andar",
+     "correr": "correr"
+    }
+   },
+   "cavalarica": {
+    "personagem": "campones",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "respirar",
+     "andar": "andar",
+     "correr": "correr"
+    }
+   },
+   "capita": {
+    "personagem": "guarda1",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "ss_idle",
+     "andar": "ss_walk",
+     "correr": "ss_run"
+    }
+   },
+   "ferreiro": {
+    "personagem": "campones",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "respirar",
+     "andar": "andar",
+     "correr": "correr"
+    }
+   },
+   "sabio": {
+    "personagem": "feiticeira",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "respirar",
+     "andar": "andar",
+     "correr": "correr"
+    }
+   }
+  },
+  "soldados": {
+   "aurora": [
+    {
+     "personagem": "guarda1",
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "ss_idle",
+      "andar": "ss_walk",
+      "correr": "ss_run",
+      "ataque": [
+       "ss_slash",
+       "ss_attack"
+      ]
+     }
+    },
+    {
+     "personagem": "guarda2",
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "arco_mirar",
+      "andar": "andar",
+      "correr": "correr",
+      "ataque": [
+       "arco_tiro"
+      ]
+     }
+    }
+   ],
+   "pacto": [
+    {
+     "personagem": "nightshade",
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "ss_idle",
+      "andar": "ss_walk",
+      "correr": "ss_run",
+      "ataque": [
+       "ss_slash",
+       "gs_slash"
+      ]
+     }
+    },
+    {
+     "personagem": "heraklios",
+     "anim": {
+      "esquiva": "rolar",
+      "golpe": "impacto",
+      "morte": "morte",
+      "nadar": "nadar",
+      "boiar": "boiar",
+      "sentado": "sentado",
+      "vitoria": "vitoria",
+      "parado": "arco_mirar",
+      "andar": "andar",
+      "correr": "correr",
+      "ataque": [
+       "arco_tiro"
+      ]
+     }
+    }
+   ]
+  },
+  "mobs": {
+   "saqueador": {
+    "personagem": "brute",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "respirar",
+     "andar": "andar",
+     "correr": "correr",
+     "ataque": [
+      "ss_slash",
+      "ss_attack"
+     ]
+    }
+   },
+   "esqueleto_lacaio": {
+    "personagem": "esqueleto",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "zumbi_morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "zumbi_idle",
+     "andar": "zumbi_andar",
+     "correr": "zumbi_andar",
+     "ataque": [
+      "zumbi_ataque"
+     ]
+    }
+   },
+   "esqueleto_guerreiro": {
+    "personagem": "zumbi",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "zumbi_morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "zumbi_idle",
+     "andar": "zumbi_andar",
+     "correr": "zumbi_andar",
+     "ataque": [
+      "zumbi_ataque"
+     ]
+    }
+   },
+   "esqueleto_mago": {
+    "personagem": "vampiro",
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "respirar",
+     "andar": "andar",
+     "correr": "correr",
+     "ataque": [
+      "magia1"
+     ]
+    }
+   },
+   "arqueiro_espectral": {
+    "personagem": "esqueleto",
+    "tinta": [
+     0.75,
+     1,
+     1
+    ],
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "arco_mirar",
+     "andar": "andar",
+     "correr": "correr",
+     "ataque": [
+      "arco_tiro"
+     ]
+    }
+   },
+   "rei_esqueleto": {
+    "personagem": "maw",
+    "escala": 0.75,
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "zumbi_morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "mut_idle",
+     "andar": "mut_correr",
+     "correr": "mut_correr",
+     "ataque": [
+      "mut_ataque"
+     ],
+     "especial": "mut_ataque"
+    }
+   },
+   "golem_musgo": {
+    "personagem": "warrok",
+    "escala": 0.8,
+    "anim": {
+     "esquiva": "rolar",
+     "golpe": "impacto",
+     "morte": "zumbi_morte",
+     "nadar": "nadar",
+     "boiar": "boiar",
+     "sentado": "sentado",
+     "vitoria": "vitoria",
+     "parado": "mut_idle",
+     "andar": "mut_correr",
+     "correr": "mut_correr",
+     "ataque": [
+      "mut_ataque"
+     ],
+     "especial": "mut_ataque"
+    }
+   }
+  }
+ }
+}

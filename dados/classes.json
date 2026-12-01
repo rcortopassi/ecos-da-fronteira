@@ -1,0 +1,138 @@
+{
+ "lutador": {
+  "nome": "Lutador",
+  "papel": "dano corpo a corpo",
+  "alcance": 2.2,
+  "tipoDano": "fisico",
+  "atributoAtaque": "FOR",
+  "bonus": {
+   "FOR": 4,
+   "VIT": 2
+  },
+  "porNivel": {
+   "vida": 14,
+   "mana": 3
+  },
+  "armas": [
+   "espada",
+   "machado",
+   "duas_maos"
+  ]
+ },
+ "guardiao": {
+  "nome": "Guardião",
+  "papel": "defesa",
+  "alcance": 2.0,
+  "tipoDano": "fisico",
+  "atributoAtaque": "FOR",
+  "bonus": {
+   "VIT": 5,
+   "FOR": 1
+  },
+  "porNivel": {
+   "vida": 18,
+   "mana": 3
+  },
+  "armas": [
+   "espada",
+   "maca",
+   "escudo"
+  ]
+ },
+ "furtivo": {
+  "nome": "Furtivo",
+  "papel": "crítico e esquiva",
+  "alcance": 1.8,
+  "tipoDano": "fisico",
+  "atributoAtaque": "DES",
+  "bonus": {
+   "DES": 4,
+   "SOR": 2
+  },
+  "porNivel": {
+   "vida": 11,
+   "mana": 4
+  },
+  "armas": [
+   "adaga",
+   "garras"
+  ]
+ },
+ "arqueiro": {
+  "nome": "Arqueiro",
+  "papel": "dano à distância",
+  "alcance": 18,
+  "tipoDano": "fisico",
+  "atributoAtaque": "DES",
+  "bonus": {
+   "DES": 5,
+   "FOR": 1
+  },
+  "porNivel": {
+   "vida": 10,
+   "mana": 4
+  },
+  "armas": [
+   "arco",
+   "besta"
+  ]
+ },
+ "mago": {
+  "nome": "Mago",
+  "papel": "dano mágico em área",
+  "alcance": 16,
+  "tipoDano": "magico",
+  "atributoAtaque": "INT",
+  "bonus": {
+   "INT": 5,
+   "SAB": 1
+  },
+  "porNivel": {
+   "vida": 8,
+   "mana": 9
+  },
+  "armas": [
+   "cajado",
+   "orbe"
+  ]
+ },
+ "curandeiro": {
+  "nome": "Curandeiro",
+  "papel": "cura e suporte",
+  "alcance": 14,
+  "tipoDano": "magico",
+  "atributoAtaque": "SAB",
+  "bonus": {
+   "SAB": 5,
+   "VIT": 1
+  },
+  "porNivel": {
+   "vida": 10,
+   "mana": 8
+  },
+  "armas": [
+   "cetro",
+   "cajado"
+  ]
+ },
+ "runico": {
+  "nome": "Lâmina Rúnica",
+  "papel": "híbrido: espada e runas",
+  "alcance": 2.4,
+  "tipoDano": "magico",
+  "atributoAtaque": "INT",
+  "bonus": {
+   "INT": 3,
+   "FOR": 2,
+   "VIT": 1
+  },
+  "porNivel": {
+   "vida": 13,
+   "mana": 6
+  },
+  "armas": [
+   "duas_maos",
+   "espada"
+  ]
+ }
+}

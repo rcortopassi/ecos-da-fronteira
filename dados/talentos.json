@@ -1,0 +1,59 @@
+[
+ {
+  "id": "vigor",
+  "nome": "Vigor",
+  "descricao": "+4% de vida máxima por nível.",
+  "max": 5,
+  "efeito": {
+   "vidaMax": 0.04
+  }
+ },
+ {
+  "id": "furia",
+  "nome": "Fúria",
+  "descricao": "+3% de ataque por nível.",
+  "max": 5,
+  "efeito": {
+   "ataque": 0.03
+  }
+ },
+ {
+  "id": "couraca",
+  "nome": "Couraça",
+  "descricao": "+4% de defesa e resistência mágica por nível.",
+  "max": 5,
+  "efeito": {
+   "defesa": 0.04,
+   "resistMagica": 0.04
+  }
+ },
+ {
+  "id": "precisao",
+  "nome": "Olho de Falcão",
+  "descricao": "+1,5% de chance de crítico por nível.",
+  "max": 5,
+  "efeito": {
+   "critico": 0.015
+  }
+ },
+ {
+  "id": "reflexos",
+  "nome": "Reflexos",
+  "descricao": "+1% de esquiva e rolamento 8% mais rápido por nível.",
+  "max": 5,
+  "efeito": {
+   "esquiva": 0.01,
+   "recargaEsquiva": -0.08
+  }
+ },
+ {
+  "id": "mente",
+  "nome": "Mente Clara",
+  "descricao": "+6% de mana e regeneração de mana por nível.",
+  "max": 5,
+  "efeito": {
+   "manaMax": 0.06,
+   "regenMana": 0.06
+  }
+ }
+]

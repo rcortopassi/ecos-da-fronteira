@@ -1,0 +1,12 @@
+{
+  "maximo": 10,
+  "chances":    [1.0, 0.95, 0.9, 0.8, 0.7, 0.55, 0.45, 0.35, 0.25, 0.15],
+  "custo":      [10, 20, 35, 50, 80, 120, 170, 240, 330, 450],
+  "perdaFalha": [0, 0, 0, 0, 1, 1, 1, 2, 2, 2],
+  "multPorNivel": 0.1,
+  "planoPorNivel": 1,
+  "pedra": "pedra_lumen",
+  "protecao": "pergaminho_protecao",
+  "custoRemoverGemas": 50,
+  "encaixesPadrao": { "arma": 2, "armadura": 1, "acessorio": 1 }
+}

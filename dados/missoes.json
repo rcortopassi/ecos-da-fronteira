@@ -1,0 +1,199 @@
+[
+ {
+  "id": "limpeza_brejo",
+  "npc": "capita",
+  "nome": "Limpeza do Brejo",
+  "nivel": 1,
+  "tipo": "matar",
+  "alvo": [
+   "gosma"
+  ],
+  "qtd": 6,
+  "texto": "As gosmas estão sujando a água dos Campos do Vento. Elimine 6 delas.",
+  "recompensa": {
+   "xp": 160,
+   "moedas": 40,
+   "itens": [
+    [
+     "pocao_vida_menor",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "dentes_vento",
+  "npc": "capita",
+  "nome": "Dentes no Vento",
+  "nivel": 2,
+  "requer": "limpeza_brejo",
+  "tipo": "matar",
+  "alvo": [
+   "lobo"
+  ],
+  "qtd": 6,
+  "texto": "Os lobos cinzentos atacam viajantes na estrada leste. Abata 6.",
+  "recompensa": {
+   "xp": 320,
+   "moedas": 80,
+   "itens": [
+    [
+     "elmo_couro",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "os_errantes",
+  "npc": "capita",
+  "nome": "Os Errantes",
+  "nivel": 3,
+  "requer": "dentes_vento",
+  "tipo": "matar",
+  "alvo": [
+   "saqueador"
+  ],
+  "qtd": 5,
+  "texto": "Saqueadores acampam ao norte dos campos. Derrube 5.",
+  "recompensa": {
+   "xp": 600,
+   "moedas": 150,
+   "itens": [
+    [
+     "pergaminho_protecao",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "peles_inverno",
+  "npc": "mercadora",
+  "nome": "Peles para o Inverno",
+  "nivel": 2,
+  "tipo": "coletar",
+  "item": "pele_lobo",
+  "qtd": 5,
+  "texto": "Preciso de 5 peles de lobo para costurar mantos. Pago bem!",
+  "recompensa": {
+   "xp": 220,
+   "moedas": 120,
+   "itens": [
+    [
+     "pocao_vida_media",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "corcel_digno",
+  "npc": "cavalarica",
+  "nome": "Um Corcel Digno",
+  "nivel": 3,
+  "tipo": "coletar",
+  "item": "pele_lobo",
+  "qtd": 8,
+  "texto": "Traga 8 peles de lobo para a sela, e o corcel é seu sem pagar nada.",
+  "recompensa": {
+   "xp": 300,
+   "moedas": 0,
+   "itens": [
+    [
+     "apito_corcel",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "sangue_fronteira",
+  "npc": "capita",
+  "nome": "Sangue na Fronteira",
+  "nivel": 4,
+  "tipo": "abates",
+  "qtd": 10,
+  "texto": "A Fronteira Partida precisa de você. Abata 10 inimigos da facção rival.",
+  "recompensa": {
+   "xp": 900,
+   "moedas": 300,
+   "itens": [
+    [
+     "anel_sorte",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "coracao_bosque",
+  "npc": "sabio",
+  "nome": "O Coração do Bosque",
+  "nivel": 6,
+  "tipo": "coletar",
+  "item": "coracao_musgo",
+  "qtd": 1,
+  "texto": "O Golem de Musgo guarda um coração vivo. Derrote-o e traga o Coração de Musgo.",
+  "recompensa": {
+   "xp": 1600,
+   "moedas": 400,
+   "itens": [
+    [
+     "colar_sabio",
+     1
+    ],
+    [
+     "pocao_vida_maior",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "po_ossos",
+  "npc": "sabio",
+  "nome": "Pó de Ossos",
+  "nivel": 9,
+  "requer": "coracao_bosque",
+  "tipo": "matar",
+  "alvo": [
+   "esqueleto_lacaio",
+   "esqueleto_guerreiro",
+   "esqueleto_mago"
+  ],
+  "qtd": 12,
+  "texto": "Nas Ruínas de Cinza os mortos andam. Desfaça 12 esqueletos.",
+  "recompensa": {
+   "xp": 2400,
+   "moedas": 600,
+   "itens": [
+    [
+     "pergaminho_protecao",
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "id": "rei_sem_coroa",
+  "npc": "sabio",
+  "nome": "O Rei sem Coroa",
+  "nivel": 10,
+  "requer": "po_ossos",
+  "tipo": "coletar",
+  "item": "coroa_varnath",
+  "qtd": 1,
+  "texto": "Varnath ainda se acha rei. Derrube-o e traga a coroa partida.",
+  "recompensa": {
+   "xp": 5000,
+   "moedas": 1200,
+   "itens": [
+    [
+     "pocao_vida_maior",
+     5
+    ]
+   ]
+  }
+ }
+]

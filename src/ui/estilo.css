@@ -1,0 +1,78 @@
+:root { --fundo: rgba(14,14,24,.88); --borda: #6b5a35; --ouro: #e8c45a; --texto: #e9e4d8; --suave: #a9a39a; }
+#ui { position: fixed; inset: 0; pointer-events: none; font-family: Georgia, 'Times New Roman', serif; color: var(--texto); user-select: none; }
+#ui .vivo { pointer-events: auto; }
+.caixa { background: var(--fundo); border: 1px solid var(--borda); border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.5); }
+.titulo { color: var(--ouro); font-size: 17px; letter-spacing: .5px; margin: 0 0 8px; }
+button.bt { background: linear-gradient(#3b3424, #241f15); color: var(--texto); border: 1px solid var(--borda); border-radius: 5px; padding: 5px 10px; font: 13px Georgia, serif; cursor: pointer; }
+button.bt:hover:not(:disabled) { border-color: var(--ouro); color: #fff; }
+button.bt:disabled { opacity: .4; cursor: default; }
+button.bt.ativo { background: linear-gradient(#6b5a25, #3d3214); color: #fff; }
+/* status */
+#status { position: absolute; left: 12px; top: 12px; width: 270px; padding: 10px 12px; }
+#status .nome { font-size: 15px; color: var(--ouro); } #status .sub { font-size: 12px; color: var(--suave); margin-bottom: 6px; }
+.barra { position: relative; height: 14px; background: #1c1c22; border: 1px solid #000; border-radius: 3px; margin: 4px 0; overflow: hidden; }
+.barra > i { position: absolute; inset: 0 auto 0 0; display: block; transition: width .15s; }
+.barra > span { position: relative; font-size: 10.5px; display: block; text-align: center; line-height: 14px; text-shadow: 0 0 3px #000; }
+.vida > i { background: linear-gradient(#e04848, #8c1c1c); } .mana > i { background: linear-gradient(#4f8ef0, #1d3f8c); }
+.xp { height: 8px; } .xp > i { background: linear-gradient(#b58cff, #6a3fb8); } .xp > span { line-height: 8px; font-size: 0; }
+#buffs { font-size: 11px; color: #ffd98a; min-height: 14px; }
+/* alvo */
+#alvo { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); width: 300px; padding: 6px 10px; text-align: center; display: none; }
+#alvo .nome { font-size: 14px; } #alvo.chefe { width: 420px; border-color: #a33; } #alvo.chefe .nome { color: #ff7070; font-size: 16px; }
+/* mapa */
+#mapa { position: absolute; right: 12px; top: 12px; padding: 6px; text-align: center; }
+#mapa canvas { display: block; border-radius: 50%; background: #222a1c; border: 1px solid var(--borda); }
+#mapa .nome { font-size: 12px; color: var(--ouro); margin-top: 4px; }
+/* atalhos */
+#atalhos { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; }
+.slot { position: relative; width: 64px; height: 56px; border: 1px solid #555; border-radius: 6px; background: #1b1b26; font-size: 10.5px; text-align: center; padding: 3px; box-sizing: border-box; overflow: hidden; cursor: pointer; }
+.slot b { display: block; color: var(--ouro); font-size: 11px; } .slot.pronto { border-color: #8fc6ff; } .slot.bloq { opacity: .4; }
+.slot .cd { position: absolute; inset: 0; background: rgba(0,0,0,.6); color: #ffd23f; font-size: 20px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+#menuBt { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 5px; padding: 6px; }
+#dica { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); font-size: 14px; color: #fff; text-shadow: 0 0 4px #000, 0 0 8px #000; }
+#aviso { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); font-size: 26px; color: var(--ouro); text-shadow: 0 0 6px #000, 0 0 12px #000; opacity: 0; transition: opacity .5s; text-align: center; }
+#guerra { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); padding: 4px 14px; font-size: 13px; display: none; }
+/* painéis */
+.painel { position: absolute; padding: 14px 16px; max-height: 80vh; overflow: auto; font-size: 13px; }
+.painel.centro { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.painel .fechar { position: absolute; right: 8px; top: 6px; cursor: pointer; color: var(--suave); font-size: 18px; }
+.lin { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 0; }
+.inv { display: grid; grid-template-columns: 150px 330px; gap: 10px; }
+.grade { display: grid; grid-template-columns: repeat(6, 52px); gap: 4px; }
+.cel { height: 60px; border: 1px solid #444; border-radius: 4px; background: #1b1b26; font-size: 10px; padding: 2px; box-sizing: border-box; overflow: hidden; cursor: pointer; text-align: center; line-height: 1.15; }
+.cel:hover { border-color: var(--ouro); } .cel.sel { border-color: #ffd23f; box-shadow: 0 0 6px #ffd23f; }
+.eq { font-size: 11.5px; padding: 4px 6px; border: 1px solid #444; border-radius: 4px; margin-bottom: 3px; cursor: pointer; background: #1b1b26; }
+.eq.sel { border-color: #ffd23f; }
+.info { min-height: 92px; white-space: pre-line; font-size: 12.5px; background: #111118; border: 1px solid #333; border-radius: 4px; padding: 6px; margin-top: 8px; }
+.hab { border: 1px solid #444; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+.loja { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.npcfala { font-style: italic; line-height: 1.5; max-width: 440px; margin: 6px 0 12px; }
+/* menu */
+#menu { position: fixed; inset: 0; overflow: auto; display: flex; align-items: safe center; justify-content: flex-start; padding-left: 4vw; box-sizing: border-box; background: linear-gradient(90deg, rgba(8,8,16,.85) 0%, rgba(8,8,16,.55) 45%, rgba(8,8,16,0) 70%); font-family: Georgia, serif; color: var(--texto); z-index: 10; }
+#menu h1 { font-size: 46px; color: var(--ouro); letter-spacing: 3px; margin: 0 0 4px; text-shadow: 0 0 20px rgba(232,196,90,.4); text-align: center; }
+#menu .lema { text-align: center; color: var(--suave); margin-bottom: 26px; font-style: italic; }
+#menu .col { display: flex; flex-direction: column; gap: 10px; align-items: stretch; width: 260px; margin: 0 auto; }
+#menu button.bt { font-size: 16px; padding: 10px; }
+.criar { width: 820px; max-width: 94vw; box-sizing: border-box; padding: 22px 26px; max-height: 94vh; overflow: auto; }
+.criar .opcoes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.criar .card { flex: 1; min-width: 120px; border: 1px solid #444; border-radius: 6px; padding: 8px; cursor: pointer; background: #17171f; font-size: 12px; }
+.criar .card.sel { border-color: var(--ouro); background: #2a2414; } .criar .card b { color: var(--ouro); font-size: 14px; display: block; }
+.criar input { background: #111; color: #fff; border: 1px solid var(--borda); border-radius: 4px; padding: 7px; font: 15px Georgia, serif; width: 260px; }
+.criar .prev { font-size: 12.5px; color: var(--suave); line-height: 1.6; }
+.carregando { position: fixed; inset: 0; background: #07070d; color: var(--ouro); display: flex; align-items: center; justify-content: center; font: 22px Georgia, serif; z-index: 20; }
+@media (max-width: 1050px) {
+  #menuBt { bottom: 84px; } #status { width: 210px; padding: 8px; } #status .sub { font-size: 10.5px; }
+  #mapa canvas { width: 110px; height: 110px; } #missoes { top: auto; bottom: 150px; width: 170px; font-size: 11px; } #dica { bottom: 140px; } .slot { width: 54px; font-size: 9.5px; }
+}
+
+.cel { position: relative; padding: 0; } .cel .ico { width: 100%; height: 100%; display: block; border-radius: 3px; }
+.cel .qtd { position: absolute; right: 2px; bottom: 1px; color: #fff; font-size: 11px; text-shadow: 0 0 3px #000; }
+.cel .ref { position: absolute; left: 2px; top: 1px; color: #ffd23f; font-size: 11px; font-style: normal; text-shadow: 0 0 3px #000; }
+.ico-p { width: 20px; height: 20px; vertical-align: middle; margin-right: 5px; border-radius: 3px; }
+#missoes { position: absolute; right: 12px; top: 200px; width: 230px; padding: 8px 10px; font-size: 12px; display: none; }
+#missoes b { color: var(--ouro); display: block; margin-top: 4px; } #missoes .ok { color: #9be37a; }
+
+.capa { padding: 26px 30px; } #menu h1 { text-align: left; } #menu .lema { text-align: left; } #menu .col { margin: 0; }
+.criar { width: 640px; } .criar .card { min-width: 100px; }
+
+@media (max-width: 1050px) { #missoes { top: auto; bottom: 150px; width: 170px; font-size: 11px; } }

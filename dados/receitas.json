@@ -1,0 +1,105 @@
+[
+ {
+  "id": "r_pocao_media",
+  "estacao": "alquimia",
+  "item": "pocao_vida_media",
+  "qtd": 2,
+  "ingredientes": [
+   [
+    "erva_verde",
+    3
+   ]
+  ],
+  "moedas": 5
+ },
+ {
+  "id": "r_pocao_maior",
+  "estacao": "alquimia",
+  "item": "pocao_vida_maior",
+  "qtd": 1,
+  "ingredientes": [
+   [
+    "flor_lunar",
+    2
+   ],
+   [
+    "erva_verde",
+    2
+   ]
+  ],
+  "moedas": 15
+ },
+ {
+  "id": "r_mana",
+  "estacao": "alquimia",
+  "item": "pocao_mana_menor",
+  "qtd": 2,
+  "ingredientes": [
+   [
+    "flor_lunar",
+    1
+   ]
+  ],
+  "moedas": 5
+ },
+ {
+  "id": "r_pedra",
+  "estacao": "forja",
+  "item": "pedra_lumen",
+  "qtd": 1,
+  "ingredientes": [
+   [
+    "minerio_ferro",
+    3
+   ]
+  ],
+  "moedas": 10
+ },
+ {
+  "id": "r_protecao",
+  "estacao": "forja",
+  "item": "pergaminho_protecao",
+  "qtd": 1,
+  "ingredientes": [
+   [
+    "minerio_prata",
+    4
+   ],
+   [
+    "pedra_lumen",
+    1
+   ]
+  ],
+  "moedas": 60
+ },
+ {
+  "id": "r_gema",
+  "estacao": "forja",
+  "item": "gema_rubi",
+  "qtd": 1,
+  "ingredientes": [
+   [
+    "minerio_prata",
+    3
+   ]
+  ],
+  "moedas": 40
+ },
+ {
+  "id": "r_peitoral_malha",
+  "estacao": "forja",
+  "item": "peitoral_malha",
+  "qtd": 1,
+  "ingredientes": [
+   [
+    "minerio_ferro",
+    8
+   ],
+   [
+    "pele_lobo",
+    3
+   ]
+  ],
+  "moedas": 50
+ }
+]

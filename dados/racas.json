@@ -1,0 +1,112 @@
+{
+ "humano": {
+  "nome": "Humano",
+  "faccao": "aurora",
+  "base": {
+   "FOR": 10,
+   "DES": 10,
+   "VIT": 10,
+   "INT": 10,
+   "SAB": 10,
+   "SOR": 10
+  },
+  "classes": [
+   "lutador",
+   "guardiao",
+   "arqueiro",
+   "curandeiro",
+   "runico"
+  ]
+ },
+ "silvano": {
+  "nome": "Silvano",
+  "faccao": "aurora",
+  "base": {
+   "FOR": 8,
+   "DES": 12,
+   "VIT": 8,
+   "INT": 12,
+   "SAB": 11,
+   "SOR": 9
+  },
+  "classes": [
+   "furtivo",
+   "arqueiro",
+   "mago",
+   "curandeiro"
+  ]
+ },
+ "umbral": {
+  "nome": "Umbral",
+  "faccao": "pacto",
+  "base": {
+   "FOR": 9,
+   "DES": 12,
+   "VIT": 8,
+   "INT": 12,
+   "SAB": 9,
+   "SOR": 10
+  },
+  "classes": [
+   "furtivo",
+   "arqueiro",
+   "mago",
+   "curandeiro",
+   "runico"
+  ]
+ },
+ "gigante": {
+  "nome": "Gigante de Pedra",
+  "faccao": "pacto",
+  "base": {
+   "FOR": 13,
+   "DES": 8,
+   "VIT": 13,
+   "INT": 7,
+   "SAB": 9,
+   "SOR": 10
+  },
+  "classes": [
+   "lutador",
+   "guardiao",
+   "arqueiro",
+   "curandeiro"
+  ]
+ },
+ "anao": {
+  "nome": "Anão das Rochas",
+  "faccao": "aurora",
+  "base": {
+   "FOR": 12,
+   "DES": 8,
+   "VIT": 13,
+   "INT": 8,
+   "SAB": 10,
+   "SOR": 9
+  },
+  "classes": [
+   "lutador",
+   "guardiao",
+   "runico",
+   "curandeiro"
+  ]
+ },
+ "feral": {
+  "nome": "Feral",
+  "faccao": "pacto",
+  "base": {
+   "FOR": 11,
+   "DES": 12,
+   "VIT": 10,
+   "INT": 7,
+   "SAB": 9,
+   "SOR": 11
+  },
+  "classes": [
+   "lutador",
+   "furtivo",
+   "arqueiro",
+   "runico"
+  ]
+ }
+}

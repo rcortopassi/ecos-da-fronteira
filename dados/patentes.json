@@ -1,0 +1,79 @@
+[
+ {
+  "nome": "Recruta",
+  "abates": 0,
+  "bonus": {}
+ },
+ {
+  "nome": "Soldado",
+  "abates": 5,
+  "bonus": {
+   "ataque": 3,
+   "defesa": 3
+  }
+ },
+ {
+  "nome": "Cabo",
+  "abates": 15,
+  "bonus": {
+   "ataque": 6,
+   "defesa": 6,
+   "VIT": 2
+  }
+ },
+ {
+  "nome": "Sargento",
+  "abates": 35,
+  "bonus": {
+   "ataque": 10,
+   "defesa": 10,
+   "VIT": 4,
+   "FOR": 2,
+   "DES": 2,
+   "INT": 2,
+   "SAB": 2
+  },
+  "recompensa": "apito_lobo_guerra"
+ },
+ {
+  "nome": "Tenente",
+  "abates": 70,
+  "bonus": {
+   "ataque": 16,
+   "defesa": 15,
+   "VIT": 6,
+   "FOR": 4,
+   "DES": 4,
+   "INT": 4,
+   "SAB": 4
+  }
+ },
+ {
+  "nome": "Capitão",
+  "abates": 120,
+  "bonus": {
+   "ataque": 24,
+   "defesa": 22,
+   "VIT": 10,
+   "FOR": 6,
+   "DES": 6,
+   "INT": 6,
+   "SAB": 6,
+   "SOR": 4
+  }
+ },
+ {
+  "nome": "Comandante",
+  "abates": 200,
+  "bonus": {
+   "ataque": 35,
+   "defesa": 30,
+   "VIT": 15,
+   "FOR": 10,
+   "DES": 10,
+   "INT": 10,
+   "SAB": 10,
+   "SOR": 8
+  }
+ }
+]

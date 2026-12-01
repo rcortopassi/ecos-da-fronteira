@@ -1,0 +1,111 @@
+{
+ "bases": {
+  "aurora": {
+   "x": 0,
+   "z": -60
+  },
+  "pacto": {
+   "x": 0,
+   "z": 60
+  }
+ },
+ "porLado": 8,
+ "reforco": 6,
+ "soldados": {
+  "aurora": [
+   {
+    "nome": "Lanceiro da Aurora",
+    "forma": "humanoide",
+    "escudo": true,
+    "cor": [
+     0.85,
+     0.75,
+     0.45
+    ],
+    "cor2": [
+     0.6,
+     0.5,
+     0.25
+    ]
+   },
+   {
+    "nome": "Arqueira da Aurora",
+    "forma": "humanoide",
+    "distancia": true,
+    "cor": [
+     0.9,
+     0.85,
+     0.6
+    ],
+    "cor2": [
+     0.6,
+     0.55,
+     0.3
+    ]
+   }
+  ],
+  "pacto": [
+   {
+    "nome": "Brutamonte do Pacto",
+    "forma": "humanoide",
+    "escudo": true,
+    "cor": [
+     0.45,
+     0.35,
+     0.6
+    ],
+    "cor2": [
+     0.25,
+     0.2,
+     0.35
+    ]
+   },
+   {
+    "nome": "Atirador do Pacto",
+    "forma": "humanoide",
+    "distancia": true,
+    "cor": [
+     0.55,
+     0.45,
+     0.7
+    ],
+    "cor2": [
+     0.3,
+     0.25,
+     0.4
+    ]
+   }
+  ]
+ },
+ "baseCorpo": {
+  "nivel": 4,
+  "escala": 1.0,
+  "vidaMax": 260,
+  "ataque": 24,
+  "tipoDano": "fisico",
+  "acerto": 18,
+  "esquiva": 0.05,
+  "critico": 0.06,
+  "multCritico": 1.5,
+  "defesa": 16,
+  "resistMagica": 12,
+  "velocidade": 3.8,
+  "alcance": 2.0,
+  "intervalo": 1.6,
+  "preparo": 0.6,
+  "visao": 22,
+  "coleira": 200,
+  "fugirAbaixo": 0,
+  "respawn": 0,
+  "xp": 60
+ },
+ "baseDistancia": {
+  "alcance": 12,
+  "vidaMax": 190,
+  "ataque": 22,
+  "defesa": 10,
+  "intervalo": 2.2,
+  "preparo": 0.8,
+  "velProjetil": 18
+ }
+}

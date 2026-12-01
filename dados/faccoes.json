@@ -1,0 +1,22 @@
+{
+ "aurora": {
+  "nome": "Ordem da Aurora",
+  "cor": "#e8c45a",
+  "racas": [
+   "humano",
+   "silvano",
+   "anao"
+  ],
+  "descricao": "Guardiões da luz antiga, organizados em ordens e votos."
+ },
+ "pacto": {
+  "nome": "Pacto Cinzento",
+  "cor": "#7d5ba6",
+  "racas": [
+   "umbral",
+   "gigante",
+   "feral"
+  ],
+  "descricao": "Clãs unidos pela sobrevivência nas terras de cinza."
+ }
+}

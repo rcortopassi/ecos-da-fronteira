@@ -1,0 +1,1739 @@
+{
+ "vila": {
+  "nome": "Vila de Alvorada",
+  "seguro": true,
+  "clima": "cidade",
+  "musica": "cidade",
+  "inicio": [
+   0,
+   -6
+  ],
+  "terreno": {
+   "amp": 0.15,
+   "plano": 60,
+   "cor": [
+    0.4,
+    0.55,
+    0.3
+   ],
+   "cor2": [
+    0.55,
+    0.5,
+    0.35
+   ],
+   "terra": 0.05,
+   "corGrama": [
+    78,
+    140,
+    52
+   ],
+   "texTerra": "cobblestone_floor_01"
+  },
+  "ceu": [
+   0.55,
+   0.75,
+   0.95
+  ],
+  "neblina": 0.004,
+  "arvores": 70,
+  "pedras": 6,
+  "limite": 70,
+  "construcoes": [
+   {
+    "x": -14,
+    "z": 8,
+    "w": 7,
+    "d": 6,
+    "h": 4,
+    "cor": [
+     0.75,
+     0.68,
+     0.55
+    ]
+   },
+   {
+    "x": 14,
+    "z": 8,
+    "w": 8,
+    "d": 6,
+    "h": 4.5,
+    "cor": [
+     0.7,
+     0.6,
+     0.5
+    ]
+   },
+   {
+    "x": -14,
+    "z": -12,
+    "w": 6,
+    "d": 6,
+    "h": 3.5,
+    "cor": [
+     0.8,
+     0.72,
+     0.6
+    ]
+   },
+   {
+    "x": 15,
+    "z": -12,
+    "w": 7,
+    "d": 7,
+    "h": 4,
+    "cor": [
+     0.72,
+     0.65,
+     0.58
+    ]
+   },
+   {
+    "x": 0,
+    "z": 22,
+    "w": 10,
+    "d": 7,
+    "h": 6,
+    "cor": [
+     0.68,
+     0.66,
+     0.7
+    ]
+   },
+   {
+    "x": 20,
+    "z": -24,
+    "w": 8,
+    "d": 5,
+    "h": 3.2,
+    "cor": [
+     0.6,
+     0.45,
+     0.3
+    ]
+   }
+  ],
+  "praca": {
+   "x": 0,
+   "z": 0,
+   "raio": 9
+  },
+  "npcs": [
+   {
+    "id": "mercadora",
+    "nome": "Brena, a Mercadora",
+    "x": -8,
+    "z": 4,
+    "cor": [
+     0.6,
+     0.3,
+     0.5
+    ],
+    "fala": "Poções, pedras e equipamento para quem sai da vila. Dê uma olhada!",
+    "loja": [
+     "pocao_vida_menor",
+     "pocao_vida_media",
+     "pocao_mana_menor",
+     "pedra_lumen",
+     "pergaminho_protecao",
+     "espada_ferro",
+     "maca_ferro",
+     "adaga_ferro",
+     "arco_curto",
+     "cajado_carvalho",
+     "cetro_simples",
+     "escudo_madeira",
+     "elmo_couro",
+     "peitoral_couro",
+     "calcas_couro",
+     "luvas_couro",
+     "botas_couro",
+     "montante_ferro",
+     "pocao_vida_maior"
+    ],
+    "criacao": "alquimia"
+   },
+   {
+    "id": "ferreiro",
+    "nome": "Tórin, o Ferreiro",
+    "x": 8,
+    "z": 4,
+    "cor": [
+     0.45,
+     0.3,
+     0.2
+    ],
+    "fala": "Traga sua arma e Pedras Lúmen. O fogo não perdoa, mas recompensa.",
+    "acao": "refino",
+    "criacao": "forja"
+   },
+   {
+    "id": "capita",
+    "nome": "Capitã Ilsa",
+    "x": 0,
+    "z": 12,
+    "cor": [
+     0.3,
+     0.4,
+     0.7
+    ],
+    "fala": "Os Campos do Vento ficam ao sul. No Bosque Sombrio, a leste dos campos, dorme o Golem de Musgo. E na Fronteira Partida as duas facções se enfrentam sem trégua: cada inimigo abatido lá conta para a sua patente.",
+    "acao": "patente"
+   },
+   {
+    "id": "sabio",
+    "nome": "Aldren, o Sábio",
+    "x": -6,
+    "z": 16,
+    "cor": [
+     0.2,
+     0.45,
+     0.35
+    ],
+    "fala": "As matas guardam segredos antigos. Traga-me provas, e eu lhe ensino o que valem."
+   },
+   {
+    "id": "cavalarica",
+    "nome": "Dorin, o Cavalariço",
+    "x": 10,
+    "z": -14,
+    "cor": [
+     0.4,
+     0.3,
+     0.15
+    ],
+    "fala": "Um bom corcel encurta qualquer estrada. Os meus são os melhores da Aurora.",
+    "loja": [
+     "apito_corcel",
+     "apito_corcel_branco",
+     "filhote_raposa"
+    ]
+   }
+  ],
+  "portais": [
+   {
+    "x": 0,
+    "z": -30,
+    "para": "campos",
+    "rotulo": "Campos do Vento"
+   }
+  ],
+  "spawns": [],
+  "caminhos": [
+   [
+    0,
+    -32,
+    0,
+    -9
+   ],
+   [
+    0,
+    9,
+    0,
+    22
+   ],
+   [
+    -9,
+    0,
+    -14,
+    4
+   ],
+   [
+    9,
+    0,
+    14,
+    4
+   ],
+   [
+    0,
+    -9,
+    8,
+    -12,
+    18,
+    -20
+   ],
+   [
+    0,
+    -32,
+    2,
+    -58
+   ]
+  ],
+  "lampioes": [
+   [
+    -4,
+    -12
+   ],
+   [
+    4,
+    -12
+   ],
+   [
+    -4,
+    -24
+   ],
+   [
+    4,
+    -24
+   ],
+   [
+    -10,
+    6
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    -6,
+    12
+   ],
+   [
+    6,
+    12
+   ]
+  ],
+  "ambiente": "polen",
+  "nivel": "cidade",
+  "chuva": 0.15,
+  "jardins": [
+   {
+    "x": -25,
+    "z": -25,
+    "raio": 5
+   },
+   {
+    "x": 25,
+    "z": 22,
+    "raio": 5
+   }
+  ],
+  "pocos": [
+   [
+    -9,
+    -26
+   ]
+  ],
+  "fogueiras": [
+   [
+    11,
+    2
+   ]
+  ],
+  "barris": [
+   [
+    17,
+    4
+   ],
+   [
+    18,
+    5.2
+   ],
+   [
+    -20,
+    -6
+   ]
+  ],
+  "caixotes": [
+   [
+    -18,
+    3
+   ],
+   [
+    -17,
+    4.2
+   ],
+   [
+    21,
+    -18
+   ]
+  ],
+  "tochas": [
+   [
+    -3,
+    -29
+   ],
+   [
+    3,
+    -29
+   ]
+  ],
+  "rios": [
+   {
+    "pontos": [
+     [
+      -70,
+      -45
+     ],
+     [
+      -40,
+      -42
+     ],
+     [
+      -10,
+      -46
+     ],
+     [
+      20,
+      -44
+     ],
+     [
+      45,
+      -50
+     ],
+     [
+      70,
+      -47
+     ]
+    ],
+    "largura": 4,
+    "profundidade": 2.6
+   }
+  ],
+  "montanhas": [
+   {
+    "x": -80,
+    "z": 80,
+    "raio": 24,
+    "altura": 22
+   },
+   {
+    "x": 80,
+    "z": 80,
+    "raio": 24,
+    "altura": 26
+   },
+   {
+    "x": 0,
+    "z": 95,
+    "raio": 20,
+    "altura": 18
+   }
+  ]
+ },
+ "campos": {
+  "nome": "Campos do Vento",
+  "clima": "campo",
+  "musica": "campo",
+  "inicio": [
+   0,
+   -55
+  ],
+  "terreno": {
+   "amp": 1.0,
+   "plano": 15,
+   "cor": [
+    0.33,
+    0.5,
+    0.22
+   ],
+   "cor2": [
+    0.5,
+    0.45,
+    0.25
+   ],
+   "terra": 0.15,
+   "corGrama": [
+    80,
+    140,
+    48
+   ]
+  },
+  "ceu": [
+   0.53,
+   0.75,
+   0.95
+  ],
+  "neblina": 0.006,
+  "arvores": 90,
+  "pedras": 30,
+  "limite": 95,
+  "bonecos": [
+   [
+    6,
+    -48
+   ],
+   [
+    -6,
+    -48
+   ]
+  ],
+  "portais": [
+   {
+    "x": 0,
+    "z": -62,
+    "para": "vila",
+    "rotulo": "Vila de Alvorada"
+   },
+   {
+    "x": 70,
+    "z": 40,
+    "para": "bosque",
+    "rotulo": "Bosque Sombrio (nv 5+)"
+   },
+   {
+    "x": -70,
+    "z": 40,
+    "para": "fronteira",
+    "rotulo": "Fronteira Partida (guerra)"
+   }
+  ],
+  "spawns": [
+   {
+    "mob": "gosma",
+    "x": -28,
+    "z": -20,
+    "raio": 9,
+    "qtd": 6
+   },
+   {
+    "mob": "lobo",
+    "x": 30,
+    "z": 0,
+    "raio": 10,
+    "qtd": 5
+   },
+   {
+    "mob": "saqueador",
+    "x": 0,
+    "z": 35,
+    "raio": 10,
+    "qtd": 4
+   }
+  ],
+  "caminhos": [
+   [
+    0,
+    -62,
+    0,
+    -40,
+    5,
+    -10,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    30,
+    15,
+    55,
+    30,
+    70,
+    40
+   ],
+   [
+    0,
+    0,
+    -25,
+    20,
+    -50,
+    32,
+    -70,
+    40
+   ]
+  ],
+  "lagos": [
+   {
+    "x": -30,
+    "z": -5,
+    "raio": 9,
+    "nivel": -1.2
+   }
+  ],
+  "ambiente": "polen",
+  "coleta": [
+   [
+    "minerio_ferro",
+    8
+   ],
+   [
+    "erva_verde",
+    14
+   ]
+  ],
+  "nivel": "1 a 4",
+  "chuva": 0.3,
+  "rios": [
+   {
+    "pontos": [
+     [
+      -95,
+      55
+     ],
+     [
+      -75,
+      40
+     ],
+     [
+      -58,
+      22
+     ],
+     [
+      -42,
+      8
+     ],
+     [
+      -34,
+      0
+     ]
+    ],
+    "largura": 6,
+    "profundidade": 3
+   },
+   {
+    "pontos": [
+     [
+      -24,
+      -10
+     ],
+     [
+      -12,
+      -25
+     ],
+     [
+      10,
+      -30
+     ],
+     [
+      35,
+      -38
+     ],
+     [
+      60,
+      -50
+     ],
+     [
+      95,
+      -62
+     ]
+    ],
+    "largura": 6,
+    "profundidade": 3
+   }
+  ],
+  "montanhas": [
+   {
+    "x": -80,
+    "z": -80,
+    "raio": 22,
+    "altura": 24
+   },
+   {
+    "x": 84,
+    "z": -80,
+    "raio": 20,
+    "altura": 20
+   },
+   {
+    "x": -84,
+    "z": 84,
+    "raio": 18,
+    "altura": 18
+   },
+   {
+    "x": 86,
+    "z": 86,
+    "raio": 15,
+    "altura": 15
+   }
+  ],
+  "penhascos": [
+   {
+    "x": 55,
+    "z": -15,
+    "raio": 12,
+    "altura": 7
+   }
+  ],
+  "cavernas": [
+   {
+    "x": 41,
+    "z": -15,
+    "ang": 1.5708
+   }
+  ],
+  "moinhos": [
+   {
+    "x": -40,
+    "z": -46,
+    "ang": 0.6
+   }
+  ],
+  "lavouras": [
+   {
+    "x": -45,
+    "z": -30,
+    "w": 14,
+    "d": 10
+   },
+   {
+    "x": -27,
+    "z": -50,
+    "w": 12,
+    "d": 8,
+    "cor": [
+     0.5,
+     0.75,
+     0.3
+    ]
+   }
+  ],
+  "cercas": [
+   [
+    [
+     -53,
+     -36
+    ],
+    [
+     -37,
+     -36
+    ],
+    [
+     -37,
+     -24
+    ],
+    [
+     -53,
+     -24
+    ],
+    [
+     -53,
+     -33
+    ]
+   ]
+  ],
+  "feno": [
+   [
+    -58,
+    -35
+   ],
+   [
+    -60,
+    -50
+   ],
+   [
+    -34,
+    -58
+   ]
+  ],
+  "barris": [
+   [
+    -48,
+    -52
+   ],
+   [
+    -47,
+    -50.8
+   ]
+  ],
+  "caixotes": [
+   [
+    -49.5,
+    -50
+   ]
+  ],
+  "pocos": [
+   [
+    -44,
+    -56
+   ]
+  ],
+  "torres": [
+   {
+    "x": -62,
+    "z": -12,
+    "raio": 4.5,
+    "altura": 9
+   }
+  ],
+  "circulos": [
+   {
+    "x": -62,
+    "z": -12,
+    "raio": 2.6
+   }
+  ],
+  "tochas": [
+   [
+    -56,
+    -12
+   ],
+   [
+    -68,
+    -12
+   ]
+  ],
+  "fogueiras": [
+   [
+    -6,
+    -52
+   ],
+   [
+    -55,
+    -44
+   ],
+   [
+    7,
+    43
+   ]
+  ],
+  "cristais": [
+   {
+    "x": 58,
+    "z": 52,
+    "cor": [
+     0.5,
+     0.85,
+     1
+    ]
+   }
+  ],
+  "construcoes": [
+   {
+    "x": -52,
+    "z": -56,
+    "w": 7,
+    "d": 6,
+    "h": 4,
+    "cor": [
+     0.78,
+     0.7,
+     0.55
+    ]
+   },
+   {
+    "x": -63,
+    "z": -40,
+    "w": 9,
+    "d": 7,
+    "h": 5,
+    "cor": [
+     0.62,
+     0.28,
+     0.2
+    ]
+   }
+  ]
+ },
+ "bosque": {
+  "nome": "Bosque Sombrio",
+  "clima": "sombrio",
+  "musica": "sombrio",
+  "inicio": [
+   -80,
+   -80
+  ],
+  "terreno": {
+   "amp": 1.6,
+   "plano": 10,
+   "cor": [
+    0.18,
+    0.3,
+    0.16
+   ],
+   "cor2": [
+    0.28,
+    0.25,
+    0.18
+   ],
+   "terra": 0.3,
+   "corGrama": [
+    48,
+    92,
+    40
+   ],
+   "corTerra": [
+    90,
+    70,
+    50
+   ],
+   "texGrama": "forest_ground_04"
+  },
+  "ceu": [
+   0.25,
+   0.3,
+   0.35
+  ],
+  "neblina": 0.018,
+  "arvores": 200,
+  "pedras": 25,
+  "limite": 95,
+  "luz": 0.6,
+  "portais": [
+   {
+    "x": -86,
+    "z": -86,
+    "para": "campos",
+    "rotulo": "Campos do Vento"
+   },
+   {
+    "x": 86,
+    "z": -24,
+    "para": "ruinas",
+    "rotulo": "Ruínas de Cinza (nv 9+)"
+   }
+  ],
+  "spawns": [
+   {
+    "mob": "lobo_negro",
+    "x": -40,
+    "z": -30,
+    "raio": 12,
+    "qtd": 5
+   },
+   {
+    "mob": "arqueiro_espectral",
+    "x": 10,
+    "z": -50,
+    "raio": 12,
+    "qtd": 4
+   },
+   {
+    "mob": "lobo_negro",
+    "x": 20,
+    "z": 20,
+    "raio": 12,
+    "qtd": 4
+   },
+   {
+    "mob": "arqueiro_espectral",
+    "x": -30,
+    "z": 30,
+    "raio": 10,
+    "qtd": 4
+   },
+   {
+    "mob": "golem_musgo",
+    "x": 55,
+    "z": 55,
+    "raio": 4,
+    "qtd": 1
+   }
+  ],
+  "caminhos": [
+   [
+    -86,
+    -86,
+    -60,
+    -55,
+    -20,
+    -40,
+    10,
+    -15,
+    30,
+    20,
+    55,
+    55
+   ],
+   [
+    30,
+    20,
+    70,
+    10,
+    86,
+    -20
+   ]
+  ],
+  "lagos": [
+   {
+    "x": -5,
+    "z": 15,
+    "raio": 7,
+    "nivel": -1.0
+   },
+   {
+    "x": -45,
+    "z": 46,
+    "raio": 4,
+    "nivel": -0.8
+   }
+  ],
+  "ambiente": "vagalumes",
+  "coleta": [
+   [
+    "minerio_ferro",
+    6
+   ],
+   [
+    "minerio_prata",
+    5
+   ],
+   [
+    "erva_verde",
+    8
+   ],
+   [
+    "flor_lunar",
+    8
+   ]
+  ],
+  "nivel": "5 a 8",
+  "chuva": 0.35,
+  "nevoa": 0.4,
+  "rios": [
+   {
+    "pontos": [
+     [
+      -95,
+      45
+     ],
+     [
+      -60,
+      35
+     ],
+     [
+      -30,
+      22
+     ],
+     [
+      -12,
+      16
+     ]
+    ],
+    "largura": 6,
+    "profundidade": 3
+   },
+   {
+    "pontos": [
+     [
+      2,
+      12
+     ],
+     [
+      20,
+      0
+     ],
+     [
+      45,
+      -15
+     ],
+     [
+      70,
+      -35
+     ],
+     [
+      95,
+      -45
+     ]
+    ],
+    "largura": 6,
+    "profundidade": 3
+   }
+  ],
+  "montanhas": [
+   {
+    "x": 85,
+    "z": 85,
+    "raio": 18,
+    "altura": 22
+   },
+   {
+    "x": -85,
+    "z": 85,
+    "raio": 20,
+    "altura": 20
+   },
+   {
+    "x": 85,
+    "z": -85,
+    "raio": 18,
+    "altura": 18
+   }
+  ],
+  "penhascos": [
+   {
+    "x": -45,
+    "z": 66,
+    "raio": 13,
+    "altura": 9
+   }
+  ],
+  "cachoeiras": [
+   {
+    "x": -45,
+    "z": 51,
+    "altura": 9,
+    "largura": 3
+   }
+  ],
+  "cavernas": [
+   {
+    "x": -59,
+    "z": 66,
+    "ang": 1.5708
+   }
+  ],
+  "cristais": [
+   {
+    "x": -20,
+    "z": -62,
+    "cor": [
+     0.65,
+     0.4,
+     1
+    ]
+   },
+   {
+    "x": 40,
+    "z": -42,
+    "cor": [
+     0.4,
+     1,
+     0.7
+    ]
+   },
+   {
+    "x": -62,
+    "z": 2,
+    "cor": [
+     0.4,
+     0.8,
+     1
+    ]
+   },
+   {
+    "x": 66,
+    "z": 64,
+    "cor": [
+     0.5,
+     1,
+     0.5
+    ]
+   }
+  ],
+  "circulos": [
+   {
+    "x": 0,
+    "z": -70,
+    "raio": 3
+   }
+  ],
+  "cogumelos": 180,
+  "fogueiras": [
+   [
+    -74,
+    -72
+   ],
+   [
+    -2,
+    -66,
+    "azul"
+   ]
+  ]
+ },
+ "fronteira": {
+  "nome": "Fronteira Partida",
+  "clima": "guerra",
+  "musica": "guerra",
+  "inicio": [
+   0,
+   -70
+  ],
+  "guerra": true,
+  "terreno": {
+   "amp": 0.8,
+   "plano": 0,
+   "cor": [
+    0.45,
+    0.42,
+    0.3
+   ],
+   "cor2": [
+    0.35,
+    0.3,
+    0.25
+   ],
+   "terra": 0.45,
+   "corGrama": [
+    120,
+    128,
+    60
+   ],
+   "corTerra": [
+    130,
+    100,
+    70
+   ],
+   "rochoso": 0.6,
+   "tinta": [
+    1.05,
+    0.95,
+    0.8
+   ],
+   "verdejar": false
+  },
+  "ceu": [
+   0.75,
+   0.6,
+   0.5
+  ],
+  "neblina": 0.008,
+  "arvores": 15,
+  "pedras": 40,
+  "limite": 95,
+  "portais": [
+   {
+    "x": 0,
+    "z": -82,
+    "para": "campos",
+    "rotulo": "Campos do Vento"
+   }
+  ],
+  "spawns": [],
+  "caminhos": [
+   [
+    0,
+    -82,
+    0,
+    82
+   ],
+   [
+    -45,
+    -25,
+    45,
+    -25
+   ],
+   [
+    -45,
+    25,
+    45,
+    25
+   ],
+   [
+    -45,
+    -25,
+    -45,
+    25
+   ],
+   [
+    45,
+    -25,
+    45,
+    25
+   ]
+  ],
+  "ambiente": "cinzas",
+  "coleta": [
+   [
+    "minerio_ferro",
+    6
+   ]
+  ],
+  "nivel": "4+ (guerra)",
+  "chuva": 0.2,
+  "rios": [
+   {
+    "pontos": [
+     [
+      -95,
+      5
+     ],
+     [
+      -50,
+      -2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      50,
+      -3
+     ],
+     [
+      95,
+      4
+     ]
+    ],
+    "largura": 7,
+    "profundidade": 1.5
+   }
+  ],
+  "montanhas": [
+   {
+    "x": -85,
+    "z": -85,
+    "raio": 20,
+    "altura": 18
+   },
+   {
+    "x": 85,
+    "z": -85,
+    "raio": 20,
+    "altura": 18
+   },
+   {
+    "x": -85,
+    "z": 85,
+    "raio": 20,
+    "altura": 18
+   },
+   {
+    "x": 85,
+    "z": 85,
+    "raio": 20,
+    "altura": 18
+   }
+  ],
+  "tendas": [
+   [
+    -15,
+    -70,
+    [
+     0.9,
+     0.85,
+     0.6
+    ]
+   ],
+   [
+    15,
+    -70,
+    [
+     0.9,
+     0.85,
+     0.6
+    ]
+   ],
+   [
+    -26,
+    -62,
+    [
+     0.9,
+     0.85,
+     0.6
+    ]
+   ],
+   [
+    26,
+    -62,
+    [
+     0.9,
+     0.85,
+     0.6
+    ]
+   ],
+   [
+    -15,
+    70,
+    [
+     0.45,
+     0.32,
+     0.55
+    ]
+   ],
+   [
+    15,
+    70,
+    [
+     0.45,
+     0.32,
+     0.55
+    ]
+   ],
+   [
+    -26,
+    62,
+    [
+     0.45,
+     0.32,
+     0.55
+    ]
+   ],
+   [
+    26,
+    62,
+    [
+     0.45,
+     0.32,
+     0.55
+    ]
+   ]
+  ],
+  "barricadas": [
+   [
+    [
+     -30,
+     -48
+    ],
+    [
+     -8,
+     -48
+    ]
+   ],
+   [
+    [
+     8,
+     -48
+    ],
+    [
+     30,
+     -48
+    ]
+   ],
+   [
+    [
+     -30,
+     48
+    ],
+    [
+     -8,
+     48
+    ]
+   ],
+   [
+    [
+     8,
+     48
+    ],
+    [
+     30,
+     48
+    ]
+   ]
+  ],
+  "bandeiras": [
+   [
+    -6,
+    -56,
+    "aurora"
+   ],
+   [
+    6,
+    -56,
+    "aurora"
+   ],
+   [
+    -6,
+    56,
+    "pacto"
+   ],
+   [
+    6,
+    56,
+    "pacto"
+   ]
+  ],
+  "fogueiras": [
+   [
+    0,
+    -66
+   ],
+   [
+    0,
+    66
+   ]
+  ],
+  "tochas": [
+   [
+    -8,
+    -47
+   ],
+   [
+    8,
+    -47
+   ],
+   [
+    -8,
+    47
+   ],
+   [
+    8,
+    47
+   ]
+  ],
+  "caixotes": [
+   [
+    -20,
+    -66
+   ],
+   [
+    -19,
+    -67.2
+   ],
+   [
+    20,
+    66
+   ]
+  ],
+  "barris": [
+   [
+    19,
+    -66
+   ],
+   [
+    -20,
+    66
+   ],
+   [
+    -21,
+    67
+   ]
+  ]
+ },
+ "ruinas": {
+  "nome": "Ruínas de Cinza",
+  "clima": "sombrio",
+  "musica": "ruinas",
+  "inicio": [
+   -80,
+   0
+  ],
+  "terreno": {
+   "amp": 1.2,
+   "plano": 0,
+   "terra": 0.3,
+   "rochoso": 0.5,
+   "corGrama": [
+    112,
+    118,
+    72
+   ],
+   "corTerra": [
+    110,
+    95,
+    80
+   ],
+   "corPedra": [
+    120,
+    115,
+    110
+   ],
+   "texGrama": "forest_ground_04",
+   "tinta": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "verdejar": false
+  },
+  "ceu": [
+   0.55,
+   0.5,
+   0.55
+  ],
+  "neblina": 0.011,
+  "arvores": 30,
+  "pedras": 60,
+  "limite": 95,
+  "luz": 1.0,
+  "seco": true,
+  "ambiente": "cinzas",
+  "caminhos": [
+   [
+    -88,
+    0,
+    -40,
+    0,
+    0,
+    10,
+    40,
+    30,
+    60,
+    50
+   ]
+  ],
+  "ruinas": [
+   [
+    -20,
+    -10
+   ],
+   [
+    10,
+    -30
+   ],
+   [
+    25,
+    15
+   ],
+   [
+    -35,
+    30
+   ],
+   [
+    45,
+    -10
+   ],
+   [
+    0,
+    40
+   ]
+  ],
+  "portais": [
+   {
+    "x": -88,
+    "z": -6,
+    "para": "bosque",
+    "rotulo": "Bosque Sombrio"
+   }
+  ],
+  "spawns": [
+   {
+    "mob": "esqueleto_lacaio",
+    "x": -35,
+    "z": -20,
+    "raio": 12,
+    "qtd": 6
+   },
+   {
+    "mob": "esqueleto_guerreiro",
+    "x": 15,
+    "z": -25,
+    "raio": 12,
+    "qtd": 4
+   },
+   {
+    "mob": "esqueleto_mago",
+    "x": -10,
+    "z": 30,
+    "raio": 12,
+    "qtd": 4
+   },
+   {
+    "mob": "esqueleto_lacaio",
+    "x": 30,
+    "z": 10,
+    "raio": 12,
+    "qtd": 5
+   },
+   {
+    "mob": "rei_esqueleto",
+    "x": 62,
+    "z": 55,
+    "raio": 4,
+    "qtd": 1
+   }
+  ],
+  "coleta": [
+   [
+    "minerio_prata",
+    8
+   ],
+   [
+    "minerio_ferro",
+    6
+   ]
+  ],
+  "nivel": "9 a 12",
+  "nevoa": 0.5,
+  "montanhas": [
+   {
+    "x": -85,
+    "z": 85,
+    "raio": 20,
+    "altura": 20
+   },
+   {
+    "x": 85,
+    "z": -85,
+    "raio": 20,
+    "altura": 22
+   },
+   {
+    "x": -85,
+    "z": -85,
+    "raio": 18,
+    "altura": 16
+   }
+  ],
+  "penhascos": [
+   {
+    "x": -55,
+    "z": 62,
+    "raio": 12,
+    "altura": 8
+   }
+  ],
+  "cavernas": [
+   {
+    "x": -55,
+    "z": 49,
+    "ang": 0
+   }
+  ],
+  "torres": [
+   {
+    "x": -50,
+    "z": 20,
+    "raio": 5,
+    "altura": 12
+   }
+  ],
+  "cristais": [
+   {
+    "x": -50,
+    "z": -40,
+    "cor": [
+     0.7,
+     0.3,
+     1
+    ]
+   },
+   {
+    "x": 40,
+    "z": -45,
+    "cor": [
+     0.7,
+     0.3,
+     1
+    ]
+   },
+   {
+    "x": 75,
+    "z": 70,
+    "cor": [
+     0.9,
+     0.2,
+     0.3
+    ]
+   }
+  ],
+  "circulos": [
+   {
+    "x": 62,
+    "z": 55,
+    "raio": 5,
+    "cor": "#c070ff"
+   },
+   {
+    "x": -50,
+    "z": 20,
+    "raio": 3,
+    "cor": "#7fffb0"
+   }
+  ],
+  "fogueiras": [
+   [
+    -75,
+    5,
+    "azul"
+   ],
+   [
+    30,
+    35,
+    "verde"
+   ]
+  ],
+  "tochas": [
+   [
+    52,
+    44,
+    "verde"
+   ],
+   [
+    72,
+    44,
+    "verde"
+   ],
+   [
+    -44,
+    14,
+    "azul"
+   ],
+   [
+    -56,
+    14,
+    "azul"
+   ]
+  ]
+ }
+}
