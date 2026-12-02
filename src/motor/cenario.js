@@ -3,6 +3,7 @@
 // cristais mágicos, círculos de runas, cogumelos luminosos, tendas, barricadas, bandeiras, barris.
 import { alturaEm, alturaChao, paramsTerreno, nivelRio, naAgua } from './terreno.js';
 import { texOndas, texPedra } from './texturas.js';
+import { alturaSol } from './tempo.js';
 
 const V3 = BABYLON.Vector3;
 let texBrilho;
@@ -172,6 +173,48 @@ export function construirCenario(cena, sombras, M) {
     obst.push({ x, z, r: 0.8 });
   }
   for (const [x, z, cor] of M.tochas || []) { cil(0.12, 0.16, 2.2, x, alturaEm(x, z) + 1.1, z, madeiraEsc); chama(new V3(x, alturaEm(x, z) + 2.25, z), 0.4, cor); obst.push({ x, z, r: 0.2 }); }
+  // tochas ao longo das estradas: acendem ao anoitecer; as 3 mais próximas do jogador iluminam o chão
+  const tochasCaminho = [], ferro = mat(cena, [0.12, 0.11, 0.1], null);
+  const ocupado = (x, z) => naAgua(x, z, 2.5) || livres.some(l => Math.hypot(x - l.x, z - l.z) < l.r + 1) || obst.some(o => Math.hypot(x - o.x, z - o.z) < (o.r || 0.5) + 1.2)
+    || tochasCaminho.some(t => Math.hypot(x - t.pos.x, z - t.pos.z) < 9) || Math.abs(x) > 90 || Math.abs(z) > 90;
+  const largC = (paramsTerreno?.().larguraCaminho) || 2.6;
+  for (const cam of M.caminhos || []) {
+    let resto = 5, lado = 1;
+    for (let i = 0; i + 3 < cam.length; i += 2) {
+      const ax = cam[i], az = cam[i + 1], L = Math.hypot(cam[i + 2] - ax, cam[i + 3] - az); if (L < 1e-3) continue;
+      const ux = (cam[i + 2] - ax) / L, uz = (cam[i + 3] - az) / L; let d = resto;
+      for (; d < L; d += 15) {
+        lado = -lado; const off = largC / 2 + 1.1, x = ax + ux * d - uz * off * lado, z = az + uz * d + ux * off * lado;
+        if (ocupado(x, z)) continue;
+        const y = alturaEm(x, z);
+        cil(0.1, 0.15, 2.1, x, y + 1.05, z, madeiraEsc); cil(0.34, 0.14, 0.22, x, y + 2.17, z, ferro);
+        const pos = new V3(x, y + 2.32, z);
+        const ps = [particulas(cena, { n: 60, emissor: pos, caixa: [0.1, 0.03, 0.1], c1: [1, 0.75, 0.25, 1], c2: [1, 0.35, 0.05, 1], cm: [0.3, 0.05, 0, 0], tam: [0.14, 0.32], vida: [0.25, 0.55], taxa: 55, dir1: [-0.1, 1.2, -0.1], dir2: [0.1, 2, 0.1], forca: [0.7, 1.1] }),
+          particulas(cena, { n: 10, emissor: pos, caixa: [0.08, 0.03, 0.08], c1: [1, 0.8, 0.3, 1], c2: [1, 0.5, 0.1, 1], tam: [0.03, 0.06], vida: [0.6, 1.2], taxa: 5, dir1: [-0.3, 1.5, -0.3], dir2: [0.3, 2.5, 0.3], forca: [0.5, 1] })];
+        ps.forEach(p => p.stop());
+        tochasCaminho.push({ pos, ps }); obst.push({ x, z, r: 0.25 });
+      }
+      resto = d - L;
+    }
+  }
+  const luzesTocha = [0, 1, 2].map(i => { const l = new BABYLON.PointLight('luzTocha' + i, new V3(0, -100, 0), cena); l.range = 14; l.intensity = 0; l.diffuse = new BABYLON.Color3(1, 0.6, 0.28); return l; });
+  let acesas = false;
+  atualizacoes.push((dt, alvo) => {
+    if (!tochasCaminho.length) return;
+    const alt = alturaSol(), k = Math.max(0, Math.min(1, (0.1 - alt) / 0.15)); // acende no crepúsculo
+    if ((k > 0) !== acesas) { acesas = k > 0; tochasCaminho.forEach(t => t.ps.forEach(p => acesas ? p.start() : p.stop())); }
+    if (!alvo) return;
+    const perto = acesas ? tochasCaminho.map(t => [V3.Distance(t.pos, alvo), t]).filter(([d]) => d < 32).sort((a, b) => a[0] - b[0]).slice(0, 3) : [];
+    const agora = performance.now();
+    luzesTocha.forEach((l, i) => {
+      const e = perto[i]; if (!e) { l.intensity = 0; return; }
+      l.position.copyFrom(e[1].pos); l.position.y -= 0.1;
+      l.intensity = k * 2.6 * (0.92 + Math.sin(agora / 63 + i * 2) * 0.06 + Math.sin(agora / 21 + i) * 0.04) * Math.min(1, (32 - e[0]) / 8);
+    });
+  });
+  // materiais aceitam mais luzes (sol, ambiente, fogueira e 3 tochas)
+  const maisLuzes = m => { if ('maxSimultaneousLights' in m) m.maxSimultaneousLights = 7; };
+  cena.materials.forEach(maisLuzes); cena.onNewMaterialAddedObservable.add(maisLuzes);
   // luz quente que acompanha a fogueira mais próxima do jogador (uma só luz: leve)
   const luz = new BABYLON.PointLight('luzFogo', new V3(0, -100, 0), cena); luz.range = 12; luz.intensity = 0;
   atualizacoes.push((dt, alvo) => {
