@@ -32,6 +32,27 @@ function cavaloAnimado(cena, sombras, cor) {
       if (mt.metallic !== undefined) { mt.metallic = 0; mt.roughness = 0.75; }
     }
     raiz.scaling.scaleInPlace(ESCALA); // modelo vem com ~4,9 unidades até a cabeça (caixa com esqueleto não é confiável)
+    // sela: manta, assento com patilha e cabeçote, abas e estribos; presa ao osso do dorso para acompanhar o galope
+    raiz.computeWorldMatrix(true); raiz.getDescendants(false).forEach(d => d.computeWorldMatrix?.(true));
+    const osso = raiz.getDescendants(false).find(d => d.name === 'Torso2');
+    if (osso) {
+      const sela = new BABYLON.TransformNode('sela', cena); sela.parent = no;
+      const M = (c, sp = 0.15) => { const t = new BABYLON.StandardMaterial('matSela', cena); t.diffuseColor = new BABYLON.Color3(...c); t.specularColor = new BABYLON.Color3(sp, sp, sp); return t; };
+      const couro = M([0.36, 0.2, 0.1], 0.25), manta = M([0.55, 0.12, 0.1], 0.05), metal = M([0.85, 0.72, 0.35], 0.6);
+      const peca = (malha, x, y, z, mt) => { malha.parent = sela; malha.position.set(x, y, z); malha.material = mt; malha.isPickable = false; sombras?.addShadowCaster(malha); return malha; };
+      const B = (w, h, d, x, y, z, mt) => peca(BABYLON.MeshBuilder.CreateBox('sela', { width: w, height: h, depth: d }, cena), x, y, z, mt);
+      B(0.66, 0.04, 0.86, 0, 1.53, -0.05, manta);
+      for (const l of [-1, 1]) B(0.03, 0.36, 0.74, l * 0.33, 1.36, -0.05, manta).rotation.z = l * 0.18;
+      B(0.44, 0.09, 0.66, 0, 1.59, -0.05, couro);
+      const pat = B(0.4, 0.16, 0.08, 0, 1.67, -0.37, couro); pat.rotation.x = -0.35;
+      const cab = B(0.2, 0.16, 0.08, 0, 1.66, 0.28, couro); cab.rotation.x = 0.3;
+      for (const l of [-1, 1]) {
+        B(0.03, 0.3, 0.42, l * 0.36, 1.42, -0.02, couro).rotation.z = l * 0.2;
+        B(0.02, 0.46, 0.035, l * 0.37, 1.1, 0.02, couro).rotation.z = l * 0.08;
+        const e = peca(BABYLON.MeshBuilder.CreateTorus('sela', { diameter: 0.14, thickness: 0.025, tessellation: 12 }, cena), l * 0.39, 0.86, 0.02, metal); e.rotation.z = Math.PI / 2;
+      }
+      sela.computeWorldMatrix(true); sela.setParent(osso);
+    }
     anims = {}; for (const g of inst.animationGroups) { g.stop(); anims[g.name.replace(/.*\|/, '')] = g; }
     tocar('Idle', 1);
   }).catch(e => console.warn('cavalo', e));
