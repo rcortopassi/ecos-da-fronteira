@@ -13,14 +13,16 @@ export function criarEntrada(cena, canvas) {
   const ku = e => teclas.delete(e.code);
   // ataque só com clique esquerdo puro (Ctrl/Alt/Cmd + clique gira a câmera no trackpad do Mac)
   const pd = e => { if (e.button === 0 && !e.ctrlKey && !e.altKey && !e.metaKey) ent.atacando = true; ent.usandoGp = false; };
-  const pm = e => { ent.usandoGp = false; if (ent.atacando && e.pointerType === 'mouse' && !(e.buttons & 1)) ent.atacando = false; }; // soltou fora da janela
-  const pu = e => { if (e.button === 0 || e.type === 'pointercancel') ent.atacando = false; };
+  // qualquer evento de mouse que mostre o botão esquerdo solto encerra o ataque (soltou fora da janela, sobre o HUD
+  // ou em acorde com o botão direito da câmera, quando o navegador não manda pointerup do esquerdo)
+  const pm = e => { if (e.type === 'pointermove' && e.target === canvas) ent.usandoGp = false; if (ent.atacando && e.pointerType !== 'touch' && !(e.buttons & 1)) ent.atacando = false; };
+  const pu = e => { if (e.button === 0 || e.type === 'pointercancel' || !(e.buttons & 1)) ent.atacando = false; };
   const bl = () => { teclas.clear(); ent.atacando = false; };
   window.addEventListener('keydown', kd); window.addEventListener('keyup', ku);
-  canvas.addEventListener('pointerdown', pd); canvas.addEventListener('pointermove', pm); window.addEventListener('pointerup', pu); window.addEventListener('pointercancel', pu); window.addEventListener('blur', bl); document.addEventListener('visibilitychange', bl);
+  canvas.addEventListener('pointerdown', pd); window.addEventListener('pointermove', pm, true); window.addEventListener('mousemove', pm, true); window.addEventListener('mouseup', pu, true); window.addEventListener('lostpointercapture', pu, true); window.addEventListener('pointerup', pu, true); window.addEventListener('pointercancel', pu); window.addEventListener('blur', bl); document.addEventListener('visibilitychange', bl);
   ent.destruir = () => {
     window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
-    canvas.removeEventListener('pointerdown', pd); canvas.removeEventListener('pointermove', pm); window.removeEventListener('pointerup', pu); window.removeEventListener('pointercancel', pu); window.removeEventListener('blur', bl); document.removeEventListener('visibilitychange', bl);
+    canvas.removeEventListener('pointerdown', pd); window.removeEventListener('pointermove', pm, true); window.removeEventListener('mousemove', pm, true); window.removeEventListener('mouseup', pu, true); window.removeEventListener('lostpointercapture', pu, true); window.removeEventListener('pointerup', pu, true); window.removeEventListener('pointercancel', pu); window.removeEventListener('blur', bl); document.removeEventListener('visibilitychange', bl);
   };
   // Gamepad: analógico esquerdo move, direito gira a câmera (Mundo), RT ataca, botões viram teclas
   const MAPA_GP = { 0: 'Space', 1: 'Digit4', 2: 'Digit2', 3: 'Digit3', 4: 'KeyQ', 5: 'KeyR', 6: 'KeyP', 8: 'KeyM', 9: 'Escape', 12: 'KeyI', 13: 'KeyC', 14: 'KeyK', 15: 'KeyT' };

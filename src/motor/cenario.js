@@ -60,14 +60,16 @@ export function construirCenario(cena, sombras, M) {
   for (const cam of P.caminhos) for (let i = 0; i + 3 < cam.length; i += 2) for (const rio of P.rios) for (let k = 0; k + 1 < rio.pontos.length; k++) {
     const pt = cruza([cam[i], cam[i + 1]], [cam[i + 2], cam[i + 3]], rio.pontos[k], rio.pontos[k + 1]); if (!pt) continue;
     const ang = Math.atan2(cam[i + 2] - cam[i], cam[i + 3] - cam[i + 1]), comp = rio.largura + 8, larg = 3.4;
-    const yBase = Math.max(alturaChao(pt[0] + Math.sin(ang) * comp / 2, pt[1] + Math.cos(ang) * comp / 2), alturaChao(pt[0] - Math.sin(ang) * comp / 2, pt[1] - Math.cos(ang) * comp / 2)) + 0.15;
+    // cada ponta apoiada no chão da sua margem (antes as duas usavam a mais alta e a ponta baixa virava degrau)
+    const yPos = alturaChao(pt[0] + Math.sin(ang) * comp / 2, pt[1] + Math.cos(ang) * comp / 2) + 0.05;
+    const yNeg = alturaChao(pt[0] - Math.sin(ang) * comp / 2, pt[1] - Math.cos(ang) * comp / 2) + 0.05;
+    const yBase = (yPos + yNeg) / 2, incl = t => (yPos - yNeg) * (t / comp); // altura extra da rampa em relação ao meio
+    const arcoP = (t) => { const k2 = 1 - Math.abs(t) / (comp / 2); return Math.sin(Math.min(1, k2 * 1.6) * Math.PI / 2) * 0.9; };
     const ponte = new BABYLON.TransformNode('ponte', cena); ponte.position.set(pt[0], yBase, pt[1]); ponte.rotation.y = ang;
-    for (let t = -comp / 2; t <= comp / 2; t += 0.55) { const k2 = 1 - Math.abs(t) / (comp / 2), y = Math.sin(Math.min(1, k2 * 1.6) * Math.PI / 2) * 0.9;
-      const tabua = caixa(larg, 0.12, 0.5, 0, y, t, (Math.round(t * 2) % 2) ? madeira : madeiraEsc, ponte); tabua.rotation.x = 0; }
-    for (const lado of [-1, 1]) for (let t = -comp / 2; t <= comp / 2 + 0.01; t += comp / 6) { const k2 = 1 - Math.abs(t) / (comp / 2), y = Math.sin(Math.min(1, k2 * 1.6) * Math.PI / 2) * 0.9;
-      caixa(0.16, 1.1, 0.16, lado * larg / 2, y + 0.55, t, madeiraEsc, ponte); }
-    for (const lado of [-1, 1]) { const corrimao = caixa(0.1, 0.1, comp, lado * larg / 2, 1.5, 0, madeira, ponte); corrimao.scaling.y = 1; }
-    P.plataformas.push({ x: pt[0], z: pt[1], w: larg + 0.5, d: comp + 0.4, ang, y: yBase, arco: 0.9 });
+    for (let t = -comp / 2; t <= comp / 2; t += 0.55) caixa(larg, 0.12, 0.5, 0, arcoP(t) + incl(t), t, (Math.round(t * 2) % 2) ? madeira : madeiraEsc, ponte);
+    for (const lado of [-1, 1]) for (let t = -comp / 2; t <= comp / 2 + 0.01; t += comp / 6) caixa(0.16, 1.1, 0.16, lado * larg / 2, arcoP(t) + incl(t) + 0.55, t, madeiraEsc, ponte);
+    for (const lado of [-1, 1]) { const cr = caixa(0.1, 0.1, Math.hypot(comp, yPos - yNeg), lado * larg / 2, 1.5, 0, madeira, ponte); cr.rotation.x = -Math.atan2(yPos - yNeg, comp); }
+    P.plataformas.push({ x: pt[0], z: pt[1], w: larg + 0.5, d: comp + 0.4, ang, y: yBase, arco: 0.9, incl: (yPos - yNeg) / comp });
     // corrimãos seguram: obstáculos ao longo das duas laterais (entra-se só pelas pontas)
     const c0 = Math.cos(ang), s0 = Math.sin(ang);
     for (const lado of [-1, 1]) for (let t = -comp / 2 + 0.4; t <= comp / 2 - 0.4; t += 0.5) {

@@ -1,6 +1,57 @@
 // Corcel montável: modelo de primitivas (corpo, pescoço, cabeça, crina, cauda, sela, patas animadas).
 // Fica preso ao pivô do jogador; o personagem senta (animação) 0,9 m acima.
+// Cavalo de verdade: modelo animado do Quaternius (CC0) com parado, passo e galope; o lobo segue de primitivas.
+const contCavalo = new WeakMap();
+function carregarCavalo(cena) {
+  if (!contCavalo.has(cena)) contCavalo.set(cena, (async () => {
+    const r = await fetch('modelos/cavalo.glb'); if (!r.ok) throw new Error('cavalo.glb');
+    const c = await BABYLON.SceneLoader.LoadAssetContainerAsync('', new Uint8Array(await r.arrayBuffer()), cena, null, '.glb');
+    for (const g of [...c.animationGroups]) if (!g.name.includes('|')) { c.animationGroups.splice(c.animationGroups.indexOf(g), 1); g.dispose(); } // cópias repetidas
+    return c;
+  })().catch(e => { contCavalo.delete(cena); throw e; }));
+  return contCavalo.get(cena);
+}
 export function criarCorcel(cena, sombras, cor = [0.45, 0.3, 0.18], { lobo = false } = {}) {
+  if (!lobo) return cavaloAnimado(cena, sombras, cor);
+  return corcelPrimitivo(cena, sombras, cor, { lobo });
+}
+function cavaloAnimado(cena, sombras, cor) {
+  const no = new BABYLON.TransformNode('corcel', cena);
+  let anims = null, atual = null, vivo = true;
+  const tons = { Main: 1, Main_Dark: 0.55, Main_Light: 1.35, Hair: 0.35, Muzzle: 0.7 };
+  carregarCavalo(cena).then(c => {
+    if (!vivo) return;
+    const inst = c.instantiateModelsToScene(n => n, true, { doNotInstantiate: true });
+    const raiz = inst.rootNodes[0]; raiz.parent = no;
+    const malhas = raiz.getChildMeshes(false);
+    for (const m of malhas) {
+      m.isPickable = false; m.receiveShadows = true; sombras?.addShadowCaster(m); m.alwaysSelectAsActiveMesh = true;
+      const mt = m.material; if (!mt) continue;
+      const k = tons[mt.name.replace(/\.\d+$/, '').split(' ')[0]];
+      if (k && mt.albedoColor) mt.albedoColor = new BABYLON.Color3(...cor.map(v => Math.min(1, v * k * 1.25)));
+      if (mt.metallic !== undefined) { mt.metallic = 0; mt.roughness = 0.75; }
+    }
+    raiz.scaling.scaleInPlace(ESCALA); // modelo vem com ~4,9 unidades até a cabeça (caixa com esqueleto não é confiável)
+    anims = {}; for (const g of inst.animationGroups) { g.stop(); anims[g.name.replace(/.*\|/, '')] = g; }
+    tocar('Idle', 1);
+  }).catch(e => console.warn('cavalo', e));
+  function tocar(nome, vel) {
+    const g = anims?.[nome]; if (!g) return;
+    if (atual !== g) { atual?.stop(); g.start(true, vel); atual = g; } else g.speedRatio = vel;
+  }
+  return {
+    no,
+    animar(dt, vel) {
+      if (!anims) return;
+      if (vel < 0.4) tocar('Idle', 1);
+      else if (vel < 5) tocar('Walk', Math.max(0.6, vel / 3));
+      else tocar('Gallop', Math.min(1.6, Math.max(0.8, vel / 10)));
+    },
+    destruir() { vivo = false; for (const g of Object.values(anims || {})) g.dispose(); no.dispose(false, true); },
+  };
+}
+const ESCALA = 0.47;
+function corcelPrimitivo(cena, sombras, cor, { lobo }) {
   const no = new BABYLON.TransformNode('corcel', cena);
   const m = (c, k = 1) => { const t = new BABYLON.StandardMaterial('matCorcel', cena); t.diffuseColor = new BABYLON.Color3(...c.map(v => v * k)); t.specularColor = new BABYLON.Color3(0.1, 0.1, 0.1); return t; };
   const pelo = m(cor), escuro = m(cor, 0.45), sela = m([0.55, 0.12, 0.1]), metal = m([0.8, 0.7, 0.35]);
