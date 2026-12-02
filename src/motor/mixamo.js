@@ -19,16 +19,31 @@ export function criarBibliotecaMx(cena) {
   const container = nome => { if (!conts.has(nome)) conts.set(nome, bytes(caminho(nome)).then(u => BABYLON.SceneLoader.LoadAssetContainerAsync('', u, cena, null, '.glb'))); return conts.get(nome); };
   const animacao = nome => { if (!anims.has(nome)) anims.set(nome, container('anim_' + nome).then(c => c.animationGroups[0])); return anims.get(nome); };
 
-  // trajes do Mixamo são muito escuros (couro preto, aço): ergue o brilho médio da textura até ~115/255
-  const clareadas = new WeakSet();
-  function clarear(tex) {
-    if (clareadas.has(tex)) return; clareadas.add(tex);
-    const medir = () => tex.readPixels()?.then(px => {
-      if (!px) return; let soma = 0, n = 0;
-      for (let i = 0; i < px.length; i += 4 * 37) { if (px[i + 3] < 128) continue; soma += 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]; n++; }
-      const media = n ? soma / n : 115; tex.level = Math.min(2.4, Math.max(1, 115 / Math.max(media, 1)));
-    }).catch(() => {});
-    tex.isReady() ? medir() : tex.onLoadObservable?.addOnce(medir);
+  // trajes do Mixamo são muito escuros (couro preto, aço): reprocessa cada textura uma vez, erguendo os tons
+  // escuros por curva de luminância (preserva matiz) e realçando a saturação; o resultado vira uma RawTexture.
+  const clareadas = new Map();
+  function clarear(tex, aplicar) {
+    if (!clareadas.has(tex)) clareadas.set(tex, new Promise(ok => {
+      const fazer = () => {
+        const sz = tex.getSize(); const p = tex.readPixels();
+        if (!p || !sz.width) return ok(null);
+        p.then(px => {
+          const d = new Uint8Array(px.length);
+          for (let i = 0; i < px.length; i += 4) {
+            let r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
+            const L = 0.3 * r + 0.59 * g + 0.11 * b, L2 = Math.pow(Math.max(L, 0.004), 0.44) * 0.9 + 0.05;
+            const k = L2 / Math.max(L, 0.004); r *= k; g *= k; b *= k;
+            const m = 0.3 * r + 0.59 * g + 0.11 * b; r = m + (r - m) * 1.3; g = m + (g - m) * 1.3; b = m + (b - m) * 1.3;
+            const mx = Math.max(r, g, b, 1); d[i] = Math.min(255, Math.max(0, r / mx * 255)); d[i + 1] = Math.min(255, Math.max(0, g / mx * 255)); d[i + 2] = Math.min(255, Math.max(0, b / mx * 255)); d[i + 3] = px[i + 3];
+          }
+          const n = BABYLON.RawTexture.CreateRGBATexture(d, sz.width, sz.height, cena, true, false, BABYLON.Texture.TRILINEAR_SAMPLINGMODE);
+          n.name = tex.name + ' (clara)'; n.hasAlpha = tex.hasAlpha; n.wrapU = tex.wrapU; n.wrapV = tex.wrapV; n.uScale = tex.uScale; n.vScale = tex.vScale; n.coordinatesIndex = tex.coordinatesIndex;
+          ok(n);
+        }).catch(() => ok(null));
+      };
+      tex.isReady() ? fazer() : tex.onLoadObservable?.addOnce(fazer);
+    }));
+    clareadas.get(tex).then(n => n && aplicar(n));
   }
 
   // cfg: { personagem, anim: { parado: 'nome' | [...], ... }, escala, tinta }
@@ -53,9 +68,9 @@ export function criarBibliotecaMx(cena) {
         s.diffuseTexture = o.albedoTexture || null; if (o.bumpTexture) { s.bumpTexture = o.bumpTexture; s.invertNormalMapY = true; }
         const t = cfg.tinta || [1, 1, 1]; // o fator 0,6 que o conversor grava escurecia tudo: ignorado
         s.diffuseColor = new BABYLON.Color3(t[0], t[1], t[2]);
-        if (s.diffuseTexture) clarear(s.diffuseTexture);
+        if (s.diffuseTexture) clarear(s.diffuseTexture, n => { const alfa = s.diffuseTexture?.hasAlpha; s.diffuseTexture = n; s.emissiveTexture = n; if (alfa) n.hasAlpha = true; });
         s.specularColor = new BABYLON.Color3(0.45, 0.45, 0.45); s.specularPower = 40; // brilho de metal e couro
-        s.emissiveTexture = s.diffuseTexture; s.emissiveColor = s.diffuseColor.scale(0.6); // texturas do Mixamo são escuras: luz própria realça o detalhe
+        s.emissiveTexture = s.diffuseTexture; s.emissiveColor = s.diffuseColor.scale(0.38); // texturas do Mixamo são escuras: luz própria realça o detalhe
         if (s.bumpTexture) s.bumpTexture.level = 0.8;
         if (o.needAlphaTesting?.() || o.transparencyMode) { s.useAlphaFromDiffuseTexture = true; if (s.diffuseTexture) s.diffuseTexture.hasAlpha = true; s.transparencyMode = BABYLON.Material.MATERIAL_ALPHATEST; }
         s.backFaceCulling = false; mats.set(chave, s);
