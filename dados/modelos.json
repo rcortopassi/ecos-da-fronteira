@@ -752,11 +752,6 @@
    },
    "lira": {
     "personagem": "arqueira",
-    "tinta": [
-     1.05,
-     0.95,
-     0.9
-    ],
     "anim": {
      "esquiva": "rolar",
      "golpe": "impacto",
@@ -768,7 +763,12 @@
      "parado": "respirar",
      "andar": "andar",
      "correr": "correr"
-    }
+    },
+    "tinta": [
+     1.05,
+     0.92,
+     0.88
+    ]
    }
   },
   "soldados": {
@@ -1080,8 +1080,8 @@
    },
    "elfo": {
     "lutador": {
-     "personagem": "heraklios",
-     "escala": 1.03,
+     "personagem": "elfo_lutador",
+     "escala": 1.28,
      "anim": {
       "esquiva": "rolar",
       "golpe": "impacto",
@@ -1099,16 +1099,11 @@
       ],
       "habilidade": "giro",
       "especial": "giro"
-     },
-     "tinta": [
-      0.9,
-      1.05,
-      0.92
-     ]
+     }
     },
     "guardiao": {
-     "personagem": "guarda1",
-     "escala": 1.05,
+     "personagem": "elfo_guardiao",
+     "escala": 1.04,
      "anim": {
       "esquiva": "rolar",
       "golpe": "impacto",
@@ -1127,15 +1122,11 @@
       "habilidade": "ss_attack",
       "especial": "giro"
      },
-     "tinta": [
-      0.85,
-      1.08,
-      0.9
-     ]
+     "armaPropria": true
     },
     "arqueiro": {
-     "personagem": "arqueira",
-     "escala": 1.06,
+     "personagem": "elfo_arqueiro",
+     "escala": 1.04,
      "anim": {
       "esquiva": "rolar",
       "golpe": "impacto",
@@ -1151,17 +1142,11 @@
        "arco_tiro"
       ],
       "habilidade": "arco_tiro"
-     },
-     "tinta": [
-      0.85,
-      1.0,
-      1.1
-     ],
-     "armaPropria": true
+     }
     },
     "curandeiro": {
-     "personagem": "camponesa",
-     "escala": 1.04,
+     "personagem": "elfo_curandeiro",
+     "escala": 1.03,
      "anim": {
       "esquiva": "rolar",
       "golpe": "impacto",
@@ -1177,12 +1162,7 @@
        "magia1"
       ],
       "habilidade": "cura"
-     },
-     "tinta": [
-      0.95,
-      1.08,
-      1.0
-     ]
+     }
     }
    },
    "nodor": {
@@ -1214,8 +1194,8 @@
      ]
     },
     "runico": {
-     "personagem": "warrok",
-     "escala": 1.0,
+     "personagem": "nodor_runico",
+     "escala": 1.1,
      "anim": {
       "esquiva": "rolar",
       "golpe": "impacto",
@@ -1233,16 +1213,11 @@
       ],
       "habilidade": "magia_area",
       "especial": "giro"
-     },
-     "tinta": [
-      1.0,
-      0.85,
-      0.75
-     ]
+     }
     },
     "furtivo": {
-     "personagem": "guarda2",
-     "escala": 1.02,
+     "personagem": "nodor_furtivo",
+     "escala": 1.0,
      "anim": {
       "esquiva": "rolar",
       "golpe": "impacto",
@@ -1259,12 +1234,7 @@
        "ss_attack"
       ],
       "habilidade": "giro"
-     },
-     "tinta": [
-      0.8,
-      0.7,
-      0.65
-     ]
+     }
     },
     "mago": {
      "personagem": "mago",
@@ -1294,8 +1264,8 @@
    },
    "veil": {
     "carrasco": {
-     "personagem": "vampiro",
-     "escala": 1.0,
+     "personagem": "veil_carrasco",
+     "escala": 1.05,
      "anim": {
       "esquiva": "rolar",
       "golpe": "impacto",
@@ -1313,12 +1283,7 @@
       ],
       "habilidade": "giro",
       "especial": "giro"
-     },
-     "tinta": [
-      0.85,
-      0.8,
-      1.0
-     ]
+     }
     },
     "runico": {
      "personagem": "runico",
