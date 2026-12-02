@@ -2,6 +2,8 @@
 // luz e sombras em cascata, água, tufos de grama, flores e partículas de ambiente.
 import { alturaEm } from './terreno.js';
 import { texLaminas, texFlor, texOndas } from './texturas.js';
+import { materialVento } from './arvores.js';
+import { lerOpcoes } from './opcoes.js';
 
 export function posProcessamento(cena, camera, clima) {
   const p = new BABYLON.DefaultRenderingPipeline('pos', true, cena, [camera]);
@@ -13,6 +15,13 @@ export function posProcessamento(cena, camera, clima) {
   ip.vignetteEnabled = true; ip.vignetteWeight = 1.6; ip.vignetteColor = new BABYLON.Color4(0.05, 0.05, 0.1, 0);
   p.sharpenEnabled = true; p.sharpen.edgeAmount = 0.25;
   p.chromaticAberrationEnabled = false;
+  // oclusão de ambiente (sombras de contato entre objetos) na qualidade alta
+  try {
+    if (lerOpcoes().qualidade === 'alta' && cena.getEngine().webGLVersion >= 2) {
+      const ao = new BABYLON.SSAO2RenderingPipeline('ssao', cena, { ssaoRatio: 0.5, blurRatio: 0.5 }, [camera]);
+      ao.radius = 1.6; ao.totalStrength = 1.1; ao.samples = 12; ao.maxZ = 120; ao.expensiveBlur = false;
+    }
+  } catch (e) { console.warn('SSAO indisponível', e); }
   return p;
 }
 
@@ -111,7 +120,7 @@ export function vegetacao(cena, { qtd = 20000, flores = 1500, aceitar, cor = [1,
   grama.name = 'grama';
   const nv = grama.getTotalVertices(), normais = new Float32Array(nv * 3); for (let i = 0; i < nv; i++) normais[i * 3 + 1] = 1;
   grama.setVerticesData(BABYLON.VertexBuffer.NormalKind, normais); // luz igual à do chão
-  const mg = new BABYLON.StandardMaterial('matTufo', cena);
+  const mg = materialVento(cena, 'matTufo', 0.16); // a grama balança com o vento
   mg.diffuseTexture = texLaminas(cena); mg.diffuseTexture.hasAlpha = true; mg.useAlphaFromDiffuseTexture = true;
   mg.transparencyMode = BABYLON.Material.MATERIAL_ALPHATEST; mg.alphaCutOff = 0.4;
   mg.specularColor = BABYLON.Color3.Black(); mg.diffuseColor = new BABYLON.Color3(...cor); mg.backFaceCulling = false;
@@ -129,6 +138,11 @@ export function vegetacao(cena, { qtd = 20000, flores = 1500, aceitar, cor = [1,
     BABYLON.Matrix.Compose(new BABYLON.Vector3(s, s * (0.8 + Math.random() * 0.5), s), BABYLON.Quaternion.RotationAxis(BABYLON.Axis.Y, Math.random() * 6.28), new BABYLON.Vector3(x, alturaEm(x, z) - 0.05, z)).copyToArray(mats, i * 16);
   });
   grama.thinInstanceSetBuffer('matrix', mats, 16);
+  // cor por tufo: manchas mais secas e mais verdes, como num campo de verdade
+  const cores = new Float32Array(pos.length * 4);
+  pos.forEach(([x, z], i) => { const m = 0.5 + 0.5 * Math.sin(x * 0.11 + Math.sin(z * 0.07) * 2) * Math.cos(z * 0.09), v = 0.82 + Math.random() * 0.3;
+    cores.set([v * (0.9 + m * 0.25), v * (1.02 - m * 0.08), v * (0.85 - m * 0.1), 1], i * 4); });
+  grama.thinInstanceSetBuffer('color', cores, 4);
   grama.alwaysSelectAsActiveMesh = true;
   // flores
   for (const cor of ['#f2e85c', '#e86a8a', '#b48af0', '#ffffff']) {

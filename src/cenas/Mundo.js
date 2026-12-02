@@ -122,7 +122,7 @@ export async function criarMundo(engine, canvas, estado, nav) {
   obstaculos.push(...cenario.obst); livres.push(...cenario.livres);
   mundo.respingo = cenario.respingo;
   obstaculos.push(...espalharCenario(cena, sombras, { arvores: M.arvores, pedras: M.pedras, livres, escuro: M.clima === 'sombrio' && !M.seco, seco: M.seco }));
-  const qtdGrama = { vila: 9000, campos: 26000, bosque: 16000, fronteira: 7000, ruinas: 4000 }[mapaId] ?? 10000;
+  const qtdGrama = Math.round(({ vila: 9000, campos: 26000, bosque: 16000, fronteira: 7000, ruinas: 4000 }[mapaId] ?? 10000) * (lerOpcoes().qualidade === 'alta' ? 1.6 : 1));
   const casas = (M.construcoes || []).map(c => ({ x: c.x, z: c.z, r: Math.max(c.w, c.d) * 0.75 }));
   vegetacao(cena, { qtd: qtdGrama, flores: M.seco || M.guerra ? 200 : escuro ? 500 : 2200, cor: M.seco ? [1.1, 0.95, 0.6] : M.guerra ? [1.15, 1.0, 0.7] : escuro ? [0.7, 0.85, 0.75] : [1, 1, 1],
     aceitar: (x, z) => distCaminho(x, z) > 2.2 && !naAgua(x, z, 2.5) && !naLavoura(x, z) && cenario.livres.every(l => Math.hypot(x - l.x, z - l.z) > l.r * 0.6) && casas.every(c => Math.hypot(x - c.x, z - c.z) > c.r) && (!M.praca || Math.hypot(x - M.praca.x, z - M.praca.z) > M.praca.raio) });
@@ -188,7 +188,7 @@ export async function criarMundo(engine, canvas, estado, nav) {
   const placar = { aurora: 0, pacto: 0 };
   function novoSoldado(fac) {
     const G = DADOS.guerra, base = G.bases[fac], tipo = Math.random() < 0.6 ? 0 : 1;
-    const def = defSoldado(fac, tipo);
+    const def = defSoldado(fac, tipo, ficha.nivel);
     const area = { x: (Math.random() - 0.5) * 30, z: base.z * 0.05, raio: 12 }; // avançam para o centro
     const m = criarMob(cena, sombras, def, area, mundo, obstaculos);
     m.no.position.x = base.x + (Math.random() - 0.5) * 16; m.no.position.z = base.z + (Math.random() - 0.5) * 8;
@@ -217,6 +217,7 @@ export async function criarMundo(engine, canvas, estado, nav) {
   mundo.inicio = () => [M.inicio[0], ez(M.inicio[1])];
   const inimigoDoJogador = s => s.def.faccao !== ficha.faccao;
   mundo.inimigosDoJogador = () => [...mobs, ...alvos, ...soldados.filter(inimigoDoJogador)].filter(e => !e.morto && !e.removido);
+  mundo.aliadosDe = m => m.def.soldado ? soldados.filter(s => s.def.faccao === m.def.faccao) : [];
   mundo.hostisDe = m => {
     if (!m.def.soldado) return mundo.jogador ? [mundo.jogador] : [];
     const r = soldados.filter(s => s.def.faccao !== m.def.faccao && !s.morto && !s.removido);

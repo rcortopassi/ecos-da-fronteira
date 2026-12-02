@@ -3,6 +3,7 @@
 // Cenário: árvores estilizadas (copas em cachos), pinheiros e pedras com relevo, todos instanciados.
 import { texGrama, texTerra, texPedra, texAreia, texMistura, fbm, texVerdejada } from './texturas.js';
 import { DADOS } from '../sistemas/dados.js';
+import { arvoreFrondosa as arvoreNova, pinheiro as pinheiroNovo } from './arvores.js';
 
 let P = { amp: 1, plano: 15, semente: 0, lagos: [], caminhos: [], rios: [], montanhas: [], penhascos: [], plataformas: [], lavouras: [] };
 export function configurarTerreno(p) {
@@ -99,6 +100,16 @@ export function aguaEm(x, z) {
   for (const rio of P.rios) { const [d] = distPolyline(x, z, rio.pontos); if (d < rio.largura / 2 + 1) { const nivel = nivelRio(x, z, rio), prof = nivel - alturaEm(x, z); if (prof > 0.05) return { nivel, prof }; } }
   return null;
 }
+// Ponto seco mais perto (para quem ficou preso na água): busca em anéis até maxR metros
+export function margemProxima(x, z, maxR = 12) {
+  const ag = aguaEm(x, z), teto = (ag?.nivel ?? alturaEm(x, z)) + 3.5;
+  for (let r = 1; r <= maxR; r += 0.75) for (let i = 0; i < 20; i++) {
+    const a = i / 20 * Math.PI * 2, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
+    if (Math.abs(px) > 94 || Math.abs(pz) > 94) continue;
+    if ((aguaEm(px, pz)?.prof || 0) < 0.4 && alturaEm(px, pz) <= teto) return { x: px, z: pz };
+  }
+  return null;
+}
 export const naLavoura = (x, z) => P.lavouras.some(l => Math.abs(x - l.x) < l.w / 2 && Math.abs(z - l.z) < l.d / 2);
 
 export function criarTerreno(cena, tamanho = 200, subdiv = 200) {
@@ -187,7 +198,7 @@ function rocha(cena, mat, rnd, cor) {
     c.push((cor[0] * (1 - musgo) + 0.32 * musgo) * v, (cor[1] * (1 - musgo) + 0.45 * musgo) * v, (cor[2] * (1 - musgo) + 0.22 * musgo) * v, 1); }
   r.setVerticesData(BABYLON.VertexBuffer.ColorKind, c);
   const nn = []; BABYLON.VertexData.ComputeNormals(pos, r.getIndices(), nn); r.updateVerticesData(BABYLON.VertexBuffer.NormalKind, nn);
-  r.convertToFlatShadedMesh(); r.material = mat; r.isVisible = false;
+  r.material = mat; r.isVisible = false; // sombreamento suave + textura de rocha (antes era facetado)
   return r;
 }
 
@@ -195,17 +206,18 @@ function rocha(cena, mat, rnd, cor) {
 export function espalharCenario(cena, sombras, { arvores = 40, pedras = 20, livres = [], escuro = false, seco = false }) {
   const obst = [], rnd = semeado(P.semente * 1000 + 7);
   const livre = (x, z, r) => livres.every(l => Math.hypot(x - l.x, z - l.z) > l.r + r) && distCaminho(x, z) > 3.5 + r && !naAgua(x, z, 3 + r);
-  const mat = new BABYLON.StandardMaterial('matCenario', cena); mat.specularColor = new BABYLON.Color3(0.02, 0.02, 0.02);
-  const copa = escuro ? [0.16, 0.3, 0.2] : seco ? [0.55, 0.45, 0.2] : [0.3, 0.55, 0.22];
-  const modelosArv = [arvoreFrondosa(cena, mat, copa, rnd), arvoreFrondosa(cena, mat, copa.map(c => c * 1.12), rnd), pinheiro(cena, mat, escuro ? [0.1, 0.24, 0.17] : [0.15, 0.36, 0.2])];
+  const mat = new BABYLON.StandardMaterial('matCenario', cena); mat.specularColor = new BABYLON.Color3(0.06, 0.06, 0.06);
+  mat.diffuseTexture = texPedra(cena); mat.diffuseTexture.uScale = mat.diffuseTexture.vScale = 1.5; mat.diffuseColor = new BABYLON.Color3(1.8, 1.8, 1.75);
+  const copa = escuro ? [0.62, 0.8, 0.66] : seco ? [1.25, 1.0, 0.45] : [0.95, 1.08, 0.85];
+  const modelosArv = [arvoreNova(cena, rnd, copa), arvoreNova(cena, rnd, copa.map(c => c * 1.12)), pinheiroNovo(cena, rnd, escuro ? [0.55, 0.75, 0.6] : [0.75, 0.95, 0.75])];
   const modelosPed = [rocha(cena, mat, rnd, [0.52, 0.5, 0.47]), rocha(cena, mat, rnd, [0.45, 0.44, 0.42]), rocha(cena, mat, rnd, [0.55, 0.52, 0.48])];
   for (let i = 0, n = 0; n < arvores && i < arvores * 12; i++) {
     const x = (rnd() - 0.5) * 185, z = (rnd() - 0.5) * 185;
     if (!livre(x, z, 2)) continue;
     n++;
     const s = 0.8 + rnd() * 0.6, modelo = modelosArv[Math.floor(rnd() * (seco ? 2 : 3))];
-    const a = modelo.createInstance('c'); a.position.set(x, alturaEm(x, z) - 0.1, z); a.scaling.setAll(s); a.rotation.y = rnd() * 6.28;
-    a.isPickable = true; sombras.addShadowCaster(a);
+    const ry = rnd() * 6.28;
+    for (const parte of [modelo.tronco, modelo.copa]) { const a = parte.createInstance('c'); a.position.set(x, alturaEm(x, z) - 0.1, z); a.scaling.setAll(s); a.rotation.y = ry; a.isPickable = parte === modelo.tronco; sombras.addShadowCaster(a); a.receiveShadows = true; }
     obst.push({ x, z, r: 0.45 * s });
   }
   for (let i = 0, n = 0; n < pedras && i < pedras * 10; i++) {

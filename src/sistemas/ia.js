@@ -15,6 +15,18 @@ function maisProximo(m, lista, max) {
   return melhor;
 }
 
+// soldados escolhem o alvo pela distância, pela vida que falta e preferem o jogador inimigo
+function melhorAlvo(m, lista, max) {
+  let melhor = null, nota = Infinity;
+  for (const h of lista) {
+    const dd = dist2d(m.no.position, h.no.position); if (dd > max) continue;
+    const vidaR = h.vida / (h.stats?.vidaMax || h.def?.vidaMax || 1);
+    const n = dd * (0.6 + vidaR * 0.6) * (h === m.mundo.jogador ? 0.75 : 1);
+    if (n < nota) { nota = n; melhor = h; }
+  }
+  return melhor;
+}
+
 export function atualizarIa(m, dt, _jogador) {
   const ia = m.ia, d = m.def, p = m.no.position;
   ia.recarga = Math.max(0, ia.recarga - dt);
@@ -30,7 +42,8 @@ export function atualizarIa(m, dt, _jogador) {
   if ((ia.estado === 'ocioso' || ia.estado === 'patrulha' || (d.soldado && ia.estado !== 'fugir')) && (ia.busca -= dt) <= 0) {
     ia.busca = 0.4;
     const visao = d.agressivo || d.soldado ? d.visao : 0;
-    const h = maisProximo(m, hostis(m), visao);
+    const lista = hostis(m);
+    const h = d.elite ? melhorAlvo(m, lista, visao) : maisProximo(m, lista, visao);
     if (h && (ia.alvo !== h || ia.estado === 'ocioso' || ia.estado === 'patrulha')) entrar(m, 'perseguir', h);
   }
   if (['perseguir', 'atacar', 'fugir'].includes(ia.estado) && (!ia.alvo || ia.alvo.morto)) entrar(m, d.soldado ? 'ocioso' : 'voltar');
@@ -60,8 +73,12 @@ export function atualizarIa(m, dt, _jogador) {
       break;
     }
     case 'atacar': {
-      const a = ia.alvo.no.position, v = { x: a.x - p.x, z: a.z - p.z };
-      if (Math.hypot(v.x, v.z) > d.alcance * 1.2) { ia.estado = 'perseguir'; break; }
+      const a = ia.alvo.no.position, v = { x: a.x - p.x, z: a.z - p.z }, dist = Math.hypot(v.x, v.z);
+      if (dist > d.alcance * 1.2) { ia.estado = 'perseguir'; break; }
+      if (d.elite && ia.recarga > 0.3) { // soldado esperto: atirador recua se encostarem; combatente circula o alvo entre golpes
+        if (d.distancia && dist < 5) m.mover({ x: -v.x, z: -v.z }, d.velocidade * 0.8, dt);
+        else { ia.lado ??= Math.random() < 0.5 ? 1 : -1; if (Math.random() < dt * 0.4) ia.lado *= -1; m.mover({ x: -v.z * ia.lado + v.x * (dist > d.alcance * 0.8 ? 0.6 : -0.2), z: v.x * ia.lado + v.z * (dist > d.alcance * 0.8 ? 0.6 : -0.2) }, d.velocidade * 0.45, dt); }
+      }
       m.virar(v);
       if (d.especial && ia.especialRec === 0) { ia.especialRec = d.especial.recarga; ia.preparo = d.especial.preparo; m.prepararAtaque(ia.alvo, true); break; }
       if (ia.recarga === 0) { ia.preparo = d.preparo ?? 0.6; ia.recarga = d.intervalo + ia.preparo; m.prepararAtaque(ia.alvo, false); }
@@ -70,6 +87,7 @@ export function atualizarIa(m, dt, _jogador) {
     case 'fugir': {
       const a = ia.alvo.no.position, v = { x: p.x - a.x, z: p.z - a.z };
       m.mover(v, d.velocidade * 0.9, dt);
+      if (d.elite) { m.vida = Math.min(d.vidaMax, m.vida + d.vidaMax * 0.09 * dt); m.atualizarBarra?.(); if (ia.timer < 0.1 && m.vida > d.vidaMax * 0.5) ia.fugiu = false; } // recupera e pode recuar de novo
       if ((ia.timer -= dt) <= 0) entrar(m, 'perseguir', ia.alvo);
       break;
     }
@@ -90,4 +108,6 @@ export function entrar(m, estado, alvo = m.ia.alvo) { m.ia.estado = estado; m.ia
 export function provocar(m, atacante) {
   if (m.morto || m.ia.estado === 'voltar' || m.ia.estado === 'fugir' || !atacante) return;
   if (m.ia.estado !== 'atacar' || m.def.soldado && m.ia.alvo?.morto) entrar(m, 'perseguir', atacante);
+  if (m.def.elite) for (const s of m.mundo.aliadosDe?.(m) || []) // chama os companheiros por perto
+    if (!s.morto && s !== m && ['ocioso', 'patrulha'].includes(s.ia.estado) && dist2d(s.no.position, m.no.position) < 14) entrar(s, 'perseguir', atacante);
 }

@@ -1,7 +1,7 @@
 // Mob/soldado/chefe: corpo de primitivas conforme "forma", IA de ia.js, golpe avisado (cone no chão)
 // que pode ser desviado, ataque à distância com projétil reto, especial de chefe (círculo grande),
 // efeitos (atordoar, lento, veneno), morte e renascimento na área.
-import { alturaEm, aguaEm } from '../motor/terreno.js';
+import { alturaEm, aguaEm, margemProxima } from '../motor/terreno.js';
 import { barraVida, rotulo, textoFlutuante } from '../ui/textoFlutuante.js';
 import { iniciarIa, atualizarIa, provocar } from '../sistemas/ia.js';
 import { calcularGolpe, aplicarDano } from '../sistemas/combate.js';
@@ -78,7 +78,7 @@ export function criarMob(cena, sombras, def, area, mundo, obstaculos) {
   const ancora = new BABYLON.TransformNode('mobAncora', cena); ancora.parent = no; ancora.position.y = altura * def.escala;
   const corNome = def.chefe ? '#ff4040' : def.faccao ? (def.faccao === mundo.faccaoJogador ? '#7fd0ff' : '#ff8a7a') : def.agressivo ? '#ff8a7a' : '#f0f0f0';
   const barra = barraVida(ancora, def.chefe ? 110 : 60, -14, def.faccao === mundo.faccaoJogador ? '#3a8' : '#d33');
-  const nome = rotulo(ancora, def.soldado ? def.nome : `${def.nome} (nv ${def.nivel})`, corNome, -30);
+  const nome = rotulo(ancora, `${def.nome} (nv ${def.nivel})`, corNome, -30);
   m.atualizarBarra = () => barra.set(m.vida / def.vidaMax);
 
   const posicionarNaArea = () => {
@@ -102,9 +102,14 @@ export function criarMob(cena, sombras, def, area, mundo, obstaculos) {
       const dx = nx - ox, dz = nz - oz, dd = Math.hypot(dx, dz);
       if (dd < min && dd > 1e-4) { nx = ox + dx / dd * min; nz = oz + dz / dd * min; }
     }
-    const y0 = alturaEm(no.position.x, no.position.z);
-    if ((aguaEm(nx, nz)?.prof || 0) > 0.8) { m.virar(v); return; } // mobs não nadam
-    if (alturaEm(nx, nz) - y0 > 0.05 + Math.hypot(nx - no.position.x, nz - no.position.z) * 1.6) { m.virar(v); return; } // encosta íngreme
+    const y0 = alturaEm(no.position.x, no.position.z), agAqui = aguaEm(no.position.x, no.position.z);
+    if (agAqui && agAqui.prof > 0.3) { // dentro d'água (funda ou rasa): anda devagar e sobe por margens de até ~2 m
+      nx = no.position.x + (nx - no.position.x) * 0.6; nz = no.position.z + (nz - no.position.z) * 0.6;
+      if (alturaEm(nx, nz) > agAqui.nivel + 2.2) { m.virar(v); return; }
+    } else {
+      if ((aguaEm(nx, nz)?.prof || 0) > 0.8) { m.virar(v); return; } // de terra firme não entra em água funda
+      if (alturaEm(nx, nz) - y0 > 0.05 + Math.hypot(nx - no.position.x, nz - no.position.z) * 1.6) { m.virar(v); return; } // encosta íngreme
+    }
     no.position.x = nx; no.position.z = nz;
     m.virar(v); andando = true; velAtual = vel; fase += dt * vel * 3;
   };
@@ -185,7 +190,16 @@ export function criarMob(cena, sombras, def, area, mundo, obstaculos) {
     }
     if (ef.atordoado > 0) { ef.atordoado -= dt; if (m.ia.preparo > 0) { m.ia.preparo = 0; tele?.remover(); tele = null; corpo.position.z = 0; } }
     else atualizarIa(m, dt);
-    no.position.y = alturaEm(no.position.x, no.position.z);
+    // água funda: boia na superfície (visível e atingível) e, se ficar preso, sai pela margem mais próxima
+    const agM = aguaEm(no.position.x, no.position.z);
+    if (agM && agM.prof > 0.3) {
+      no.position.y = agM.prof > 0.8 ? agM.nivel - 0.75 : alturaEm(no.position.x, no.position.z);
+      if ((m.tAgua = (m.tAgua || 0) + dt) > (agM.prof > 0.8 ? 2.5 : 4)) {
+        const s = margemProxima(no.position.x, no.position.z);
+        if (s) { mundo.respingo?.(no.position.clone(), true); no.position.x = s.x; no.position.z = s.z; no.position.y = alturaEm(s.x, s.z); }
+        m.tAgua = 0;
+      }
+    } else { m.tAgua = 0; no.position.y = alturaEm(no.position.x, no.position.z); }
     pernas.forEach((p, i) => (p.rotation.x = andando ? Math.sin(fase + (i % 2) * Math.PI) * 0.6 : 0));
     if (an && an.livre()) an.laco(andando ? (velAtual > 3 ? 'correr' : 'andar') : 'parado', andando ? Math.max(0.8, velAtual / 4.5) : 1);
     // separação: mobs não ficam encavalados

@@ -1,7 +1,7 @@
 // Jogador com combate de ação: mira pelo cursor, golpe corpo a corpo em arco à frente (acerta quem
 // estiver dentro no impacto), projétil em linha reta para classes à distância (pode errar),
 // rolamento de esquiva com invulnerabilidade (Espaço). Também: atributos, XP, buffs, habilidades.
-import { alturaEm, naAgua, aguaEm } from '../motor/terreno.js';
+import { alturaEm, naAgua, aguaEm, margemProxima } from '../motor/terreno.js';
 import { visualMx } from '../sistemas/racas.js';
 import { derivados } from '../sistemas/atributos.js';
 import { DADOS } from '../sistemas/dados.js';
@@ -155,7 +155,6 @@ export async function criarJogador(cena, sombras, camera, entrada, obstaculos, f
 
   j.usarHabilidade = id => {
     if (j.morto || j.esquivaT > 0) return;
-    if (j.nadando) { textoFlutuante(pivo, 'Não dá para lutar nadando', '#9fd0ff', 15); return; }
     const c = checar(j, id);
     if (!c.ok) { textoFlutuante(pivo, c.motivo, '#aaa', 15); return; }
     virarImediato(j.dirMira());
@@ -225,7 +224,7 @@ export async function criarJogador(cena, sombras, camera, entrada, obstaculos, f
     // encostas íngremes bloqueiam (penhascos, montanhas); tenta deslizar por um eixo
     const y0 = alturaEm(pivo.position.x, pivo.position.z), sobe = (x, z) => alturaEm(x, z) - y0 > 0.05 + Math.hypot(x - pivo.position.x, z - pivo.position.z) * 1.6;
     // na água: qualquer margem até ~1,3 m acima do nível dá para escalar (sair do rio)
-    const ag = aguaEm(pivo.position.x, pivo.position.z), saida = ag && alturaEm(nova.x, nova.z) <= ag.nivel + 1.3;
+    const ag = aguaEm(pivo.position.x, pivo.position.z), saida = ag && alturaEm(nova.x, nova.z) <= ag.nivel + 2.2;
     if (!saida && sobe(nova.x, nova.z)) { if (!sobe(nova.x, pivo.position.z)) nova.z = pivo.position.z; else if (!sobe(pivo.position.x, nova.z)) nova.x = pivo.position.x; else return; }
     pivo.position.x = nova.x; pivo.position.z = nova.z;
   };
@@ -249,7 +248,7 @@ export async function criarJogador(cena, sombras, camera, entrada, obstaculos, f
       if (j.esquivaT <= 0) j.invulneravel = false;
     } else {
       const ax = entrada.eixo();
-      if (entrada.atacando && j.recarga === 0 && !mundo.uiAberta?.() && !j.nadando) { if (j.montado) mundo.desmontar?.(); atacar(); }
+      if (entrada.atacando && j.recarga === 0 && !mundo.uiAberta?.()) { if (j.montado) mundo.desmontar?.(); atacar(); }
       const mirando = entrada.atacando || performance.now() - j.ultimoCombate < 400;
       let dir = BABYLON.Vector3.Zero();
       if (ax.frente || ax.lado) {
@@ -272,6 +271,11 @@ export async function criarJogador(cena, sombras, camera, entrada, obstaculos, f
     else if (!fundo && j.nadando) { j.nadando = false; som('agua'); }
     if (j.nadando) {
       tempoNado += dt;
+      // preso empurrando contra a margem: escala para o ponto seco mais perto
+      const px = pivo.position.x, pz = pivo.position.z;
+      if (nadandoMov && Math.hypot(px - (j._nx ?? px), pz - (j._nz ?? pz)) < dt * 0.8) j._preso = (j._preso || 0) + dt; else j._preso = 0;
+      j._nx = px; j._nz = pz;
+      if (j._preso > 1.2) { const s = margemProxima(px, pz, 6); if (s) { pivo.position.x = s.x; pivo.position.z = s.z; mundo.respingo?.(pivo.position, true); } j._preso = 0; }
       pivo.position.y = agua.nivel - 1.05 + Math.sin(tempoNado * 2.2) * 0.05;
       inclinacao += ((nadandoMov ? 1.25 : 0.15) - inclinacao) * Math.min(1, dt * 4);
       if (nadandoMov && (respT -= dt) <= 0) { respT = 0.35; mundo.respingo?.(pivo.position.add(new BABYLON.Vector3(0, 1.05, 0)), false); }
