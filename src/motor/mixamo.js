@@ -1,8 +1,8 @@
 // Personagens do Mixamo (Adobe): modelo convertido para GLB em mixamo/glb/<id>.glb e animações
 // em mixamo/glb/anim_<nome>.glb, todas no mesmo esqueleto "mixamorig". As animações são ligadas por
 // nome de osso (vale para qualquer personagem do Mixamo). Unidades em centímetros: escala 0,01.
-import { DADOS } from '../sistemas/dados.js';
-import { carregarAvulso } from './modelos.js';
+import { DADOS } from '../sistemas/dados.js?v=20261202113457';
+import { carregarAvulso } from './modelos.js?v=20261202113457';
 
 const cacheBytes = new Map();
 function bytes(url) {

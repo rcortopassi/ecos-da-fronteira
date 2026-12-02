@@ -1,8 +1,8 @@
 // Personagens VRM (VRoid Studio): carrega o arquivo como glTF, lê a extensão VRM (0.x ou 1.0),
 // reaproveita as animações do KayKit no esqueleto humanoide (retarget de rotações), dá visual de anime
 // (textura com brilho próprio e contorno), pisca os olhos e simula cabelo/roupa (spring bones).
-import { DADOS } from '../sistemas/dados.js';
-import { carregarAvulso } from './modelos.js';
+import { DADOS } from '../sistemas/dados.js?v=20261202113457';
+import { carregarAvulso } from './modelos.js?v=20261202113457';
 
 const Q = BABYLON.Quaternion;
 const MAPA = { hips: 'hips', spine: 'spine', chest: 'chest', head: 'head',

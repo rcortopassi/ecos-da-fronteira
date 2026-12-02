@@ -1,7 +1,7 @@
 // Profissões: coleta (nós no mapa, tecla E) e criação por receitas na alquimia (Brena) e na forja (Tórin).
 // Nível de profissão sobe com o uso e dá chance de colheita dobrada.
-import { DADOS } from './dados.js';
-import { adicionar, item } from './itens.js';
+import { DADOS } from './dados.js?v=20261202113457';
+import { adicionar, item } from './itens.js?v=20261202113457';
 
 export const contar = (f, id) => f.inventario.reduce((t, s) => t + (s?.id === id ? s.qtd : 0), 0);
 function consumir(f, id, q) {

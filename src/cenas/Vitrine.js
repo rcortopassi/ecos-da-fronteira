@@ -1,14 +1,14 @@
 // Cena de fundo do menu: o personagem escolhido girando num pedestal, com cenário próprio de cada raça
 // (vila humana, floresta élfica, forja vulcânica dos Nodor, ruínas violetas dos Veil) e música de cada uma.
-import { DADOS } from '../sistemas/dados.js';
-import { configurarTerreno, criarTerreno, espalharCenario, alturaEm } from '../motor/terreno.js';
-import { posProcessamento, ceu, iluminacao, vegetacao } from '../motor/visual.js';
-import { criarBiblioteca, animador, USADAS } from '../motor/modelos.js';
-import { instanciarVrm } from '../motor/vrm.js';
-import { criarBibliotecaMx } from '../motor/mixamo.js';
-import { construirCenario } from '../motor/cenario.js';
-import { texPedra } from '../motor/texturas.js';
-import { visualMx } from '../sistemas/racas.js';
+import { DADOS } from '../sistemas/dados.js?v=20261202113457';
+import { configurarTerreno, criarTerreno, espalharCenario, alturaEm } from '../motor/terreno.js?v=20261202113457';
+import { posProcessamento, ceu, iluminacao, vegetacao } from '../motor/visual.js?v=20261202113457';
+import { criarBiblioteca, animador, USADAS } from '../motor/modelos.js?v=20261202113457';
+import { instanciarVrm } from '../motor/vrm.js?v=20261202113457';
+import { criarBibliotecaMx } from '../motor/mixamo.js?v=20261202113457';
+import { construirCenario } from '../motor/cenario.js?v=20261202113457';
+import { texPedra } from '../motor/texturas.js?v=20261202113457';
+import { visualMx } from '../sistemas/racas.js?v=20261202113457';
 
 // O fundo fica atrás do personagem (z negativo); o painel de criação cobre a esquerda da tela.
 const TEMAS = {

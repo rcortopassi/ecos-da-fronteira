@@ -1,5 +1,5 @@
 // Talentos passivos: 1 ponto por nível a partir do 5; cada talento até 5 níveis.
-import { DADOS } from './dados.js';
+import { DADOS } from './dados.js?v=20261202113457';
 export const pontosTotais = f => Math.max(0, f.nivel - 4);
 export const gastos = f => Object.values(f.talentos || {}).reduce((a, b) => a + b, 0);
 export const livres = f => pontosTotais(f) - gastos(f);

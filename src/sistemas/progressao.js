@@ -1,7 +1,7 @@
 // XP, nível e pontos de atributo/habilidade conforme o modo de dificuldade.
 // ficha: { nivel, xp, modo, pontosLivres, pontosHabilidade, pontos:{FOR..SOR} }
-import { DADOS } from './dados.js';
-import { PRIMARIOS } from './atributos.js';
+import { DADOS } from './dados.js?v=20261202113457';
+import { PRIMARIOS } from './atributos.js?v=20261202113457';
 
 export const modo = ficha => DADOS.dificuldade[ficha.modo] || DADOS.dificuldade.normal;
 

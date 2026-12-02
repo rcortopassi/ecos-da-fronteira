@@ -1,9 +1,9 @@
 // Direção de arte: pós-processamento (bloom, tom de cinema, FXAA), céu com nuvens em shader,
 // luz e sombras em cascata, água, tufos de grama, flores e partículas de ambiente.
-import { alturaEm } from './terreno.js';
-import { texLaminas, texFlor, texOndas } from './texturas.js';
-import { materialVento } from './arvores.js';
-import { lerOpcoes } from './opcoes.js';
+import { alturaEm } from './terreno.js?v=20261202113457';
+import { texLaminas, texFlor, texOndas } from './texturas.js?v=20261202113457';
+import { materialVento } from './arvores.js?v=20261202113457';
+import { lerOpcoes } from './opcoes.js?v=20261202113457';
 
 export function posProcessamento(cena, camera, clima) {
   const p = new BABYLON.DefaultRenderingPipeline('pos', true, cena, [camera]);

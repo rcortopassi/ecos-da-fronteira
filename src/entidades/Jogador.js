@@ -1,21 +1,21 @@
 // Jogador com combate de ação: mira pelo cursor, golpe corpo a corpo em arco à frente (acerta quem
 // estiver dentro no impacto), projétil em linha reta para classes à distância (pode errar),
 // rolamento de esquiva com invulnerabilidade (Espaço). Também: atributos, XP, buffs, habilidades.
-import { alturaEm, naAgua, aguaEm, margemProxima } from '../motor/terreno.js';
-import { visualMx } from '../sistemas/racas.js';
-import { derivados } from '../sistemas/atributos.js';
-import { DADOS } from '../sistemas/dados.js';
-import { calcularGolpe, aplicarDano } from '../sistemas/combate.js';
-import { dispararReto } from './Projetil.js';
-import { prepararInventario, bonusEquip } from '../sistemas/itens.js';
-import { bonusPatente } from '../sistemas/guerra.js';
-import { aplicarTalentos } from '../sistemas/talentos.js';
-import { prepararFicha, xpDoMob, ganharXp, penalidadeMorte, modo } from '../sistemas/progressao.js';
-import { textoFlutuante, barraVida } from '../ui/textoFlutuante.js';
-import { checar, lancar } from '../sistemas/habilidades.js';
-import { som } from '../motor/audio.js';
-import { animador, USADAS } from '../motor/modelos.js';
-import { instanciarVrm } from '../motor/vrm.js';
+import { alturaEm, naAgua, aguaEm, margemProxima } from '../motor/terreno.js?v=20261202113457';
+import { visualMx } from '../sistemas/racas.js?v=20261202113457';
+import { derivados } from '../sistemas/atributos.js?v=20261202113457';
+import { DADOS } from '../sistemas/dados.js?v=20261202113457';
+import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261202113457';
+import { dispararReto } from './Projetil.js?v=20261202113457';
+import { prepararInventario, bonusEquip } from '../sistemas/itens.js?v=20261202113457';
+import { bonusPatente } from '../sistemas/guerra.js?v=20261202113457';
+import { aplicarTalentos } from '../sistemas/talentos.js?v=20261202113457';
+import { prepararFicha, xpDoMob, ganharXp, penalidadeMorte, modo } from '../sistemas/progressao.js?v=20261202113457';
+import { textoFlutuante, barraVida } from '../ui/textoFlutuante.js?v=20261202113457';
+import { checar, lancar } from '../sistemas/habilidades.js?v=20261202113457';
+import { som } from '../motor/audio.js?v=20261202113457';
+import { animador, USADAS } from '../motor/modelos.js?v=20261202113457';
+import { instanciarVrm } from '../motor/vrm.js?v=20261202113457';
 
 const VEL_ANDAR = 2.2, VEL_CORRER = 6, GIRO = 14, RAIO = 0.45;
 const ESQ_DUR = 0.35, ESQ_VEL = 15, ESQ_RECARGA = 1.0, ARCO = Math.PI / 3; // meio-ângulo do arco: 60°
