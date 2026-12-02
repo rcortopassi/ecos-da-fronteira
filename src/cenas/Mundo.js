@@ -286,9 +286,26 @@ export async function criarMundo(engine, canvas, estado, nav) {
     if (!montarias.length) { hud.aviso('Você não tem montaria (Dorin vende na vila)', 1500); return; }
     const mt = montarias[0].montaria;
     if (performance.now() - j.ultimoCombate < 3000) { hud.aviso('Não dá para montar em combate', 1500); return; }
-    corcel = criarCorcel(cena, sombras, mt.cor, { lobo: mt.lobo }); corcel.no.parent = j.pivo; j.montado = true; j.velMontaria = mt.vel; if (j.modelo) j.modelo.position.y = 0.95; som('portal');
+    corcel = criarCorcel(cena, sombras, mt.cor, { lobo: mt.lobo }); corcel.no.parent = j.pivo; j.montado = true; j.velMontaria = mt.vel; j.alturaSela = mt.lobo ? 0.95 : 1.0; montarPernas(!mt.lobo); som('portal');
   };
-  mundo.desmontar = () => { if (!j.montado) return; corcel?.destruir(); corcel = null; j.montado = false; if (j.modelo) j.modelo.position.y = 0; };
+  mundo.desmontar = () => { if (!j.montado) return; corcel?.destruir(); corcel = null; j.montado = false; if (j.modelo) j.modelo.position.y = 0; montarPernas(false); };
+  // a pose 'sentado' é de cadeira (coxas para a frente): no cavalo, abre as coxas para os lados e as inclina para baixo
+  let obsPernas = null;
+  function montarPernas(ligar = true) {
+    if (obsPernas) { cena.onAfterAnimationsObservable.remove(obsPernas); obsPernas = null; }
+    if (!ligar || !j.modelo) return;
+    const nos = j.modelo.getDescendants(false), acha = re => nos.find(n => re.test(n.name));
+    const pernas = [[acha(/Left_?Up(per)?_?Leg$/i), -1], [acha(/Right_?Up(per)?_?Leg$/i), 1]].filter(([n]) => n);
+    const quadril = acha(/hips$/i);
+    let ajustado = !quadril, quadros = 0;
+    obsPernas = cena.onAfterAnimationsObservable.add(() => {
+      // assento: põe o quadril ~1,74 m acima do chão (topo da sela), qualquer que seja o modelo
+      if (!ajustado && ++quadros > 3) { ajustado = true; const inv = BABYLON.Matrix.Invert(j.pivo.getWorldMatrix());
+        const y = BABYLON.Vector3.TransformCoordinates(quadril.getAbsolutePosition(), inv).y; j.alturaSela += 1.74 - y; }
+      const lado = j.pivo.getDirection(BABYLON.Axis.X), frente = j.pivo.getDirection(BABYLON.Axis.Z);
+      for (const [n, s] of pernas) { n.rotate(lado, 0.75, BABYLON.Space.WORLD); n.rotate(frente, s * 0.55, BABYLON.Space.WORLD); }
+    });
+  }
   let pet = null;
   mundo.alternarPet = () => {
     if (pet) { pet.destruir(); pet = null; return; }

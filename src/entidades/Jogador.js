@@ -283,7 +283,7 @@ export async function criarJogador(cena, sombras, camera, entrada, obstaculos, f
       pivo.position.y = alturaEm(pivo.position.x, pivo.position.z);
       inclinacao += (0 - inclinacao) * Math.min(1, dt * 6);
     }
-    if (j.modelo) { j.modelo.rotation.x = inclinacao * (j.sinalNado ?? 1); j.modelo.position.y = j.nadando ? (j.sinalNado ? inclinacao * 0.55 : 0.25) : j.montado ? 0.95 : 0; }
+    if (j.modelo) { j.modelo.rotation.x = inclinacao * (j.sinalNado ?? 1); j.modelo.position.y = j.nadando ? (j.sinalNado ? inclinacao * 0.55 : 0.25) : j.montado ? (j.alturaSela ?? 0.95) : 0; }
     camera.target.copyFrom(pivo.position).addInPlace(new BABYLON.Vector3(0, 1.4, 0));
   });
   j.virarImediato = virarImediato;
