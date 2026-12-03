@@ -10,3 +10,10 @@ Jogo de RPG de ação em 3D para navegador, feito com Babylon.js.
 - Motor 3D: Babylon.js (Apache 2.0); conversão de modelos: three.js (MIT).
 
 - Cavalo animado (modelos/cavalo.glb): "Horse" de Quaternius, CC0, via poly.pizza (https://poly.pizza/m/qvTrSG9pZF). Esqueleto ajustado para o Babylon.
+
+## Efeitos sonoros (assets/sons)
+- "8 Magic Attacks" (RPG Battle Magic SFX), por leohpaz, CC-BY 4.0: https://opengameart.org/content/8-magic-attacks
+- "Female Gruntwork - 1", por PlumpDev, CC-BY-SA 4.0: https://opengameart.org/content/female-gruntwork-1
+- "Female screams", por congusbongus e colaboradores, CC-BY 3.0: https://opengameart.org/content/female-screams
+- "Female Soldier Voice", por Charlotte Duckett, CC-BY 3.0: https://opengameart.org/content/female-soldier-voice
+- CC0 (domínio público): "20 sword sound effects" (StarNinjas), "male grunt/yelling sounds", "RPG Sound Pack" (artisticdude), "Hurt sound effects" (EZduzziteh), "80 CC0 RPG SFX" e "100 CC0 SFX" (rubberduck), "50 RPG sound effects" (Kenney), todos em opengameart.org.

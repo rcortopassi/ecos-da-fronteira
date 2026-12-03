@@ -1,8 +1,8 @@
 // Habilidades ativas por classe: aprender/evoluir com pontos, custo de mana, recarga e execução
 // (dano no alvo, em área, cura, buff, efeitos atordoar/lento/veneno). Números em dados/habilidades.json.
-import { DADOS } from './dados.js?v=20261203094148';
-import { textoFlutuante } from '../ui/textoFlutuante.js?v=20261203094148';
-import { som } from '../motor/audio.js?v=20261203094148';
+import { DADOS } from './dados.js?v=20261203095106';
+import { textoFlutuante } from '../ui/textoFlutuante.js?v=20261203095106';
+import { som, somHabilidade, vozDaClasse } from '../motor/audio.js?v=20261203095106';
 
 const H = () => DADOS.habilidades;
 export const def = id => H()[id];
@@ -46,11 +46,11 @@ export function lancar(j, id, cena, inimigos, mira) {
   if (h.tipo === 'cura') {
     const q = Math.round(j.stats.ataque * m);
     j.vida = Math.min(j.stats.vidaMax, j.vida + q); j.atualizarBarra();
-    textoFlutuante(j.pivo, `+${q}`, '#7fe07f', 24); anel(cena, j.pivo.position, 1.5, [0.5, 1, 0.5]); som('cura');
+    textoFlutuante(j.pivo, `+${q}`, '#7fe07f', 24); anel(cena, j.pivo.position, 1.5, [0.5, 1, 0.5]); somHabilidade(id, vozDaClasse(j.ficha.classe)) || som('cura');
     return;
   }
-  if (h.tipo === 'buff') { j.adicionarBuff(id, valoresBuff(h, r), h.duracao); anel(cena, j.pivo.position, 1.5, [1, 0.85, 0.3]); som('cura'); return; }
-  som('habilidade');
+  if (h.tipo === 'buff') { j.adicionarBuff(id, valoresBuff(h, r), h.duracao); anel(cena, j.pivo.position, 1.5, [1, 0.85, 0.3]); somHabilidade(id, vozDaClasse(j.ficha.classe)) || som('cura'); return; }
+  somHabilidade(id, vozDaClasse(j.ficha.classe)) || som('habilidade');
   if (h.proprio) {
     anel(cena, j.pivo.position, h.area, [1, 0.6, 0.3]);
     for (const e of vizinhos(inimigos, j.pivo.position, h.area)) j.golpearAlvo(e, m, h.efeito);

@@ -1,13 +1,13 @@
 // HUD em HTML sobre o canvas: status (vida/mana/XP/buffs), alvo, minimapa, atalhos, dicas, avisos.
-import { DADOS } from '../sistemas/dados.js?v=20261203094148';
-import { nomeClasse } from '../sistemas/racas.js?v=20261203094148';
-import { xpNecessario } from '../sistemas/progressao.js?v=20261203094148';
-import { daClasse, rank, custoMana } from '../sistemas/habilidades.js?v=20261203094148';
-import { indiceDe } from '../sistemas/itens.js?v=20261203094148';
-import { patenteDe } from '../sistemas/guerra.js?v=20261203094148';
-import { ativas, progresso, txt } from '../sistemas/missoes.js?v=20261203094148';
+import { DADOS } from '../sistemas/dados.js?v=20261203095106';
+import { nomeClasse } from '../sistemas/racas.js?v=20261203095106';
+import { xpNecessario } from '../sistemas/progressao.js?v=20261203095106';
+import { daClasse, rank, custoMana } from '../sistemas/habilidades.js?v=20261203095106';
+import { indiceDe } from '../sistemas/itens.js?v=20261203095106';
+import { patenteDe } from '../sistemas/guerra.js?v=20261203095106';
+import { ativas, progresso, txt } from '../sistemas/missoes.js?v=20261203095106';
 const npcNome = (f, id) => { for (const mp of Object.values(DADOS.mapas)) { const n = mp.npcs?.find(x => x.id === id); if (n) return ((f.faccao === 'pacto' && n.pacto?.nome) || n.nome).split(',')[0]; } return 'o NPC'; };
-import { horaJogo } from '../motor/tempo.js?v=20261203094148';
+import { horaJogo } from '../motor/tempo.js?v=20261203095106';
 
 export function criarHud(mundo) {
   const raiz = document.getElementById('ui');
@@ -21,8 +21,8 @@ export function criarHud(mundo) {
     <div id="missoes" class="caixa"></div>
     <div id="atalhos" class="caixa vivo"></div>
     <div id="menuBt" class="caixa vivo">
-      <button class="bt" data-p="ficha">Ficha (C)</button><button class="bt" data-p="inventario">Mochila (I)</button>
-      <button class="bt" data-p="habilidades">Habilidades (K)</button><button class="bt" data-p="talentos">Talentos (T)</button><button class="bt" data-p="mundi">Mapa (M)</button><button class="bt" data-p="pausa">Menu (Esc)</button></div>
+      <button class="bt" data-p="ficha">Ficha<small>C</small></button><button class="bt" data-p="inventario">Mochila<small>I</small></button>
+      <button class="bt" data-p="habilidades">Habilidades<small>K</small></button><button class="bt" data-p="talentos">Talentos<small>T</small></button><button class="bt" data-p="mundi">Mapa<small>M</small></button><button class="bt" data-p="pausa">Menu<small>Esc</small></button></div>
     <div id="dica"></div><div id="aviso"></div><div id="paineis"></div>`;
   const $ = s => raiz.querySelector(s);
   raiz.querySelectorAll('#menuBt button').forEach(b => b.onclick = () => mundo.paineis.alternar(b.dataset.p));

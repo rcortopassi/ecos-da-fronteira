@@ -6,6 +6,7 @@ function iniciar() {
   if (ctx) return ctx;
   ctx = new (window.AudioContext || window.webkitAudioContext)();
   mestre = ctx.createGain(); mestre.gain.value = vol.efeitos; mestre.connect(ctx.destination);
+  carregarAmostras();
   musicaGanho = ctx.createGain(); musicaGanho.gain.value = vol.musica; musicaGanho.connect(ctx.destination);
   return ctx;
 }
@@ -54,20 +55,37 @@ const estalos = (n, dur, ganho, atraso = 0) => { for (let i = 0; i < n; i++) rui
 const sinos = (n, f0, f1, dur, ganho, esp = 0.04) => { for (let i = 0; i < n; i++) tom(r(f0, f1), dur * r(0.6, 1.2), { ganho: ganho * r(0.5, 1), atraso: i * esp * r(0.5, 1.5) }); };
 const vozM = () => r(100, 150), vozF = () => r(210, 270);
 
+// Gravações reais (assets/sons; CC0 e CC-BY, ver CREDITOS.md). Cada grupo tem variações sorteadas.
+const amostras = {}; let indiceAmostras = null;
+async function carregarAmostras() {
+  if (indiceAmostras) return; indiceAmostras = {};
+  const base = window.__sonsBase ?? 'assets/sons/';
+  try { indiceAmostras = await (await fetch(base + 'indice.json')).json(); } catch { return; }
+  for (const [g, n] of Object.entries(indiceAmostras)) for (let i = 1; i <= n; i++)
+    fetch(`${base}${g}_${i}.mp3`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(buf => (amostras[g] ||= []).push(buf)).catch(() => {});
+}
+function amostra(g, { vol = 1, taxa = 1, atraso = 0, varia = 0.06 } = {}) {
+  const l = amostras[g]; if (!l?.length) return false;
+  const s = ctx.createBufferSource(), gn = ctx.createGain();
+  s.buffer = l[Math.floor(Math.random() * l.length)]; s.playbackRate.value = taxa * (1 + (Math.random() * 2 - 1) * varia);
+  gn.gain.value = vol * fator * 0.8; s.connect(gn); gn.connect(mestre); s.start(ctx.currentTime + atraso); return true;
+}
+const ou = (g, op, sint) => () => { if (!amostra(g, op)) sint?.(); };
+
 const SONS = {
-  espada: () => ruido(r(0.2, 0.26), { filtro: 600, ate: 3800, q: 1.6, ganho: 0.34, ataque: 0.08 }),
+  espada: () => SONS.corte(),
   flecha: () => SONS.arco_solta(),
-  magia: () => { tom(500, 0.35, { tipo: 'sine', ate: 1200, ganho: 0.15 }); tom(750, 0.3, { tipo: 'triangle', ate: 1500, ganho: 0.06 }); },
-  acerto: () => { ruido(0.08, { filtro: 900, ganho: 0.4 }); tom(160, 0.1, { tipo: 'square', ate: 80, ganho: 0.08 }); },
-  critico: () => { ruido(0.12, { filtro: 1200, ganho: 0.5 }); tom(220, 0.18, { tipo: 'sawtooth', ate: 90, ganho: 0.12 }); },
-  dano: () => { tom(140, 0.2, { tipo: 'sawtooth', ate: 70, ganho: 0.15 }); ruido(0.1, { filtro: 600, ganho: 0.3 }); },
+  magia: ou('magia_lanca', { vol: 0.75 }, () => tom(500, 0.35, { ate: 1200, ganho: 0.15 })),
+  acerto: ou('hit', { vol: 0.65 }, () => ruido(0.08, { filtro: 900, ganho: 0.4 })),
+  critico: () => { amostra('hit', { vol: 0.8 }); amostra('choque', { vol: 0.5 }) || ruido(0.12, { filtro: 1200, ganho: 0.5 }); },
+  dano: ou('hit', { vol: 0.7, taxa: 0.85 }, () => ruido(0.1, { filtro: 600, ganho: 0.3 })),
   esquiva: () => ruido(0.25, { filtro: 1500, ganho: 0.2, tipoFiltro: 'lowpass' }),
   aviso: () => tom(320, 0.12, { tipo: 'square', ganho: 0.05 }),
   nivel: () => [523, 659, 784, 1047].forEach((f, i) => tom(f, 0.35, { tipo: 'triangle', ganho: 0.15, atraso: i * 0.1 })),
   moeda: () => { tom(1320, 0.08, { tipo: 'square', ganho: 0.06 }); tom(1760, 0.12, { tipo: 'square', ganho: 0.06, atraso: 0.07 }); },
   item: () => tom(880, 0.2, { tipo: 'triangle', ate: 1320, ganho: 0.1 }),
-  habilidade: () => { tom(300, 0.4, { tipo: 'sawtooth', ate: 900, ganho: 0.08 }); ruido(0.3, { filtro: 2500, ganho: 0.15 }); },
-  cura: () => [660, 880, 990].forEach((f, i) => tom(f, 0.4, { tipo: 'sine', ganho: 0.1, atraso: i * 0.08 })),
+  habilidade: ou('feitico', { vol: 0.7 }),
+  cura: ou('agua', { vol: 0.7 }, () => [660, 880, 990].forEach((f, i) => tom(f, 0.4, { ganho: 0.1, atraso: i * 0.08 }))),
   morte: () => [392, 330, 262, 196].forEach((f, i) => tom(f, 0.5, { tipo: 'triangle', ganho: 0.15, atraso: i * 0.18 })),
   clique: () => tom(600, 0.05, { tipo: 'square', ganho: 0.04 }),
   refino_ok: () => [784, 988, 1319].forEach((f, i) => tom(f, 0.3, { tipo: 'triangle', ganho: 0.12, atraso: i * 0.08 })),
@@ -76,26 +94,49 @@ const SONS = {
   braçada: () => ruido(0.18, { filtro: 1200, ganho: 0.12, tipoFiltro: 'lowpass' }),
   portal: () => tom(200, 0.8, { tipo: 'sine', ate: 800, ganho: 0.15 }),
   // combate (estilo MMO): esforço, lâmina, metal, arco, magias por elemento
-  esforco: () => { const f = vozM(); voz(f, r(0.16, 0.26), { ate: f * 0.72, f1: r(600, 780), f2: r(1050, 1250), ganho: 0.3 }); },
-  esforco_f: () => { const f = vozF(); voz(f, r(0.15, 0.24), { ate: f * 0.78, f1: r(800, 950), f2: r(1500, 1800), ganho: 0.26 }); },
-  dor: () => { const f = vozM() * 1.15; voz(f, r(0.25, 0.35), { ate: f * 0.6, f1: 720, f2: 1150, ganho: 0.32, ataque: 0.01 }); },
-  dor_f: () => { const f = vozF() * 1.15; voz(f, r(0.25, 0.35), { ate: f * 0.65, f1: 900, f2: 1700, ganho: 0.28, ataque: 0.01 }); },
-  grito_morte: () => { const f = vozM() * 1.25; voz(f, 0.9, { ate: f * 0.45, f1: 650, f2: 1050, ganho: 0.35, ataque: 0.03 }); },
-  grito_morte_f: () => { const f = vozF() * 1.2; voz(f, 0.85, { ate: f * 0.5, f1: 850, f2: 1600, ganho: 0.3, ataque: 0.03 }); },
-  corte: () => ruido(r(0.2, 0.28), { filtro: 500, ate: r(3000, 4200), q: 1.6, ganho: 0.32, ataque: 0.09 }),
-  choque: () => { ruido(0.035, { filtro: 5000, tipoFiltro: 'highpass', ganho: 0.45 }); const k = r(0.85, 1.2); for (const [f, d] of [[1240, 0.7], [1870, 0.55], [2710, 0.45], [3530, 0.35], [4460, 0.25]]) tom(f * k, d, { ganho: 0.05 }); },
-  carne: () => { ruido(0.1, { filtro: 650, tipoFiltro: 'lowpass', ganho: 0.55 }); tom(115, 0.13, { ate: 55, ganho: 0.28 }); },
-  arco_tensao: () => { ruido(0.5, { filtro: 280, ate: 950, q: 9, ganho: 0.22, ataque: 0.35 }); tom(65, 0.5, { tipo: 'sawtooth', ate: 92, ganho: 0.025 }); },
-  arco_solta: () => { tom(r(170, 200), 0.28, { tipo: 'triangle', ate: 140, ganho: 0.22 }); tom(380, 0.12, { tipo: 'triangle', ate: 300, ganho: 0.08 }); ruido(0.09, { filtro: 4500, ganho: 0.25 }); ruido(0.35, { filtro: 2600, ate: 1100, q: 2, ganho: 0.1, atraso: 0.05 }); },
-  flecha_crava: () => { ruido(0.05, { filtro: 1800, q: 2, ganho: 0.45 }); tom(230, 0.09, { tipo: 'square', ate: 120, ganho: 0.05 }); },
-  conjurar: () => { tom(170, 1.0, { ate: 520, ganho: 0.1 }); tom(255, 1.0, { tipo: 'triangle', ate: 780, ganho: 0.05 }); ruido(1.0, { filtro: 700, ate: 2600, q: 3, ganho: 0.09, ataque: 0.7 }); },
-  fogo_lanca: () => { ruido(0.6, { filtro: 300, ate: 2400, tipoFiltro: 'lowpass', ganho: 0.5, ataque: 0.05 }); tom(85, 0.45, { tipo: 'sawtooth', ate: 45, ganho: 0.07 }); estalos(14, 0.6, 0.22); },
-  fogo_explode: () => { ruido(1.1, { filtro: 1400, ate: 120, tipoFiltro: 'lowpass', ganho: 0.75, ataque: 0.01 }); tom(68, 0.7, { ate: 32, ganho: 0.5 }); estalos(22, 0.9, 0.25, 0.05); },
-  gelo_lanca: () => { sinos(7, 1800, 4200, 0.45, 0.06); ruido(0.4, { filtro: 6000, tipoFiltro: 'highpass', ganho: 0.18, ataque: 0.03 }); tom(900, 0.4, { ate: 2400, ganho: 0.04 }); },
-  gelo_quebra: () => { ruido(0.3, { filtro: 3500, tipoFiltro: 'highpass', ganho: 0.45 }); sinos(12, 2500, 6500, 0.25, 0.05, 0.018); tom(320, 0.15, { tipo: 'triangle', ate: 150, ganho: 0.1 }); ruido(0.5, { filtro: 900, ate: 300, tipoFiltro: 'lowpass', ganho: 0.25 }); },
-  vento_lanca: () => { ruido(1.1, { filtro: 300, ate: 1900, q: 4, ganho: 0.42, ataque: 0.3 }); ruido(1.1, { filtro: 650, ate: 2800, q: 7, ganho: 0.22, ataque: 0.25, atraso: 0.06 }); },
-  vento_atinge: () => { ruido(0.7, { filtro: 2400, ate: 350, q: 2, ganho: 0.5, ataque: 0.02 }); ruido(0.3, { filtro: 400, tipoFiltro: 'lowpass', ganho: 0.4 }); },
+  esforco: ou('esforco', { vol: 0.8 }, () => { const f = vozM(); voz(f, 0.2, { ate: f * 0.72, ganho: 0.3 }); }),
+  esforco_f: ou('esforco_f', { vol: 0.8 }, () => { const f = vozF(); voz(f, 0.2, { ate: f * 0.78, f1: 880, f2: 1650, ganho: 0.26 }); }),
+  dor: ou('dor', { vol: 0.85 }),
+  dor_f: ou('dor_f', { vol: 0.85 }),
+  grito_morte: ou('grito_morte', { vol: 0.9 }),
+  grito_morte_f: ou('grito_morte_f', { vol: 0.9 }),
+  corte: ou('corte', { vol: 0.8 }, () => ruido(0.24, { filtro: 500, ate: 3500, q: 1.6, ganho: 0.32, ataque: 0.09 })),
+  choque: ou('choque', { vol: 0.85 }, () => ruido(0.05, { filtro: 5000, tipoFiltro: 'highpass', ganho: 0.45 })),
+  carne: ou('hit', { vol: 0.7 }, () => ruido(0.1, { filtro: 650, tipoFiltro: 'lowpass', ganho: 0.55 })),
+  arco_tensao: ou('rangido', { vol: 0.45, taxa: 1.2 }, () => ruido(0.5, { filtro: 280, ate: 950, q: 9, ganho: 0.22, ataque: 0.35 })),
+  arco_solta: () => { amostra('corte', { vol: 0.6, taxa: 1.8 }) || ruido(0.3, { filtro: 2600, ate: 1100, q: 2, ganho: 0.15 }); ruido(0.06, { filtro: 3000, ganho: 0.2 }); },
+  flecha_crava: () => { amostra('madeira', { vol: 0.6, taxa: 1.3 }) || amostra('flecha_crava', { vol: 0.7 }) || ruido(0.05, { filtro: 1800, q: 2, ganho: 0.45 }); },
+  conjurar: ou('conjurar', { vol: 0.55 }),
+  fogo_lanca: ou('feitico_fogo', { vol: 0.9 }, () => ruido(0.6, { filtro: 300, ate: 2400, tipoFiltro: 'lowpass', ganho: 0.5, ataque: 0.05 })),
+  fogo_explode: ou('fogo_explode', { vol: 0.9 }, () => ruido(1.1, { filtro: 1400, ate: 120, tipoFiltro: 'lowpass', ganho: 0.75 })),
+  gelo_lanca: () => { amostra('magia_lanca', { vol: 0.7, taxa: 1.3 }); amostra('vento', { vol: 0.35, taxa: 1.8 }); },
+  gelo_quebra: ou('gelo_quebra', { vol: 0.9 }, () => ruido(0.3, { filtro: 3500, tipoFiltro: 'highpass', ganho: 0.45 })),
+  vento_lanca: ou('vento', { vol: 0.85 }, () => ruido(1.1, { filtro: 300, ate: 1900, q: 4, ganho: 0.42, ataque: 0.3 })),
+  vento_atinge: () => { amostra('vento', { vol: 0.7, taxa: 1.4 }); amostra('hit', { vol: 0.6 }) || ruido(0.3, { filtro: 400, tipoFiltro: 'lowpass', ganho: 0.4 }); },
 };
+// Som próprio de cada habilidade: [grupo, atraso, taxa, volume]; '@esforco'/'@grito' seguem a voz do personagem
+const HAB = {
+  golpe_brutal: [['slam'], ['@esforco']], giro_cortante: [['blade'], ['corte', 0.15], ['@esforco']], grito_guerra: [['@grito', 0, 1.05], ['corrente', 0.1, 1, 0.4]],
+  pancada_escudo: [['metal_pesado'], ['slam', 0.05, 1, 0.6], ['@esforco']], tremor: [['terra'], ['explosao', 0, 0.6, 0.7], ['pedras', 0.15]], muralha: [['corrente'], ['metal_pesado', 0.25, 0.8, 0.6]],
+  punhalada: [['faca'], ['hit', 0.08, 1, 0.6]], lamina_venenosa: [['faca'], ['veneno', 0.1], ['gosma', 0.2, 1, 0.5]], passo_sombrio: [['estranho'], ['pano', 0.05]],
+  tiro_certeiro: [['rangido', 0, 1.3, 0.5], ['corte', 0.25, 1.8]], chuva_flechas: [['rangido', 0, 1.2, 0.5], ...[0.2, 0.3, 0.4, 0.5, 0.65].map(t => ['corte', t, 2, 0.55])],
+  flecha_atordoante: [['rangido', 0, 1.3, 0.5], ['corte', 0.25, 1.8], ['metal_pesado', 0.35, 1.4, 0.5]],
+  lanca_gelo: [['magia_lanca', 0, 1.3], ['gelo_quebra', 0.1, 1, 0.6]], bola_fogo: [['feitico_fogo'], ['conjurar', 0, 1, 0.5]], escudo_arcano: [['feitico'], ['conjurar', 0.05, 1, 0.5]],
+  luz_restauradora: [['agua'], ['feitico', 0.1, 1.2, 0.5]], castigo_sagrado: [['trovao'], ['feitico', 0.05]], bencao: [['feitico', 0, 1.15], ['agua', 0.1, 1, 0.5]],
+  corte_runico: [['blade'], ['terra', 0.1, 1, 0.6]], explosao_runica: [['explosao'], ['terra', 0.05]], egide_runica: [['pedras'], ['metal_pesado', 0.15, 0.8]],
+  machadada: [['machado'], ['slam', 0.05, 1, 0.7], ['@esforco']], redemoinho_sangue: [['blade'], ['corte', 0.12], ['corte', 0.26], ['@esforco']], sede_sangue: [['rugido', 0, 1.1, 0.7], ['@esforco', 0.1]],
+};
+export function somHabilidade(id, voz = 'm') {
+  const l = HAB[id]; if (!l || !ctx || ctx.state !== 'running') return false;
+  let ok = false;
+  for (const [g0, atraso = 0, taxa = 1, vol = 1] of l) {
+    const g = g0 === '@esforco' ? (voz === 'f' ? 'esforco_f' : 'esforco') : g0 === '@grito' ? (voz === 'f' ? 'grito_morte_f' : 'grito_morte') : g0;
+    ok = amostra(g, { atraso, taxa, vol }) || ok;
+  }
+  return ok;
+}
+export const vozDaClasse = classe => (classe === 'arqueiro' || classe === 'curandeiro' ? 'f' : 'm');
+
 const ultimoSom = {};
 export function som(nome, f = 1) {
   if (!ctx || ctx.state !== 'running' || !SONS[nome]) return;

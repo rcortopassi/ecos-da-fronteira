@@ -1,5 +1,5 @@
 // Raças: nome de classe próprio de cada raça e visual Mixamo por raça e classe.
-import { DADOS } from './dados.js?v=20261203094148';
+import { DADOS } from './dados.js?v=20261203095106';
 
 export const nomeClasse = (f) => DADOS.racas[f.raca]?.nomes?.[f.classe] || DADOS.classes[f.classe]?.nome || f.classe;
 export const descClasse = (raca, classe) => DADOS.racas[raca]?.descricoes?.[classe] || '';

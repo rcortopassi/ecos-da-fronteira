@@ -1,16 +1,16 @@
 // Mob/soldado/chefe: corpo de primitivas conforme "forma", IA de ia.js, golpe avisado (cone no chão)
 // que pode ser desviado, ataque à distância com projétil reto, especial de chefe (círculo grande),
 // efeitos (atordoar, lento, veneno), morte e renascimento na área.
-import { alturaEm, aguaEm, margemProxima } from '../motor/terreno.js?v=20261203094148';
-import { barraVida, rotulo, textoFlutuante } from '../ui/textoFlutuante.js?v=20261203094148';
-import { iniciarIa, atualizarIa, provocar } from '../sistemas/ia.js?v=20261203094148';
-import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261203094148';
-import { telegrafo } from '../motor/telegrafo.js?v=20261203094148';
-import { dispararReto } from './Projetil.js?v=20261203094148';
-import { som, somEm } from '../motor/audio.js?v=20261203094148';
-import { lancarMagia, conjurar, CORES } from '../motor/magias.js?v=20261203094148';
-import { animador } from '../motor/modelos.js?v=20261203094148';
-import { DADOS } from '../sistemas/dados.js?v=20261203094148';
+import { alturaEm, aguaEm, margemProxima } from '../motor/terreno.js?v=20261203095106';
+import { barraVida, rotulo, textoFlutuante } from '../ui/textoFlutuante.js?v=20261203095106';
+import { iniciarIa, atualizarIa, provocar } from '../sistemas/ia.js?v=20261203095106';
+import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261203095106';
+import { telegrafo } from '../motor/telegrafo.js?v=20261203095106';
+import { dispararReto } from './Projetil.js?v=20261203095106';
+import { som, somEm } from '../motor/audio.js?v=20261203095106';
+import { lancarMagia, conjurar, CORES } from '../motor/magias.js?v=20261203095106';
+import { animador } from '../motor/modelos.js?v=20261203095106';
+import { DADOS } from '../sistemas/dados.js?v=20261203095106';
 
 function montarCorpo(cena, def, mat, matEscuro) {
   const partes = [], pernas = [];

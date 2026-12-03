@@ -1,6 +1,6 @@
 // Modelos glTF (KayKit, CC0) carregados uma vez por cena em AssetContainer e clonados com
 // animações próprias. Mostra só as peças pedidas (arma da classe etc.), tinge corpo e capa.
-import { DADOS } from '../sistemas/dados.js?v=20261203094148';
+import { DADOS } from '../sistemas/dados.js?v=20261203095106';
 
 export const USADAS = new Set(['Idle', '2H_Melee_Idle', '2H_Ranged_Aiming', 'Walking_A', 'Running_A', 'Running_B', 'Dodge_Forward', 'Dodge_Backward', 'Death_A', 'Death_B', 'Hit_A', 'Hit_B',
   '1H_Melee_Attack_Chop', '1H_Melee_Attack_Slice_Horizontal', '1H_Melee_Attack_Slice_Diagonal', '1H_Melee_Attack_Jump_Chop', '2H_Melee_Attack_Chop', '2H_Melee_Attack_Slice', '2H_Melee_Attack_Spin',
