@@ -37,5 +37,6 @@ for arq in list((raiz / 'src').rglob('*.js')):
 idx = raiz / 'index.html'
 html = tira.sub('', idx.read_text(encoding='utf-8'))
 html = html.replace('src="src/main.js"', f'src="src/main.js?v={versao}"')
+html = html.replace('href="src/ui/estilo.css"', f'href="src/ui/estilo.css?v={versao}"')
 idx.write_text(html, encoding='utf-8')
 print(f'versão {versao}: {n} módulos carimbados')

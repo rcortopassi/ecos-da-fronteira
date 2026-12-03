@@ -76,5 +76,7 @@ button.bt.ativo { background: linear-gradient(#6b5a25, #3d3214); color: #fff; }
 .criar { width: 640px; } .criar .card { min-width: 100px; }
 
 @media (max-width: 1050px) { #missoes { top: auto; bottom: 150px; width: 170px; font-size: 11px; } }
-/* telas até ~1700px: os botões de menu sobem para cima da barra de habilidades (não se sobrepõem) */
-@media (max-width: 1700px) { #menuBt { bottom: 84px; } #missoes { top: auto; bottom: 150px; } }
+/* barra de opções: vertical, no lado esquerdo, centrada na altura */
+#hud #menuBt, #menuBt { left: 12px; right: auto; top: 50%; bottom: auto; transform: translateY(-50%); flex-direction: column; }
+#menuBt .bt { text-align: left; }
+@media (max-width: 1050px) { #menuBt { bottom: auto; } }
