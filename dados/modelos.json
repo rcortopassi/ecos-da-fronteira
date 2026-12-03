@@ -970,7 +970,7 @@
    },
    "golem_musgo": {
     "personagem": "warrok",
-    "escala": 0.8,
+    "escala": 1.6,
     "anim": {
      "esquiva": "rolar",
      "golpe": "impacto",

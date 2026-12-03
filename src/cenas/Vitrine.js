@@ -1,14 +1,15 @@
 // Cena de fundo do menu: o personagem escolhido girando num pedestal, com cenário próprio de cada raça
 // (vila humana, floresta élfica, forja vulcânica dos Nodor, ruínas violetas dos Veil) e música de cada uma.
-import { DADOS } from '../sistemas/dados.js?v=20261203102947';
-import { configurarTerreno, criarTerreno, espalharCenario, alturaEm } from '../motor/terreno.js?v=20261203102947';
-import { posProcessamento, ceu, iluminacao, vegetacao } from '../motor/visual.js?v=20261203102947';
-import { criarBiblioteca, animador, USADAS } from '../motor/modelos.js?v=20261203102947';
-import { instanciarVrm } from '../motor/vrm.js?v=20261203102947';
-import { criarBibliotecaMx } from '../motor/mixamo.js?v=20261203102947';
-import { construirCenario } from '../motor/cenario.js?v=20261203102947';
-import { texPedra } from '../motor/texturas.js?v=20261203102947';
-import { visualMx } from '../sistemas/racas.js?v=20261203102947';
+import { casaModelo } from '../motor/casas.js?v=20261203104413';
+import { DADOS } from '../sistemas/dados.js?v=20261203104413';
+import { configurarTerreno, criarTerreno, espalharCenario, alturaEm } from '../motor/terreno.js?v=20261203104413';
+import { posProcessamento, ceu, iluminacao, vegetacao } from '../motor/visual.js?v=20261203104413';
+import { criarBiblioteca, animador, USADAS } from '../motor/modelos.js?v=20261203104413';
+import { instanciarVrm } from '../motor/vrm.js?v=20261203104413';
+import { criarBibliotecaMx } from '../motor/mixamo.js?v=20261203104413';
+import { construirCenario } from '../motor/cenario.js?v=20261203104413';
+import { texPedra } from '../motor/texturas.js?v=20261203104413';
+import { visualMx } from '../sistemas/racas.js?v=20261203104413';
 
 // O fundo fica atrás do personagem (z negativo); o painel de criação cobre a esquerda da tela.
 const TEMAS = {
@@ -78,8 +79,10 @@ export function criarVitrine(engine) {
     const pedraC = mt([0.62, 0.6, 0.56]); pedraC.diffuseTexture = texPedra(cena);
     const viga = mt([0.32, 0.2, 0.12]), janela = mt([0.3, 0.2, 0.1], [1, 0.72, 0.35]), telhas = [mt([0.62, 0.22, 0.16]), mt([0.22, 0.32, 0.55]), mt([0.35, 0.42, 0.25])];
     const peca = (m, mat) => { m.material = mat; sombras.addShadowCaster(m); m.receiveShadows = true; return m; };
+    const MODELOS_CASA = ['tavern_red', 'church_blue', 'blacksmith_blue', 'home_A_yellow', 'market_red'];
     (T.casas || []).forEach(([x, z, w, d, h, cor], i) => {
       const y = alturaEm(x, z);
+      if (T.casasModelo !== false) { casaModelo(cena, sombras, { x, z, w, d, modelo: MODELOS_CASA[i % MODELOS_CASA.length] }, y); livres.push({ x, z, r: Math.max(w, d) * 0.8 }); return; }
       peca(BABYLON.MeshBuilder.CreateBox('casa', { width: w + 0.3, depth: d + 0.3, height: 0.9 }, cena), pedraC).position.set(x, y + 0.45, z);
       peca(BABYLON.MeshBuilder.CreateBox('casa', { width: w, depth: d, height: h - 0.9 }, cena), mt(cor)).position.set(x, y + 0.9 + (h - 0.9) / 2, z);
       const tel = peca(BABYLON.MeshBuilder.CreateCylinder('telhado', { height: h * 0.65, diameterTop: 0, diameterBottom: 1, tessellation: 4 }, cena), telhas[i % 3]);

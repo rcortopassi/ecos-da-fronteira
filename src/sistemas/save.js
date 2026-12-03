@@ -1,5 +1,5 @@
 // Salvar/carregar no localStorage. Um espaço de save (v1).
-import { migrarFicha } from './racas.js?v=20261203102947';
+import { migrarFicha } from './racas.js?v=20261203104413';
 const CHAVE = 'jogo-rpg-save-v1';
 export function salvar(estado) {
   try { localStorage.setItem(CHAVE, JSON.stringify({ ...estado, data: new Date().toISOString() })); return true; }

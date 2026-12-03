@@ -1,23 +1,24 @@
 // Mob/soldado/chefe: corpo de primitivas conforme "forma", IA de ia.js, golpe avisado (cone no chão)
 // que pode ser desviado, ataque à distância com projétil reto, especial de chefe (círculo grande),
 // efeitos (atordoar, lento, veneno), morte e renascimento na área.
-import { alturaEm, aguaEm, margemProxima } from '../motor/terreno.js?v=20261203102947';
-import { barraVida, rotulo, textoFlutuante } from '../ui/textoFlutuante.js?v=20261203102947';
-import { iniciarIa, atualizarIa, provocar } from '../sistemas/ia.js?v=20261203102947';
-import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261203102947';
-import { telegrafo } from '../motor/telegrafo.js?v=20261203102947';
-import { dispararReto } from './Projetil.js?v=20261203102947';
-import { som, somEm } from '../motor/audio.js?v=20261203102947';
-import { lancarMagia, conjurar, CORES } from '../motor/magias.js?v=20261203102947';
-import { animador } from '../motor/modelos.js?v=20261203102947';
-import { DADOS } from '../sistemas/dados.js?v=20261203102947';
+import { alturaEm, aguaEm, margemProxima } from '../motor/terreno.js?v=20261203104413';
+import { barraVida, rotulo, textoFlutuante } from '../ui/textoFlutuante.js?v=20261203104413';
+import { iniciarIa, atualizarIa, provocar } from '../sistemas/ia.js?v=20261203104413';
+import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261203104413';
+import { telegrafo } from '../motor/telegrafo.js?v=20261203104413';
+import { dispararReto } from './Projetil.js?v=20261203104413';
+import { som, somEm } from '../motor/audio.js?v=20261203104413';
+import { lancarMagia, conjurar, CORES } from '../motor/magias.js?v=20261203104413';
+import { animador } from '../motor/modelos.js?v=20261203104413';
+import { criarCorcel } from './Montaria.js?v=20261203104413';
+import { DADOS } from '../sistemas/dados.js?v=20261203104413';
 
 function montarCorpo(cena, def, mat, matEscuro) {
   const partes = [], pernas = [];
   const add = (m, x, y, z, mt = mat) => { m.position.set(x, y, z); m.material = mt; partes.push(m); return m; };
   const olhos = (cor, pos) => { const mo = new BABYLON.StandardMaterial('olho', cena); mo.emissiveColor = new BABYLON.Color3(...cor); mo.disableLighting = true;
     for (const [x, y, z, d] of pos) add(BABYLON.MeshBuilder.CreateSphere('c', { diameter: d, segments: 6 }, cena), x, y, z, mo); };
-  if (def.modelo || def._mx) { // hitbox invisível; o modelo glTF é carregado à parte
+  if (def.modelo || def._mx || def.forma === 'lobo') { // hitbox invisível; o modelo glTF é carregado à parte
     const h = add(BABYLON.MeshBuilder.CreateCapsule('c', { height: 1.9 * (def.chefe ? 1.3 : 1), radius: 0.45 }, cena), 0, 0.95, 0);
     h.visibility = 0; h.hitbox = true;
   } else if (def.forma === 'lobo') {
@@ -57,10 +58,13 @@ export function criarMob(cena, sombras, def, area, mundo, obstaculos) {
   const matEscuro = new BABYLON.StandardMaterial('matMobE', cena);
   matEscuro.diffuseColor = new BABYLON.Color3(...(def.cor2 || def.cor.map(c => c * 0.5)));
   const corpo = new BABYLON.TransformNode('mobCorpo', cena); corpo.parent = no;
+  if (!def.soldado && !('_mx' in def)) def._mx = DADOS.modelos.mixamo?.mobs?.[def.id] || null;
   const { partes, pernas } = montarCorpo(cena, def, mat, matEscuro);
   corpo.scaling.setAll(def.escala);
-  if (!def.soldado && !('_mx' in def)) def._mx = DADOS.modelos.mixamo?.mobs?.[def.id] || null;
   let an = null;
+  // lobos usam o mesmo modelo animado da montaria (parado, passo, corrida); bote e morte continuam pelo corpo
+  const lobo = def.forma === 'lobo' && !def.modelo && !def._mx ? criarCorcel(cena, sombras, def.tintaLobo || [1, 1, 1], { lobo: true, tintaDireta: true, altura: 1.25 }) : null;
+  if (lobo) lobo.no.parent = corpo;
   const cfgM = def.modelo ? (typeof def.modelo === 'object' ? def.modelo : DADOS.modelos.mobs[def.modelo]) : null;
   const usarMx = def._mx && mundo.mixamo;
   if (usarMx) mundo.mixamo.instanciar(def._mx, sombras).then(md => {
@@ -193,7 +197,7 @@ export function criarMob(cena, sombras, def, area, mundo, obstaculos) {
     if (def.soldado) somEm(def.voz === 'f' ? 'grito_morte_f' : 'grito_morte', no.position);
     barra.visivel(false); nome.isVisible = false; morteT = 0; m.ia.alvo = null; an?.unico('morte', 1, true); mundo.aoMorrerMob?.(m);
   };
-  m.destruir = () => { cena.onBeforeRenderObservable.remove(obsLoop); tele?.remover(); barra.dispose(); nome.dispose(); no.getChildMeshes().forEach(x => x.dispose()); no.dispose(); m.removido = true; };
+  m.destruir = () => { lobo?.destruir(); cena.onBeforeRenderObservable.remove(obsLoop); tele?.remover(); barra.dispose(); nome.dispose(); no.getChildMeshes().forEach(x => x.dispose()); no.dispose(); m.removido = true; };
 
   const obsLoop = cena.onBeforeRenderObservable.add(() => {
     const dt = Math.min(0.05, cena.getEngine().getDeltaTime() / 1000);
@@ -230,6 +234,7 @@ export function criarMob(cena, sombras, def, area, mundo, obstaculos) {
       }
     } else { m.tAgua = 0; no.position.y = alturaEm(no.position.x, no.position.z); }
     pernas.forEach((p, i) => (p.rotation.x = andando ? Math.sin(fase + (i % 2) * Math.PI) * 0.6 : 0));
+    lobo?.animar(dt, andando ? velAtual : 0);
     if (an && an.livre()) an.laco(andando ? (velAtual > 3 ? 'correr' : 'andar') : 'parado', andando ? Math.max(0.8, velAtual / 4.5) : 1);
     // separação: mobs não ficam encavalados
     for (const o of obstaculos) {

@@ -2,8 +2,8 @@
 // ("Horse", Henry S, CC-BY) e lobo com corrida ("Wolf with Animations", dennish2010, CC-BY-NC-SA).
 // O modelo é escalado pela altura medida e fica preso ao pivô do jogador; 'assento' é a altura do quadril do cavaleiro.
 const MODELOS = {
-  cavalo: { arquivo: 'modelos/cavalo.glb?v=20261203102947', altura: 2.3, assento: 1.9, osso: /Spine_01/, parado: /1 Ilde$/, andar: /\|Walk$/, correr: /\|Gallop$/, nadar: /\|Swim$/, girar: 0 },
-  lobo: { arquivo: 'modelos/lobo.glb?v=20261203102947', altura: 1.55, assento: 1.4, recuo: -0.25, porOssos: true, osso: /Bauch_001/, girar: -Math.PI / 2, parado: /Idle$/, andar: /walk$/i, correr: /Run$/ },
+  cavalo: { arquivo: 'modelos/cavalo.glb?v=20261203104413', altura: 2.3, assento: 1.9, osso: /Spine_01/, parado: /1 Ilde$/, andar: /\|Walk$/, correr: /\|Gallop$/, nadar: /\|Swim$/, girar: 0 },
+  lobo: { arquivo: 'modelos/lobo.glb?v=20261203104413', altura: 1.55, assento: 1.4, recuo: -0.25, porOssos: true, osso: /Bauch_001/, girar: -Math.PI / 2, parado: /Idle$/, andar: /walk$/i, correr: /Run$/ },
 };
 const conts = new WeakMap();
 function carregar(cena, tipo) {
@@ -15,7 +15,7 @@ function carregar(cena, tipo) {
   })().catch(e => { delete C[tipo]; throw e; });
   return C[tipo];
 }
-export function criarCorcel(cena, sombras, cor = [0.45, 0.3, 0.18], { lobo = false } = {}) {
+export function criarCorcel(cena, sombras, cor = [0.45, 0.3, 0.18], { lobo = false, tintaDireta = false, altura = 0 } = {}) {
   const cfg = MODELOS[lobo ? 'lobo' : 'cavalo'], no = new BABYLON.TransformNode('corcel', cena);
   let anims = null, atual = null, vivo = true;
   const corcel = { no, assento: cfg.assento, pronto: false };
@@ -26,7 +26,7 @@ export function criarCorcel(cena, sombras, cor = [0.45, 0.3, 0.18], { lobo = fal
     inst.rootNodes.forEach(n => (n.parent = raiz));
     const malhas = raiz.getChildMeshes(false);
     // tom da montaria: o pelo principal recebe uma leve tinta da cor do item
-    const tinta = new BABYLON.Color3(...cor.map(v => 0.55 + Math.min(1, v * 1.6) * 0.45));
+    const tinta = new BABYLON.Color3(...cor.map(v => tintaDireta ? Math.min(1, v) : 0.55 + Math.min(1, v * 1.6) * 0.45));
     for (const m of malhas) {
       m.isPickable = false; m.receiveShadows = true; sombras?.addShadowCaster(m); m.alwaysSelectAsActiveMesh = true;
       const mt = m.material; if (!mt) continue;
@@ -44,8 +44,8 @@ export function criarCorcel(cena, sombras, cor = [0.45, 0.3, 0.18], { lobo = fal
       } else for (const m of malhas) { if (!m.getTotalVertices()) continue; m.refreshBoundingInfo({ applySkeleton: true }); const b = m.getBoundingInfo().boundingBox; mn = Math.min(mn, b.minimumWorld.y); mx = Math.max(mx, b.maximumWorld.y); }
       return [mn - no.getAbsolutePosition().y, mx - no.getAbsolutePosition().y];
     };
-    let [mn, mx] = medir(); const k = mx > mn ? cfg.altura / (mx - mn) : 1;
-    raiz.scaling.scaleInPlace(k); [mn] = medir(); raiz.position.y -= mn; raiz.position.z += cfg.recuo || 0;
+    let [mn, mx] = medir(); const k = mx > mn ? (altura || cfg.altura) / (mx - mn) : 1;
+    raiz.scaling.scaleInPlace(k); [mn] = medir(); raiz.position.y -= mn; raiz.position.z += altura ? 0 : cfg.recuo || 0;
     anims = {};
     for (const g of inst.animationGroups) { g.stop(); for (const a of ['parado', 'andar', 'correr', 'nadar']) if (cfg[a]?.test(g.name)) anims[a] = g; }
     // osso do dorso sob a sela: o cavaleiro sobe e desce com ele no galope
@@ -64,6 +64,6 @@ export function criarCorcel(cena, sombras, cor = [0.45, 0.3, 0.18], { lobo = fal
     else if (vel < 5) tocar('andar', Math.max(0.6, vel / 3));
     else tocar('correr', Math.min(1.6, Math.max(0.8, vel / (lobo ? 9 : 10))));
   };
-  corcel.destruir = () => { vivo = false; for (const g of new Set(Object.values(anims || {}))) g.dispose(); no.dispose(false, true); };
+  corcel.destruir = () => { vivo = false; for (const g of new Set(Object.values(anims || {}))) g.dispose(); no.getChildMeshes(false).forEach(m => m.material?.dispose(false, false)); no.dispose(); }; // texturas são do container compartilhado: não descartar
   return corcel;
 }

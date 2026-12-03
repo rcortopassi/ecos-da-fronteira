@@ -1,5 +1,5 @@
 // Aviso visual no chão antes de um golpe (cone, círculo ou linha) que enche até o impacto.
-import { alturaEm } from './terreno.js?v=20261203102947';
+import { alturaEm } from './terreno.js?v=20261203104413';
 
 export function telegrafo(cena, { tipo = 'cone', pos, angulo = 0, alcance = 2, largura = 1, duracao = 0.7, cor = [1, 0.15, 0.1] }) {
   let m;
