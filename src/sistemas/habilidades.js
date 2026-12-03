@@ -1,8 +1,8 @@
 // Habilidades ativas por classe: aprender/evoluir com pontos, custo de mana, recarga e execução
 // (dano no alvo, em área, cura, buff, efeitos atordoar/lento/veneno). Números em dados/habilidades.json.
-import { DADOS } from './dados.js?v=20261203101523';
-import { textoFlutuante } from '../ui/textoFlutuante.js?v=20261203101523';
-import { som, somHabilidade, vozDaClasse } from '../motor/audio.js?v=20261203101523';
+import { DADOS } from './dados.js?v=20261203102947';
+import { textoFlutuante } from '../ui/textoFlutuante.js?v=20261203102947';
+import { som, somHabilidade, vozDaClasse } from '../motor/audio.js?v=20261203102947';
 
 const H = () => DADOS.habilidades;
 export const def = id => H()[id];

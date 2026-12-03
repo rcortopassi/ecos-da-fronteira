@@ -2,8 +2,8 @@
 // ("Horse", Henry S, CC-BY) e lobo com corrida ("Wolf with Animations", dennish2010, CC-BY-NC-SA).
 // O modelo é escalado pela altura medida e fica preso ao pivô do jogador; 'assento' é a altura do quadril do cavaleiro.
 const MODELOS = {
-  cavalo: { arquivo: 'modelos/cavalo.glb?v=20261203101523', altura: 2.3, assento: 1.9, osso: /Spine_01/, parado: /1 Ilde$/, andar: /\|Walk$/, correr: /\|Gallop$/, nadar: /\|Swim$/, girar: 0 },
-  lobo: { arquivo: 'modelos/lobo.glb?v=20261203101523', altura: 1.55, assento: 1.4, recuo: -0.25, porOssos: true, osso: /Bauch_001/, girar: -Math.PI / 2, parado: /Idle$/, andar: /walk$/i, correr: /Run$/ },
+  cavalo: { arquivo: 'modelos/cavalo.glb?v=20261203102947', altura: 2.3, assento: 1.9, osso: /Spine_01/, parado: /1 Ilde$/, andar: /\|Walk$/, correr: /\|Gallop$/, nadar: /\|Swim$/, girar: 0 },
+  lobo: { arquivo: 'modelos/lobo.glb?v=20261203102947', altura: 1.55, assento: 1.4, recuo: -0.25, porOssos: true, osso: /Bauch_001/, girar: -Math.PI / 2, parado: /Idle$/, andar: /walk$/i, correr: /Run$/ },
 };
 const conts = new WeakMap();
 function carregar(cena, tipo) {

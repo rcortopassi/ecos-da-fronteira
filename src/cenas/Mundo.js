@@ -1,32 +1,32 @@
 // Mundo: monta o mapa atual (dados/mapas.json) com terreno, cenário, construções, NPCs, portais,
 // mobs, chefe, zona de guerra, saque, HUD e painéis. Troca de mapa recria a cena (main.js).
-import { criarCamera } from '../motor/camera.js?v=20261203101523';
-import { criarTerreno, configurarTerreno, espalharCenario, alturaEm, distCaminho, naAgua, naLavoura, paramsTerreno } from '../motor/terreno.js?v=20261203101523';
-import { posProcessamento, ceu, iluminacao, agua, vegetacao, ambiente } from '../motor/visual.js?v=20261203101523';
-import { criarBiblioteca, animador } from '../motor/modelos.js?v=20261203101523';
-import { criarBibliotecaMx } from '../motor/mixamo.js?v=20261203101523';
-import { criarCorcel } from '../entidades/Montaria.js?v=20261203101523';
-import { registrarAbate as missaoAbate, marcadorNpc } from '../sistemas/missoes.js?v=20261203101523';
-import { texPedra } from '../motor/texturas.js?v=20261203101523';
-import { criarCiclo, criarChuva } from '../motor/tempo.js?v=20261203101523';
-import { construirCenario } from '../motor/cenario.js?v=20261203101523';
-import { lerOpcoes, aplicarOpcoes } from '../motor/opcoes.js?v=20261203101523';
-import { criarPet } from '../entidades/Pet.js?v=20261203101523';
-import { coletar } from '../sistemas/profissoes.js?v=20261203101523';
-import { criarEntrada } from '../motor/entrada.js?v=20261203101523';
-import { faisca, rastroArco, criarTremor, criarAura, criarRetículo, criarPortal } from '../motor/efeitos.js?v=20261203101523';
-import { musica, som, definirOuvinte } from '../motor/audio.js?v=20261203101523';
-import { criarJogador } from '../entidades/Jogador.js?v=20261203101523';
-import { criarAlvo } from '../entidades/Alvo.js?v=20261203101523';
-import { criarMob } from '../entidades/Mob.js?v=20261203101523';
-import { criarSaque } from '../entidades/Saque.js?v=20261203101523';
-import { DADOS } from '../sistemas/dados.js?v=20261203101523';
-import { rolarDrop, adicionar, usar, indiceDe, item } from '../sistemas/itens.js?v=20261203101523';
-import { defSoldado, patenteDe, sortearTipo } from '../sistemas/guerra.js?v=20261203101523';
-import { salvar as salvarJogo, apagar as apagarSave } from '../sistemas/save.js?v=20261203101523';
-import { iniciarGui, textoFlutuante, rotulo } from '../ui/textoFlutuante.js?v=20261203101523';
-import { criarHud } from '../ui/hud.js?v=20261203101523';
-import { criarPaineis } from '../ui/paineis.js?v=20261203101523';
+import { criarCamera } from '../motor/camera.js?v=20261203102947';
+import { criarTerreno, configurarTerreno, espalharCenario, alturaEm, distCaminho, naAgua, naLavoura, paramsTerreno } from '../motor/terreno.js?v=20261203102947';
+import { posProcessamento, ceu, iluminacao, agua, vegetacao, ambiente } from '../motor/visual.js?v=20261203102947';
+import { criarBiblioteca, animador } from '../motor/modelos.js?v=20261203102947';
+import { criarBibliotecaMx } from '../motor/mixamo.js?v=20261203102947';
+import { criarCorcel } from '../entidades/Montaria.js?v=20261203102947';
+import { registrarAbate as missaoAbate, marcadorNpc } from '../sistemas/missoes.js?v=20261203102947';
+import { texPedra } from '../motor/texturas.js?v=20261203102947';
+import { criarCiclo, criarChuva } from '../motor/tempo.js?v=20261203102947';
+import { construirCenario } from '../motor/cenario.js?v=20261203102947';
+import { lerOpcoes, aplicarOpcoes } from '../motor/opcoes.js?v=20261203102947';
+import { criarPet } from '../entidades/Pet.js?v=20261203102947';
+import { coletar } from '../sistemas/profissoes.js?v=20261203102947';
+import { criarEntrada } from '../motor/entrada.js?v=20261203102947';
+import { faisca, rastroArco, criarTremor, criarAura, criarRetículo, criarPortal } from '../motor/efeitos.js?v=20261203102947';
+import { musica, som, definirOuvinte } from '../motor/audio.js?v=20261203102947';
+import { criarJogador } from '../entidades/Jogador.js?v=20261203102947';
+import { criarAlvo } from '../entidades/Alvo.js?v=20261203102947';
+import { criarMob } from '../entidades/Mob.js?v=20261203102947';
+import { criarSaque } from '../entidades/Saque.js?v=20261203102947';
+import { DADOS } from '../sistemas/dados.js?v=20261203102947';
+import { rolarDrop, adicionar, usar, indiceDe, item } from '../sistemas/itens.js?v=20261203102947';
+import { defSoldado, patenteDe, sortearTipo } from '../sistemas/guerra.js?v=20261203102947';
+import { salvar as salvarJogo, apagar as apagarSave } from '../sistemas/save.js?v=20261203102947';
+import { iniciarGui, textoFlutuante, rotulo } from '../ui/textoFlutuante.js?v=20261203102947';
+import { criarHud } from '../ui/hud.js?v=20261203102947';
+import { criarPaineis } from '../ui/paineis.js?v=20261203102947';
 
 export async function criarMundo(engine, canvas, estado, nav) {
   const mapaId = estado.mapa, M = DADOS.mapas[mapaId], ficha = estado.ficha;
@@ -62,8 +62,30 @@ export async function criarMundo(engine, canvas, estado, nav) {
   const matViga = mt([0.32, 0.2, 0.12]), matJanela = mt([0.3, 0.2, 0.1], [1, 0.72, 0.35]);
   const telhados = [mt([0.62, 0.22, 0.16]), mt([0.22, 0.32, 0.55]), mt([0.35, 0.42, 0.25])];
   const parteCasa = (m, mat, sombra = true) => { m.material = mat; m.name = 'casa'; if (sombra) sombras.addShadowCaster(m); m.receiveShadows = true; return m; };
+  // Construções estilizadas (KayKit Medieval Hexagon, CC0): o modelo ocupa a área w x d e vira de frente para a praça
+  const contCasas = {};
+  const casaModelo = (c, y) => {
+    const url = `modelos/casas/${c.modelo}.glb`;
+    contCasas[url] ||= fetch(url).then(r => r.arrayBuffer()).then(b => BABYLON.SceneLoader.LoadAssetContainerAsync('', new Uint8Array(b), cena, null, '.glb'));
+    contCasas[url].then(cont => {
+      if (cena.isDisposed) return;
+      const inst = cont.instantiateModelsToScene(n => n, false, { doNotInstantiate: true });
+      const raiz = new BABYLON.TransformNode('casa', cena); inst.rootNodes.forEach(n => (n.parent = raiz));
+      const malhas = raiz.getChildMeshes(false);
+      raiz.computeWorldMatrix(true); malhas.forEach(m => m.computeWorldMatrix(true));
+      let mn = new BABYLON.Vector3(1e9, 1e9, 1e9), mx = mn.scale(-1);
+      for (const m of malhas) { const b = m.getBoundingInfo().boundingBox; mn = BABYLON.Vector3.Minimize(mn, b.minimumWorld); mx = BABYLON.Vector3.Maximize(mx, b.maximumWorld); }
+      const k = Math.max(c.w, c.d) * 1.2 / Math.max(mx.x - mn.x, mx.z - mn.z, 0.01);
+      raiz.scaling.setAll(k); raiz.position.set(c.x - (mn.x + mx.x) / 2 * k, y - mn.y * k - 0.05, c.z - (mn.z + mx.z) / 2 * k);
+      const piv = new BABYLON.TransformNode('casaPiv', cena); piv.position.set(c.x, 0, c.z); raiz.setParent(piv);
+      piv.rotation.y = c.rot ?? Math.atan2(-c.x, -c.z) + FRENTE_CASA;
+      for (const m of malhas) { m.name = 'casa'; m.isPickable = true; m.receiveShadows = true; sombras.addShadowCaster(m); if (m.material?.metallic !== undefined) { m.material.metallic = 0; m.material.roughness = 0.85; } m.freezeWorldMatrix(); }
+    }).catch(e => console.warn('casa', c.modelo, e));
+  };
+  const FRENTE_CASA = 0;
   (M.construcoes || []).forEach((c, ci) => {
     const y = alturaEm(c.x, c.z), base = 0.9;
+    if (c.modelo) { casaModelo(c, y); obstaculos.push({ x: c.x, z: c.z, w: c.w + 0.4, d: c.d + 0.4 }); livres.push({ x: c.x, z: c.z, r: Math.max(c.w, c.d) * 0.8 }); return; }
     parteCasa(BABYLON.MeshBuilder.CreateBox('casa', { width: c.w + 0.3, depth: c.d + 0.3, height: base }, cena), matPedraC).position.set(c.x, y + base / 2, c.z);
     parteCasa(BABYLON.MeshBuilder.CreateBox('casa', { width: c.w, depth: c.d, height: c.h - base }, cena), mt(c.cor)).position.set(c.x, y + base + (c.h - base) / 2, c.z);
     for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) parteCasa(BABYLON.MeshBuilder.CreateBox('casa', { width: 0.25, depth: 0.25, height: c.h - base }, cena), matViga).position.set(c.x + dx * c.w / 2, y + base + (c.h - base) / 2, c.z + dz * c.d / 2);

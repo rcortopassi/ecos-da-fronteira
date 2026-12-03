@@ -1,20 +1,20 @@
 // Painéis em HTML: ficha (C), mochila/equipamento (I; com o ferreiro, refino e gemas), habilidades (K),
 // diálogo com NPC, loja, pausa (Esc) e fim de jogo.
-import { DADOS } from '../sistemas/dados.js?v=20261203101523';
-import { nomeClasse } from '../sistemas/racas.js?v=20261203101523';
-import { PRIMARIOS } from '../sistemas/atributos.js?v=20261203101523';
-import { xpNecessario, distribuirPonto, modo } from '../sistemas/progressao.js?v=20261203101523';
-import { item, equipar, desequipar, usar, podeEquipar, bonusInstancia, nomeInstancia, comprar, vender, precoVenda } from '../sistemas/itens.js?v=20261203101523';
-import { encaixes, infoRefino, tentarRefino, inserirGema, removerGemas, refinavel } from '../sistemas/refino.js?v=20261203101523';
-import { daClasse, rank, custoMana, podeAprender, aprender } from '../sistemas/habilidades.js?v=20261203101523';
-import { patenteDe, proximaPatente } from '../sistemas/guerra.js?v=20261203101523';
-import { som, volumes, volumesAtuais } from '../motor/audio.js?v=20261203101523';
-import { icone } from './icones.js?v=20261203101523';
-import { pecasConjunto } from '../sistemas/itens.js?v=20261203101523';
-import { receitas, podeCriar, criar, contar, nivelProf } from '../sistemas/profissoes.js?v=20261203101523';
-import { livres as talLivres, pontosTotais, rankT, aprenderTalento } from '../sistemas/talentos.js?v=20261203101523';
-import { lerOpcoes, salvarOpcoes, preset, telaCheia } from '../motor/opcoes.js?v=20261203101523';
-import { doNpc, aceitar as aceitarMissao, entregar, progresso, txt } from '../sistemas/missoes.js?v=20261203101523';
+import { DADOS } from '../sistemas/dados.js?v=20261203102947';
+import { nomeClasse } from '../sistemas/racas.js?v=20261203102947';
+import { PRIMARIOS } from '../sistemas/atributos.js?v=20261203102947';
+import { xpNecessario, distribuirPonto, modo } from '../sistemas/progressao.js?v=20261203102947';
+import { item, equipar, desequipar, usar, podeEquipar, bonusInstancia, nomeInstancia, comprar, vender, precoVenda } from '../sistemas/itens.js?v=20261203102947';
+import { encaixes, infoRefino, tentarRefino, inserirGema, removerGemas, refinavel } from '../sistemas/refino.js?v=20261203102947';
+import { daClasse, rank, custoMana, podeAprender, aprender } from '../sistemas/habilidades.js?v=20261203102947';
+import { patenteDe, proximaPatente } from '../sistemas/guerra.js?v=20261203102947';
+import { som, volumes, volumesAtuais } from '../motor/audio.js?v=20261203102947';
+import { icone } from './icones.js?v=20261203102947';
+import { pecasConjunto } from '../sistemas/itens.js?v=20261203102947';
+import { receitas, podeCriar, criar, contar, nivelProf } from '../sistemas/profissoes.js?v=20261203102947';
+import { livres as talLivres, pontosTotais, rankT, aprenderTalento } from '../sistemas/talentos.js?v=20261203102947';
+import { lerOpcoes, salvarOpcoes, preset, telaCheia } from '../motor/opcoes.js?v=20261203102947';
+import { doNpc, aceitar as aceitarMissao, entregar, progresso, txt } from '../sistemas/missoes.js?v=20261203102947';
 
 const NOMES = { FOR: 'Força', DES: 'Destreza', VIT: 'Vitalidade', INT: 'Inteligência', SAB: 'Sabedoria', SOR: 'Sorte' };
 const SLOTS = { arma: 'Arma', escudo: 'Escudo', elmo: 'Elmo', peitoral: 'Peitoral', calcas: 'Calças', luvas: 'Luvas', botas: 'Botas', anel: 'Anel', colar: 'Colar' };
