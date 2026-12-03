@@ -1,7 +1,7 @@
 // Refino (+1 a +10) com chance de falha e perda de níveis; gemas em encaixes do equipamento.
 // Regras e números em dados/refino.json.
-import { DADOS } from './dados.js?v=20261203095106';
-import { item, indiceDe, adicionar } from './itens.js?v=20261203095106';
+import { DADOS } from './dados.js?v=20261203095404';
+import { item, indiceDe, adicionar } from './itens.js?v=20261203095404';
 
 const R = () => DADOS.refino;
 const consumir = (ficha, id) => {

@@ -1,6 +1,6 @@
 // Atributos primários (FOR, DES, VIT, INT, SAB, SOR) -> valores derivados.
 // Fórmulas centralizadas aqui; constantes ajustáveis no balanceamento (etapa 14).
-import { DADOS } from './dados.js?v=20261203095106';
+import { DADOS } from './dados.js?v=20261203095404';
 
 export const PRIMARIOS = ['FOR', 'DES', 'VIT', 'INT', 'SAB', 'SOR'];
 

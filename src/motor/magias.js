@@ -1,6 +1,6 @@
 // Magias elementais dos magos da guerra: fogo (bola com rastro e explosão), gelo (lança de cristal,
 // estilhaços e espinhos no chão) e vento (tornado que empurra). Partículas aditivas, sem arquivos.
-import { alturaEm } from './terreno.js?v=20261203095106';
+import { alturaEm } from './terreno.js?v=20261203095404';
 
 const cacheTex = new WeakMap();
 function texPonto(cena) {

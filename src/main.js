@@ -1,9 +1,9 @@
 // Ponto de entrada: carrega dados, mostra o menu e troca entre mapas (cada mapa é uma cena).
-import { carregarDados } from './sistemas/dados.js?v=20261203095106';
-import { criarMundo } from './cenas/Mundo.js?v=20261203095106';
-import { mostrarMenu } from './cenas/Menu.js?v=20261203095106';
-import { criarVitrine } from './cenas/Vitrine.js?v=20261203095106';
-import { salvar } from './sistemas/save.js?v=20261203095106';
+import { carregarDados } from './sistemas/dados.js?v=20261203095404';
+import { criarMundo } from './cenas/Mundo.js?v=20261203095404';
+import { mostrarMenu } from './cenas/Menu.js?v=20261203095404';
+import { criarVitrine } from './cenas/Vitrine.js?v=20261203095404';
+import { salvar } from './sistemas/save.js?v=20261203095404';
 
 const canvas = document.getElementById('jogo');
 const engine = new BABYLON.Engine(canvas, true, { stencil: true });

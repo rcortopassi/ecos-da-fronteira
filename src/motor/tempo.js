@@ -1,5 +1,5 @@
 // Ciclo de dia e noite (1 dia = 16 min reais, relógio contínuo entre mapas) e clima por mapa (chuva, névoa).
-import { som, chuvaSom } from './audio.js?v=20261203095106';
+import { som, chuvaSom } from './audio.js?v=20261203095404';
 const DIA = 16 * 60;
 const relogio = () => { window.__relogioJogo ??= { inicio: performance.now() / 1000 - DIA * 0.375 }; return ((performance.now() / 1000 - window.__relogioJogo.inicio) % DIA) / DIA; };
 export const horaJogo = () => relogio() * 24;

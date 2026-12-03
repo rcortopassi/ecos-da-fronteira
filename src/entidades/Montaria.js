@@ -4,7 +4,7 @@
 const contCavalo = new WeakMap();
 function carregarCavalo(cena) {
   if (!contCavalo.has(cena)) contCavalo.set(cena, (async () => {
-    const r = await fetch('modelos/cavalo.glb?v=20261203095106'); if (!r.ok) throw new Error('cavalo.glb');
+    const r = await fetch('modelos/cavalo.glb?v=20261203095404'); if (!r.ok) throw new Error('cavalo.glb');
     const c = await BABYLON.SceneLoader.LoadAssetContainerAsync('', new Uint8Array(await r.arrayBuffer()), cena, null, '.glb');
     for (const g of [...c.animationGroups]) if (!g.name.includes('|')) { c.animationGroups.splice(c.animationGroups.indexOf(g), 1); g.dispose(); } // cópias repetidas
     return c;

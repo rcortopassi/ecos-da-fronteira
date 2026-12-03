@@ -1,13 +1,13 @@
 // HUD em HTML sobre o canvas: status (vida/mana/XP/buffs), alvo, minimapa, atalhos, dicas, avisos.
-import { DADOS } from '../sistemas/dados.js?v=20261203095106';
-import { nomeClasse } from '../sistemas/racas.js?v=20261203095106';
-import { xpNecessario } from '../sistemas/progressao.js?v=20261203095106';
-import { daClasse, rank, custoMana } from '../sistemas/habilidades.js?v=20261203095106';
-import { indiceDe } from '../sistemas/itens.js?v=20261203095106';
-import { patenteDe } from '../sistemas/guerra.js?v=20261203095106';
-import { ativas, progresso, txt } from '../sistemas/missoes.js?v=20261203095106';
+import { DADOS } from '../sistemas/dados.js?v=20261203095404';
+import { nomeClasse } from '../sistemas/racas.js?v=20261203095404';
+import { xpNecessario } from '../sistemas/progressao.js?v=20261203095404';
+import { daClasse, rank, custoMana } from '../sistemas/habilidades.js?v=20261203095404';
+import { indiceDe } from '../sistemas/itens.js?v=20261203095404';
+import { patenteDe } from '../sistemas/guerra.js?v=20261203095404';
+import { ativas, progresso, txt } from '../sistemas/missoes.js?v=20261203095404';
 const npcNome = (f, id) => { for (const mp of Object.values(DADOS.mapas)) { const n = mp.npcs?.find(x => x.id === id); if (n) return ((f.faccao === 'pacto' && n.pacto?.nome) || n.nome).split(',')[0]; } return 'o NPC'; };
-import { horaJogo } from '../motor/tempo.js?v=20261203095106';
+import { horaJogo } from '../motor/tempo.js?v=20261203095404';
 
 export function criarHud(mundo) {
   const raiz = document.getElementById('ui');

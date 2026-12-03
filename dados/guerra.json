@@ -365,11 +365,11 @@
    "resistMagica": 1.15
   },
   "inimigos": {
-   "vidaMax": 1.8,
-   "ataque": 1.55,
-   "defesa": 1.3,
-   "resistMagica": 1.3,
-   "acerto": 1.2
+   "vidaMax": 1.35,
+   "ataque": 1.25,
+   "defesa": 1.15,
+   "resistMagica": 1.15,
+   "acerto": 1.1
   }
  }
 }
