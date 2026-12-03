@@ -1,21 +1,21 @@
 // Jogador com combate de ação: mira pelo cursor, golpe corpo a corpo em arco à frente (acerta quem
 // estiver dentro no impacto), projétil em linha reta para classes à distância (pode errar),
 // rolamento de esquiva com invulnerabilidade (Espaço). Também: atributos, XP, buffs, habilidades.
-import { alturaEm, naAgua, aguaEm, margemProxima } from '../motor/terreno.js?v=20261203095404';
-import { visualMx } from '../sistemas/racas.js?v=20261203095404';
-import { derivados } from '../sistemas/atributos.js?v=20261203095404';
-import { DADOS } from '../sistemas/dados.js?v=20261203095404';
-import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261203095404';
-import { dispararReto } from './Projetil.js?v=20261203095404';
-import { prepararInventario, bonusEquip } from '../sistemas/itens.js?v=20261203095404';
-import { bonusPatente } from '../sistemas/guerra.js?v=20261203095404';
-import { aplicarTalentos } from '../sistemas/talentos.js?v=20261203095404';
-import { prepararFicha, xpDoMob, ganharXp, penalidadeMorte, modo } from '../sistemas/progressao.js?v=20261203095404';
-import { textoFlutuante, barraVida } from '../ui/textoFlutuante.js?v=20261203095404';
-import { checar, lancar } from '../sistemas/habilidades.js?v=20261203095404';
-import { som, vozDaClasse } from '../motor/audio.js?v=20261203095404';
-import { animador, USADAS } from '../motor/modelos.js?v=20261203095404';
-import { instanciarVrm } from '../motor/vrm.js?v=20261203095404';
+import { alturaEm, naAgua, aguaEm, margemProxima } from '../motor/terreno.js?v=20261203100021';
+import { visualMx } from '../sistemas/racas.js?v=20261203100021';
+import { derivados } from '../sistemas/atributos.js?v=20261203100021';
+import { DADOS } from '../sistemas/dados.js?v=20261203100021';
+import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261203100021';
+import { dispararReto } from './Projetil.js?v=20261203100021';
+import { prepararInventario, bonusEquip } from '../sistemas/itens.js?v=20261203100021';
+import { bonusPatente } from '../sistemas/guerra.js?v=20261203100021';
+import { aplicarTalentos } from '../sistemas/talentos.js?v=20261203100021';
+import { prepararFicha, xpDoMob, ganharXp, penalidadeMorte, modo } from '../sistemas/progressao.js?v=20261203100021';
+import { textoFlutuante, barraVida } from '../ui/textoFlutuante.js?v=20261203100021';
+import { checar, lancar } from '../sistemas/habilidades.js?v=20261203100021';
+import { som, vozDaClasse } from '../motor/audio.js?v=20261203100021';
+import { animador, USADAS } from '../motor/modelos.js?v=20261203100021';
+import { instanciarVrm } from '../motor/vrm.js?v=20261203100021';
 
 const VEL_ANDAR = 2.2, VEL_CORRER = 6, GIRO = 14, RAIO = 0.45;
 const ESQ_DUR = 0.35, ESQ_VEL = 15, ESQ_RECARGA = 1.0, ARCO = Math.PI / 3; // meio-ângulo do arco: 60°

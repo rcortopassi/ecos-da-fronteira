@@ -34,9 +34,13 @@ export function criarEntrada(cena, canvas) {
     if (!gp) return;
     const bt = gp.buttons.map(b => b.pressed);
     bt.forEach((p, i) => { if (p && !antes[i] && MAPA_GP[i]) { ent.usandoGp = true; ent.aoTecla?.(MAPA_GP[i]); } });
-    const rt = (gp.buttons[7]?.value || 0) > 0.4;
+    // gatilho: só vale controle no mapeamento padrão e movimento em relação ao repouso medido ao conectar
+    // (há controles cujo gatilho descansa em 0,5 ou 1, o que fazia o personagem atirar sem parar)
+    const v7 = gp.buttons[7]?.value || 0;
+    if (ent.gpId !== gp.id) { ent.gpId = gp.id; ent.gpRepouso = v7; }
+    const rt = gp.mapping === 'standard' && v7 > 0.4 && v7 - ent.gpRepouso > 0.3;
     if (rt || (antes[7] && !rt)) { ent.atacando = rt; ent.usandoGp = true; }
-    if (gp.axes.some(a => Math.abs(a) > 0.3)) ent.usandoGp = true;
+    if (gp.mapping === 'standard' && gp.axes.some(a => Math.abs(a) > 0.3)) ent.usandoGp = true;
     antes = bt;
   });
   cena.onBeforeRenderObservable.add(() => {

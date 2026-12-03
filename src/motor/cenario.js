@@ -1,9 +1,9 @@
 // Cenário rico por mapa (dados/mapas.json): rios com correnteza, pontes, cachoeiras, moinho, cercas,
 // lavouras, feno, jardins, poço, torre em ruínas, cavernas, fogueiras e tochas (luz que tremula),
 // cristais mágicos, círculos de runas, cogumelos luminosos, tendas, barricadas, bandeiras, barris.
-import { alturaEm, alturaChao, paramsTerreno, nivelRio, naAgua } from './terreno.js?v=20261203095404';
-import { texOndas, texPedra } from './texturas.js?v=20261203095404';
-import { alturaSol } from './tempo.js?v=20261203095404';
+import { alturaEm, alturaChao, paramsTerreno, nivelRio, naAgua } from './terreno.js?v=20261203100021';
+import { texOndas, texPedra } from './texturas.js?v=20261203100021';
+import { alturaSol } from './tempo.js?v=20261203100021';
 
 const V3 = BABYLON.Vector3;
 let texBrilho;
