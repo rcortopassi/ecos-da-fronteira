@@ -14,9 +14,10 @@
  "soldados": {
   "aurora": [
    {
-    "nome": "Lanceiro da Aurora",
+    "nome": "Guardião da Aurora",
     "forma": "humanoide",
     "escudo": true,
+    "peso": 3,
     "cor": [
      0.85,
      0.75,
@@ -26,12 +27,22 @@
      0.6,
      0.5,
      0.25
-    ]
+    ],
+    "mx": {
+     "personagem": "guarda1",
+     "classe": "guardiao"
+    },
+    "armas": {
+     "d": "sword_1handed.gltf",
+     "e": "shield_round.gltf"
+    }
    },
    {
     "nome": "Arqueira da Aurora",
     "forma": "humanoide",
     "distancia": true,
+    "peso": 2,
+    "voz": "f",
     "cor": [
      0.9,
      0.85,
@@ -41,7 +52,108 @@
      0.6,
      0.55,
      0.3
-    ]
+    ],
+    "mx": {
+     "personagem": "arqueira",
+     "classe": "arqueiro",
+     "armaPropria": true
+    }
+   },
+   {
+    "nome": "Mago da Aurora",
+    "forma": "humanoide",
+    "distancia": true,
+    "magia": true,
+    "peso": 2,
+    "cor": [
+     0.95,
+     0.9,
+     0.7
+    ],
+    "cor2": [
+     0.7,
+     0.6,
+     0.3
+    ],
+    "elementos": [
+     "fogo",
+     "gelo",
+     "vento"
+    ],
+    "nomes": {
+     "fogo": "Piromante da Aurora",
+     "gelo": "Criomante da Aurora",
+     "vento": "Aeromante da Aurora"
+    },
+    "mx": {
+     "personagem": "mago",
+     "classe": "mago"
+    },
+    "armas": {
+     "d": "staff.gltf"
+    }
+   },
+   {
+    "nome": "Campeão da Aurora",
+    "forma": "humanoide",
+    "peso": 1,
+    "cor": [
+     0.85,
+     0.75,
+     0.45
+    ],
+    "cor2": [
+     0.6,
+     0.5,
+     0.25
+    ],
+    "mx": {
+     "personagem": "cavaleiro",
+     "classe": "lutador"
+    },
+    "armas": {
+     "d": "sword_2handed.gltf"
+    },
+    "mult": {
+     "vidaMax": 1.45,
+     "ataque": 1.4,
+     "defesa": 1.2,
+     "velocidade": 0.9,
+     "intervalo": 1.2,
+     "alcance": 1.2
+    }
+   },
+   {
+    "nome": "Batedor da Aurora",
+    "forma": "humanoide",
+    "peso": 1.5,
+    "cor": [
+     0.85,
+     0.75,
+     0.45
+    ],
+    "cor2": [
+     0.6,
+     0.5,
+     0.25
+    ],
+    "mx": {
+     "personagem": "ninja",
+     "classe": "furtivo"
+    },
+    "armas": {
+     "d": "dagger.gltf",
+     "e": "dagger.gltf"
+    },
+    "mult": {
+     "vidaMax": 0.75,
+     "ataque": 0.85,
+     "defesa": 0.8,
+     "velocidade": 1.25,
+     "intervalo": 0.6
+    },
+    "critico": 0.18,
+    "esquiva": 0.12
    }
   ],
   "pacto": [
@@ -49,6 +161,7 @@
     "nome": "Brutamonte do Pacto",
     "forma": "humanoide",
     "escudo": true,
+    "peso": 3,
     "cor": [
      0.45,
      0.35,
@@ -58,12 +171,27 @@
      0.25,
      0.2,
      0.35
-    ]
+    ],
+    "mx": {
+     "personagem": "nightshade",
+     "classe": "guardiao",
+     "anim": {
+      "ataque": [
+       "ss_slash",
+       "gs_slash"
+      ]
+     }
+    },
+    "armas": {
+     "d": "axe_1handed.gltf",
+     "e": "shield_round.gltf"
+    }
    },
    {
     "nome": "Atirador do Pacto",
     "forma": "humanoide",
     "distancia": true,
+    "peso": 2,
     "cor": [
      0.55,
      0.45,
@@ -73,7 +201,116 @@
      0.3,
      0.25,
      0.4
-    ]
+    ],
+    "mx": {
+     "personagem": "heraklios",
+     "classe": "arqueiro"
+    },
+    "armas": {
+     "d": "crossbow_2handed.gltf"
+    }
+   },
+   {
+    "nome": "Bruxa do Pacto",
+    "forma": "humanoide",
+    "distancia": true,
+    "magia": true,
+    "peso": 2,
+    "voz": "f",
+    "cor": [
+     0.6,
+     0.45,
+     0.75
+    ],
+    "cor2": [
+     0.3,
+     0.2,
+     0.4
+    ],
+    "elementos": [
+     "fogo",
+     "gelo",
+     "vento"
+    ],
+    "nomes": {
+     "fogo": "Bruxa do Fogo do Pacto",
+     "gelo": "Bruxa do Gelo do Pacto",
+     "vento": "Bruxa dos Ventos do Pacto"
+    },
+    "mx": {
+     "personagem": "feiticeira",
+     "classe": "curandeiro"
+    },
+    "armas": {
+     "d": "staff.gltf"
+    }
+   },
+   {
+    "nome": "Carrasco do Pacto",
+    "forma": "humanoide",
+    "peso": 1,
+    "cor": [
+     0.45,
+     0.35,
+     0.6
+    ],
+    "cor2": [
+     0.25,
+     0.2,
+     0.35
+    ],
+    "mx": {
+     "personagem": "brute",
+     "classe": "carrasco"
+    },
+    "armas": {
+     "d": "axe_2handed.gltf"
+    },
+    "mult": {
+     "vidaMax": 1.5,
+     "ataque": 1.4,
+     "defesa": 1.2,
+     "velocidade": 0.9,
+     "intervalo": 1.2,
+     "alcance": 1.2
+    }
+   },
+   {
+    "nome": "Assassino do Pacto",
+    "forma": "humanoide",
+    "peso": 1.5,
+    "cor": [
+     0.45,
+     0.35,
+     0.6
+    ],
+    "cor2": [
+     0.25,
+     0.2,
+     0.35
+    ],
+    "mx": {
+     "personagem": "ninja",
+     "classe": "furtivo",
+     "tinta": [
+      0.78,
+      0.68,
+      0.95
+     ]
+    },
+    "armas": {
+     "d": "dagger.gltf",
+     "e": "dagger.gltf"
+    },
+    "mult": {
+     "vidaMax": 0.75,
+     "ataque": 0.85,
+     "defesa": 0.8,
+     "velocidade": 1.25,
+     "intervalo": 0.6
+    },
+    "critico": 0.18,
+    "esquiva": 0.12
    }
   ]
  },
@@ -107,5 +344,32 @@
   "intervalo": 2.2,
   "preparo": 0.8,
   "velProjetil": 18
+ },
+ "baseMagia": {
+  "alcance": 14,
+  "vidaMax": 170,
+  "ataque": 28,
+  "tipoDano": "magico",
+  "defesa": 8,
+  "resistMagica": 22,
+  "intervalo": 2.8,
+  "preparo": 1.0,
+  "velProjetil": 16
+ },
+ "forca": {
+  "_nota": "todos: multiplica todo soldado; inimigos: multiplica de novo só a facção contrária à do jogador",
+  "todos": {
+   "vidaMax": 1.35,
+   "ataque": 1.3,
+   "defesa": 1.15,
+   "resistMagica": 1.15
+  },
+  "inimigos": {
+   "vidaMax": 1.8,
+   "ataque": 1.55,
+   "defesa": 1.3,
+   "resistMagica": 1.3,
+   "acerto": 1.2
+  }
  }
 }

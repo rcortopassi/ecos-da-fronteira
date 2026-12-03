@@ -1,7 +1,7 @@
 // Missões: aceitar com o NPC, progresso por abates (mobs ou soldados inimigos) ou itens na mochila,
 // entrega com recompensa (XP, moedas, itens). Estado em ficha.missoes = { id: { estado, prog } }.
-import { DADOS } from './dados.js?v=20261202113457';
-import { adicionar, item } from './itens.js?v=20261202113457';
+import { DADOS } from './dados.js?v=20261203094105';
+import { adicionar, item } from './itens.js?v=20261203094105';
 
 const lista = () => DADOS.missoes;
 // texto conforme a facção (no Pacto a história é contada do outro lado)

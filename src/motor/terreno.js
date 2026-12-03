@@ -1,9 +1,9 @@
 // Terreno procedural por mapa: relevo, centro plano, lagos rebaixados, caminhos de terra.
 // Material com mistura de 4 texturas (grama, terra, pedra, areia) por inclinação, ruído e caminhos.
 // Cenário: árvores estilizadas (copas em cachos), pinheiros e pedras com relevo, todos instanciados.
-import { texGrama, texTerra, texPedra, texAreia, texMistura, fbm, texVerdejada } from './texturas.js?v=20261202113457';
-import { DADOS } from '../sistemas/dados.js?v=20261202113457';
-import { arvoreFrondosa as arvoreNova, pinheiro as pinheiroNovo } from './arvores.js?v=20261202113457';
+import { texGrama, texTerra, texPedra, texAreia, texMistura, fbm, texVerdejada } from './texturas.js?v=20261203094105';
+import { DADOS } from '../sistemas/dados.js?v=20261203094105';
+import { arvoreFrondosa as arvoreNova, pinheiro as pinheiroNovo } from './arvores.js?v=20261203094105';
 
 let P = { amp: 1, plano: 15, semente: 0, lagos: [], caminhos: [], rios: [], montanhas: [], penhascos: [], plataformas: [], lavouras: [] };
 export function configurarTerreno(p) {

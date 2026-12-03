@@ -1,32 +1,32 @@
 // Mundo: monta o mapa atual (dados/mapas.json) com terreno, cenário, construções, NPCs, portais,
 // mobs, chefe, zona de guerra, saque, HUD e painéis. Troca de mapa recria a cena (main.js).
-import { criarCamera } from '../motor/camera.js?v=20261202113457';
-import { criarTerreno, configurarTerreno, espalharCenario, alturaEm, distCaminho, naAgua, naLavoura, paramsTerreno } from '../motor/terreno.js?v=20261202113457';
-import { posProcessamento, ceu, iluminacao, agua, vegetacao, ambiente } from '../motor/visual.js?v=20261202113457';
-import { criarBiblioteca, animador } from '../motor/modelos.js?v=20261202113457';
-import { criarBibliotecaMx } from '../motor/mixamo.js?v=20261202113457';
-import { criarCorcel } from '../entidades/Montaria.js?v=20261202113457';
-import { registrarAbate as missaoAbate, marcadorNpc } from '../sistemas/missoes.js?v=20261202113457';
-import { texPedra } from '../motor/texturas.js?v=20261202113457';
-import { criarCiclo, criarChuva } from '../motor/tempo.js?v=20261202113457';
-import { construirCenario } from '../motor/cenario.js?v=20261202113457';
-import { lerOpcoes, aplicarOpcoes } from '../motor/opcoes.js?v=20261202113457';
-import { criarPet } from '../entidades/Pet.js?v=20261202113457';
-import { coletar } from '../sistemas/profissoes.js?v=20261202113457';
-import { criarEntrada } from '../motor/entrada.js?v=20261202113457';
-import { faisca, rastroArco, criarTremor, criarAura, criarRetículo, criarPortal } from '../motor/efeitos.js?v=20261202113457';
-import { musica, som } from '../motor/audio.js?v=20261202113457';
-import { criarJogador } from '../entidades/Jogador.js?v=20261202113457';
-import { criarAlvo } from '../entidades/Alvo.js?v=20261202113457';
-import { criarMob } from '../entidades/Mob.js?v=20261202113457';
-import { criarSaque } from '../entidades/Saque.js?v=20261202113457';
-import { DADOS } from '../sistemas/dados.js?v=20261202113457';
-import { rolarDrop, adicionar, usar, indiceDe, item } from '../sistemas/itens.js?v=20261202113457';
-import { defSoldado, patenteDe } from '../sistemas/guerra.js?v=20261202113457';
-import { salvar as salvarJogo, apagar as apagarSave } from '../sistemas/save.js?v=20261202113457';
-import { iniciarGui, textoFlutuante, rotulo } from '../ui/textoFlutuante.js?v=20261202113457';
-import { criarHud } from '../ui/hud.js?v=20261202113457';
-import { criarPaineis } from '../ui/paineis.js?v=20261202113457';
+import { criarCamera } from '../motor/camera.js?v=20261203094105';
+import { criarTerreno, configurarTerreno, espalharCenario, alturaEm, distCaminho, naAgua, naLavoura, paramsTerreno } from '../motor/terreno.js?v=20261203094105';
+import { posProcessamento, ceu, iluminacao, agua, vegetacao, ambiente } from '../motor/visual.js?v=20261203094105';
+import { criarBiblioteca, animador } from '../motor/modelos.js?v=20261203094105';
+import { criarBibliotecaMx } from '../motor/mixamo.js?v=20261203094105';
+import { criarCorcel } from '../entidades/Montaria.js?v=20261203094105';
+import { registrarAbate as missaoAbate, marcadorNpc } from '../sistemas/missoes.js?v=20261203094105';
+import { texPedra } from '../motor/texturas.js?v=20261203094105';
+import { criarCiclo, criarChuva } from '../motor/tempo.js?v=20261203094105';
+import { construirCenario } from '../motor/cenario.js?v=20261203094105';
+import { lerOpcoes, aplicarOpcoes } from '../motor/opcoes.js?v=20261203094105';
+import { criarPet } from '../entidades/Pet.js?v=20261203094105';
+import { coletar } from '../sistemas/profissoes.js?v=20261203094105';
+import { criarEntrada } from '../motor/entrada.js?v=20261203094105';
+import { faisca, rastroArco, criarTremor, criarAura, criarRetículo, criarPortal } from '../motor/efeitos.js?v=20261203094105';
+import { musica, som, definirOuvinte } from '../motor/audio.js?v=20261203094105';
+import { criarJogador } from '../entidades/Jogador.js?v=20261203094105';
+import { criarAlvo } from '../entidades/Alvo.js?v=20261203094105';
+import { criarMob } from '../entidades/Mob.js?v=20261203094105';
+import { criarSaque } from '../entidades/Saque.js?v=20261203094105';
+import { DADOS } from '../sistemas/dados.js?v=20261203094105';
+import { rolarDrop, adicionar, usar, indiceDe, item } from '../sistemas/itens.js?v=20261203094105';
+import { defSoldado, patenteDe, sortearTipo } from '../sistemas/guerra.js?v=20261203094105';
+import { salvar as salvarJogo, apagar as apagarSave } from '../sistemas/save.js?v=20261203094105';
+import { iniciarGui, textoFlutuante, rotulo } from '../ui/textoFlutuante.js?v=20261203094105';
+import { criarHud } from '../ui/hud.js?v=20261203094105';
+import { criarPaineis } from '../ui/paineis.js?v=20261203094105';
 
 export async function criarMundo(engine, canvas, estado, nav) {
   const mapaId = estado.mapa, M = DADOS.mapas[mapaId], ficha = estado.ficha;
@@ -187,8 +187,8 @@ export async function criarMundo(engine, canvas, estado, nav) {
   // Guerra
   const placar = { aurora: 0, pacto: 0 };
   function novoSoldado(fac) {
-    const G = DADOS.guerra, base = G.bases[fac], tipo = Math.random() < 0.6 ? 0 : 1;
-    const def = defSoldado(fac, tipo, ficha.nivel);
+    const G = DADOS.guerra, base = G.bases[fac], tipo = sortearTipo(fac);
+    const def = defSoldado(fac, tipo, ficha.nivel, fac !== ficha.faccao);
     const area = { x: (Math.random() - 0.5) * 30, z: base.z * 0.05, raio: 12 }; // avançam para o centro
     const m = criarMob(cena, sombras, def, area, mundo, obstaculos);
     m.no.position.x = base.x + (Math.random() - 0.5) * 16; m.no.position.z = base.z + (Math.random() - 0.5) * 8;
@@ -227,6 +227,7 @@ export async function criarMundo(engine, canvas, estado, nav) {
 
   const j = await criarJogador(cena, sombras, camera, entrada, obstaculos, ficha, mundo);
   mundo.jogador = j;
+  definirOuvinte(() => j.pivo.position);
   const [ix, iz] = estado.pos || mundo.inicio();
   j.pivo.position.set(ix, alturaEm(ix, iz), iz);
   obstaculos.push(j);

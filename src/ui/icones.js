@@ -1,6 +1,6 @@
 // Ícones de itens desenhados em canvas (sem arquivos): forma por tipo/slot, cor por raridade. Cache em dataURL.
-import { item } from '../sistemas/itens.js?v=20261202113457';
-import { DADOS } from '../sistemas/dados.js?v=20261202113457';
+import { item } from '../sistemas/itens.js?v=20261203094105';
+import { DADOS } from '../sistemas/dados.js?v=20261203094105';
 const cache = new Map();
 
 function desenhar(c, def) {

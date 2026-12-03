@@ -1,15 +1,16 @@
 // Mob/soldado/chefe: corpo de primitivas conforme "forma", IA de ia.js, golpe avisado (cone no chão)
 // que pode ser desviado, ataque à distância com projétil reto, especial de chefe (círculo grande),
 // efeitos (atordoar, lento, veneno), morte e renascimento na área.
-import { alturaEm, aguaEm, margemProxima } from '../motor/terreno.js?v=20261202113457';
-import { barraVida, rotulo, textoFlutuante } from '../ui/textoFlutuante.js?v=20261202113457';
-import { iniciarIa, atualizarIa, provocar } from '../sistemas/ia.js?v=20261202113457';
-import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261202113457';
-import { telegrafo } from '../motor/telegrafo.js?v=20261202113457';
-import { dispararReto } from './Projetil.js?v=20261202113457';
-import { som } from '../motor/audio.js?v=20261202113457';
-import { animador } from '../motor/modelos.js?v=20261202113457';
-import { DADOS } from '../sistemas/dados.js?v=20261202113457';
+import { alturaEm, aguaEm, margemProxima } from '../motor/terreno.js?v=20261203094105';
+import { barraVida, rotulo, textoFlutuante } from '../ui/textoFlutuante.js?v=20261203094105';
+import { iniciarIa, atualizarIa, provocar } from '../sistemas/ia.js?v=20261203094105';
+import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261203094105';
+import { telegrafo } from '../motor/telegrafo.js?v=20261203094105';
+import { dispararReto } from './Projetil.js?v=20261203094105';
+import { som, somEm } from '../motor/audio.js?v=20261203094105';
+import { lancarMagia, conjurar, CORES } from '../motor/magias.js?v=20261203094105';
+import { animador } from '../motor/modelos.js?v=20261203094105';
+import { DADOS } from '../sistemas/dados.js?v=20261203094105';
 
 function montarCorpo(cena, def, mat, matEscuro) {
   const partes = [], pernas = [];
@@ -65,6 +66,8 @@ export function criarMob(cena, sombras, def, area, mundo, obstaculos) {
   if (usarMx) mundo.mixamo.instanciar(def._mx, sombras).then(md => {
     if (m.removido) { md.pivo.dispose(); return; }
     md.pivo.parent = corpo; an = animador(md.anims, def._mx.anim); if (m.morto) an.unico('morte', 1, true);
+    if (def.armas && md.prender && !md.armaPropria) for (const [arq, osso] of [[def.armas.d, 'handslot.r'], [def.armas.e, 'handslot.l']])
+      if (arq) md.prender(arq, osso, 'armasAv').then(a => { if (m.removido) a.dispose(false, true); }).catch(e => console.warn('arma do soldado', e));
   }).catch(e => { console.warn('Mixamo do mob', e); if (cfgM) mundo.modelos.instanciar({ ...cfgM }, sombras).then(md => { md.pivo.parent = corpo; an = animador(md.anims, cfgM.anim); }); });
   else if (cfgM && mundo.modelos) mundo.modelos.instanciar({ ...cfgM, escala: (cfgM.escala || 1) }, sombras).then(md => {
     if (m.removido) { md.pivo.dispose(); return; }
@@ -118,9 +121,11 @@ export function criarMob(cena, sombras, def, area, mundo, obstaculos) {
     golpeEspecial = especial; anguloGolpe = no.rotation.y;
     const e = def.especial, dur = especial ? e.preparo : (def.preparo ?? 0.6);
     if (especial) tele = telegrafo(cena, { tipo: 'circulo', pos: no.position, alcance: e.raio, duracao: dur, cor: [1, 0.05, 0.3] });
-    else if (def.distancia) tele = telegrafo(cena, { tipo: 'linha', pos: no.position, angulo: anguloGolpe, alcance: def.alcance, largura: 0.7, duracao: dur });
+    else if (def.distancia) tele = telegrafo(cena, { tipo: 'linha', pos: no.position, angulo: anguloGolpe, alcance: def.alcance, largura: def.elemento === 'vento' ? 1.6 : 0.7, duracao: dur, ...(def.elemento ? { cor: CORES[def.elemento] } : {}) });
     else tele = telegrafo(cena, { tipo: 'cone', pos: no.position, angulo: anguloGolpe, alcance: def.alcance + 0.6, duracao: dur });
     if (vendo() && alvo === mundo.jogador) som('aviso');
+    if (def.elemento && !especial) { conjurar(cena, no, def.elemento, dur); somEm('conjurar', no.position); }
+    else if (def.distancia && !especial) somEm('arco_tensao', no.position);
     if (an) an.unico(especial ? 'especial' : 'ataque', especial ? 0.9 : 1.1, true); else corpo.position.z = -0.15; // recua para dar o bote
   };
   m.resolverAtaque = () => {
@@ -134,26 +139,49 @@ export function criarMob(cena, sombras, def, area, mundo, obstaculos) {
       return;
     }
     const dir = new BABYLON.Vector3(Math.sin(anguloGolpe), 0, Math.cos(anguloGolpe));
-    if (def.distancia) {
-      dispararReto(cena, { origem: no.position.add(new BABYLON.Vector3(0, 1.3, 0)).add(dir.scale(0.6)), dir, magico: def.tipoDano === 'magico',
-        alcance: def.alcance + 3, vel: def.velProjetil || 18, alvos: () => alvos, cor: def.corProjetil,
-        aoAtingir: h => h.receberGolpe(calcularGolpe(stats, h.stats), m) });
+    if (def.elemento) {
+      const el = def.elemento;
+      somEm(el + '_lanca', no.position); if (Math.random() < 0.5) somEm(def.voz === 'f' ? 'esforco_f' : 'esforco', no.position);
+      lancarMagia(cena, { elemento: el, origem: no.position.add(new BABYLON.Vector3(0, 1.35, 0)).add(dir.scale(0.7)), dir, alcance: def.alcance + 3, vel: def.velProjetil || 16, alvos: () => alvos,
+        aoAtingir: (h, pos) => {
+          somEm(el === 'fogo' ? 'fogo_explode' : el === 'gelo' ? 'gelo_quebra' : 'vento_atinge', pos);
+          h.receberGolpe(calcularGolpe(stats, h.stats), m);
+          if (el === 'fogo') { // explosão: metade do dano em quem estiver perto
+            for (const o of alvos) if (o !== h && !o.morto && Math.hypot(o.no.position.x - pos.x, o.no.position.z - pos.z) < 2.4) o.receberGolpe(calcularGolpe(stats, o.stats, 0.5), m);
+          } else if (el === 'gelo') h.aplicarEfeito?.({ lento: 2.5 }, m);
+          else if (!h.morto) { // vento: arremessa para trás
+            const alvoNo = h.pivo || h.no, dist = h === mundo.jogador ? 1.8 : 3; let t = 0;
+            const ob = cena.onBeforeRenderObservable.add(() => { const d = Math.min(0.05, cena.getEngine().getDeltaTime() / 1000); t += d; alvoNo.position.addInPlace(dir.scale(dist * d / 0.25)); if (t >= 0.25) cena.onBeforeRenderObservable.remove(ob); });
+          }
+        },
+        aoFim: pos => somEm(el === 'fogo' ? 'fogo_explode' : el === 'gelo' ? 'gelo_quebra' : 'vento_atinge', pos) });
       return;
     }
+    if (def.distancia) {
+      somEm('arco_solta', no.position);
+      dispararReto(cena, { origem: no.position.add(new BABYLON.Vector3(0, 1.3, 0)).add(dir.scale(0.6)), dir, magico: def.tipoDano === 'magico',
+        alcance: def.alcance + 3, vel: def.velProjetil || 18, alvos: () => alvos, cor: def.corProjetil,
+        aoAtingir: h => { somEm('flecha_crava', h.no.position); h.receberGolpe(calcularGolpe(stats, h.stats), m); } });
+      return;
+    }
+    if (def.soldado) { somEm('corte', no.position); if (Math.random() < 0.55) somEm(def.voz === 'f' ? 'esforco_f' : 'esforco', no.position); }
     for (const h of alvos) {
       const v = new BABYLON.Vector3(h.no.position.x - no.position.x, 0, h.no.position.z - no.position.z), d = v.length();
       if (d > def.alcance + 0.6 + (h.raio || 0.5)) continue;
       if (d > 0.5 && Math.acos(Math.max(-1, Math.min(1, BABYLON.Vector3.Dot(v.scale(1 / d), dir)))) > Math.PI / 3 + 0.15) continue;
-      h.receberGolpe(calcularGolpe(stats, h.stats), m);
+      const g = calcularGolpe(stats, h.stats);
+      if (def.soldado) somEm(!g.acertou || h.def?.escudo && Math.random() < 0.5 ? 'choque' : Math.random() < 0.5 ? 'carne' : 'choque', h.no.position);
+      h.receberGolpe(g, m);
     }
   };
   // Golpe vindo de NPC (soldados entre si)
   m.receberGolpe = (g, origem) => {
     if (m.morto) return;
     if (vendo()) textoFlutuante(no, g.acertou ? String(g.dano) : 'Errou', '#ddd', 14);
-    aplicarDano(m, g); m.atualizarBarra(); provocar(m, origem); if (g.acertou && an?.livre() && !m.morto) an.unico('golpe', 1.6);
+    aplicarDano(m, g); m.atualizarBarra(); provocar(m, origem);
+    if (def.soldado && g.acertou && !m.morto && Math.random() < 0.35) somEm(def.voz === 'f' ? 'dor_f' : 'dor', no.position); if (g.acertou && an?.livre() && !m.morto) an.unico('golpe', 1.6);
   };
-  m.aoSerAtacado = atacante => { provocar(m, atacante); if (an?.livre() && !m.morto && !(m.ia.preparo > 0)) an.unico('golpe', 1.6); };
+  m.aoSerAtacado = atacante => { provocar(m, atacante); if (def.soldado && !m.morto && Math.random() < 0.35) somEm(def.voz === 'f' ? 'dor_f' : 'dor', no.position); if (an?.livre() && !m.morto && !(m.ia.preparo > 0)) an.unico('golpe', 1.6); };
   m.aplicarEfeito = (ef, atacante) => {
     const res = def.chefe ? 0.5 : 1; // chefe resiste
     if (ef.atordoar) { m.efeitos.atordoado = ef.atordoar * res; textoFlutuante(no, 'Atordoado', '#ffe27a', 15); }
@@ -162,6 +190,7 @@ export function criarMob(cena, sombras, def, area, mundo, obstaculos) {
   };
   m.aoMorrer = () => {
     m.efeitos = {}; tele?.remover(); tele = null; m.ia.preparo = 0;
+    if (def.soldado) somEm(def.voz === 'f' ? 'grito_morte_f' : 'grito_morte', no.position);
     barra.visivel(false); nome.isVisible = false; morteT = 0; m.ia.alvo = null; an?.unico('morte', 1, true); mundo.aoMorrerMob?.(m);
   };
   m.destruir = () => { cena.onBeforeRenderObservable.remove(obsLoop); tele?.remover(); barra.dispose(); nome.dispose(); no.getChildMeshes().forEach(x => x.dispose()); no.dispose(); m.removido = true; };

@@ -1,21 +1,21 @@
 // Jogador com combate de ação: mira pelo cursor, golpe corpo a corpo em arco à frente (acerta quem
 // estiver dentro no impacto), projétil em linha reta para classes à distância (pode errar),
 // rolamento de esquiva com invulnerabilidade (Espaço). Também: atributos, XP, buffs, habilidades.
-import { alturaEm, naAgua, aguaEm, margemProxima } from '../motor/terreno.js?v=20261202113457';
-import { visualMx } from '../sistemas/racas.js?v=20261202113457';
-import { derivados } from '../sistemas/atributos.js?v=20261202113457';
-import { DADOS } from '../sistemas/dados.js?v=20261202113457';
-import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261202113457';
-import { dispararReto } from './Projetil.js?v=20261202113457';
-import { prepararInventario, bonusEquip } from '../sistemas/itens.js?v=20261202113457';
-import { bonusPatente } from '../sistemas/guerra.js?v=20261202113457';
-import { aplicarTalentos } from '../sistemas/talentos.js?v=20261202113457';
-import { prepararFicha, xpDoMob, ganharXp, penalidadeMorte, modo } from '../sistemas/progressao.js?v=20261202113457';
-import { textoFlutuante, barraVida } from '../ui/textoFlutuante.js?v=20261202113457';
-import { checar, lancar } from '../sistemas/habilidades.js?v=20261202113457';
-import { som } from '../motor/audio.js?v=20261202113457';
-import { animador, USADAS } from '../motor/modelos.js?v=20261202113457';
-import { instanciarVrm } from '../motor/vrm.js?v=20261202113457';
+import { alturaEm, naAgua, aguaEm, margemProxima } from '../motor/terreno.js?v=20261203094105';
+import { visualMx } from '../sistemas/racas.js?v=20261203094105';
+import { derivados } from '../sistemas/atributos.js?v=20261203094105';
+import { DADOS } from '../sistemas/dados.js?v=20261203094105';
+import { calcularGolpe, aplicarDano } from '../sistemas/combate.js?v=20261203094105';
+import { dispararReto } from './Projetil.js?v=20261203094105';
+import { prepararInventario, bonusEquip } from '../sistemas/itens.js?v=20261203094105';
+import { bonusPatente } from '../sistemas/guerra.js?v=20261203094105';
+import { aplicarTalentos } from '../sistemas/talentos.js?v=20261203094105';
+import { prepararFicha, xpDoMob, ganharXp, penalidadeMorte, modo } from '../sistemas/progressao.js?v=20261203094105';
+import { textoFlutuante, barraVida } from '../ui/textoFlutuante.js?v=20261203094105';
+import { checar, lancar } from '../sistemas/habilidades.js?v=20261203094105';
+import { som } from '../motor/audio.js?v=20261203094105';
+import { animador, USADAS } from '../motor/modelos.js?v=20261203094105';
+import { instanciarVrm } from '../motor/vrm.js?v=20261203094105';
 
 const VEL_ANDAR = 2.2, VEL_CORRER = 6, GIRO = 14, RAIO = 0.45;
 const ESQ_DUR = 0.35, ESQ_VEL = 15, ESQ_RECARGA = 1.0, ARCO = Math.PI / 3; // meio-ângulo do arco: 60°
@@ -112,6 +112,7 @@ export async function criarJogador(cena, sombras, camera, entrada, obstaculos, f
   j.golpearAlvo = (alvo, mult = 1, efeito = null) => {
     if (alvo.morto) return;
     const g = calcularGolpe(j.stats, alvo.stats, mult);
+    if (!distancia && alvo.def?.soldado) som(!g.acertou || Math.random() < 0.45 ? 'choque' : 'carne', 0.9);
     if (!g.acertou) textoFlutuante(alvo.no, 'Errou', '#ccc', 18);
     else { textoFlutuante(alvo.no, g.critico ? g.dano + '!' : String(g.dano), g.critico ? '#ffcc33' : 'white', g.critico ? 30 : 22); som(g.critico ? 'critico' : 'acerto'); mundo.faisca?.(alvo.no.position, g.critico); }
     aplicarDano(alvo, g);
@@ -149,7 +150,7 @@ export async function criarJogador(cena, sombras, camera, entrada, obstaculos, f
     j.recarga = j.intervalo; j.ultimoCombate = performance.now();
     an?.unico('ataque', 1.6);
     if (distancia) { som(magico ? 'magia' : 'flecha'); setTimeout(() => !j.morto && j.disparar(j.dirMira(), e => j.golpearAlvo(e)), 150); return; }
-    som('espada'); mundo.rastroArco?.(pivo.position, dir, classe.alcance);
+    som('espada'); if (Math.random() < 0.4) som(ficha.sexo === 'f' || ficha.genero === 'f' ? 'esforco_f' : 'esforco', 0.8); mundo.rastroArco?.(pivo.position, dir, classe.alcance);
     setTimeout(() => { if (!j.morto) j.noArco(j.dirMira(), classe.alcance + 0.3).slice(0, 4).forEach(e => j.golpearAlvo(e)); }, 120);
   }
 
