@@ -1,10 +1,10 @@
 // Menu inicial e criação de personagem (HTML). Continuar carrega o save; Novo jogo abre a criação.
-import { DADOS } from '../sistemas/dados.js?v=20261203101428';
-import { derivados } from '../sistemas/atributos.js?v=20261203101428';
-import { carregar } from '../sistemas/save.js?v=20261203101428';
-import { musica, som } from '../motor/audio.js?v=20261203101428';
-import { nomeClasse, descClasse } from '../sistemas/racas.js?v=20261203101428';
-import { musicaDaRaca } from './Vitrine.js?v=20261203101428';
+import { DADOS } from '../sistemas/dados.js?v=20261203101523';
+import { derivados } from '../sistemas/atributos.js?v=20261203101523';
+import { carregar } from '../sistemas/save.js?v=20261203101523';
+import { musica, som } from '../motor/audio.js?v=20261203101523';
+import { nomeClasse, descClasse } from '../sistemas/racas.js?v=20261203101523';
+import { musicaDaRaca } from './Vitrine.js?v=20261203101523';
 
 const DESCR = {
   humano: 'Versáteis e equilibrados.', silvano: 'Ágeis e ligados à magia da mata.', umbral: 'Velozes, nascidos na penumbra.', gigante: 'Fortes e duros como rocha.', anao: 'Baixos, largos e teimosos como a montanha.', feral: 'Ágeis e ferozes, meio fera.',

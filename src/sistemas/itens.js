@@ -1,6 +1,6 @@
 // Inventário, equipamento, consumíveis e sorteio de drops. Só regras; a tela fica em ui/paineis.js.
 // ficha.inventario: array de instâncias { id, qtd, refino, gemas } (null = vazio); ficha.equip: { slot: instância }.
-import { DADOS } from './dados.js?v=20261203101428';
+import { DADOS } from './dados.js?v=20261203101523';
 
 export const CAPACIDADE = 24;
 export const item = id => DADOS.itens[id];

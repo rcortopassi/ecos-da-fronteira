@@ -3,7 +3,7 @@ const ARQUIVOS = ['faccoes', 'racas', 'classes', 'mobs', 'mapas', 'dificuldade',
 const COM_ID = ['faccoes', 'racas', 'classes', 'mobs', 'itens', 'habilidades'];
 export const DADOS = {};
 export async function carregarDados() {
-  await Promise.all(ARQUIVOS.map(async n => { DADOS[n] = await (await fetch(`dados/${n}.json?v=20261203101428`)).json(); }));
+  await Promise.all(ARQUIVOS.map(async n => { DADOS[n] = await (await fetch(`dados/${n}.json?v=20261203101523`)).json(); }));
   for (const n of COM_ID) for (const [k, v] of Object.entries(DADOS[n])) if (!k.startsWith('_')) v.id = k;
   return DADOS;
 }

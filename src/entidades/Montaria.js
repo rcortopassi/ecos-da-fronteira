@@ -2,8 +2,8 @@
 // ("Horse", Henry S, CC-BY) e lobo com corrida ("Wolf with Animations", dennish2010, CC-BY-NC-SA).
 // O modelo é escalado pela altura medida e fica preso ao pivô do jogador; 'assento' é a altura do quadril do cavaleiro.
 const MODELOS = {
-  cavalo: { arquivo: 'modelos/cavalo.glb?v=20261203101428', altura: 2.3, assento: 1.92, parado: /1 Ilde$/, andar: /\|Walk$/, correr: /\|Gallop$/, nadar: /\|Swim$/, girar: 0 },
-  lobo: { arquivo: 'modelos/lobo.glb?v=20261203101428', altura: 1.55, assento: 1.4, recuo: -0.25, porOssos: true, girar: -Math.PI / 2, parado: /Idle$/, andar: /walk$/i, correr: /Run$/ },
+  cavalo: { arquivo: 'modelos/cavalo.glb?v=20261203101523', altura: 2.3, assento: 1.9, osso: /Spine_01/, parado: /1 Ilde$/, andar: /\|Walk$/, correr: /\|Gallop$/, nadar: /\|Swim$/, girar: 0 },
+  lobo: { arquivo: 'modelos/lobo.glb?v=20261203101523', altura: 1.55, assento: 1.4, recuo: -0.25, porOssos: true, osso: /Bauch_001/, girar: -Math.PI / 2, parado: /Idle$/, andar: /walk$/i, correr: /Run$/ },
 };
 const conts = new WeakMap();
 function carregar(cena, tipo) {
@@ -48,6 +48,9 @@ export function criarCorcel(cena, sombras, cor = [0.45, 0.3, 0.18], { lobo = fal
     raiz.scaling.scaleInPlace(k); [mn] = medir(); raiz.position.y -= mn; raiz.position.z += cfg.recuo || 0;
     anims = {};
     for (const g of inst.animationGroups) { g.stop(); for (const a of ['parado', 'andar', 'correr', 'nadar']) if (cfg[a]?.test(g.name)) anims[a] = g; }
+    // osso do dorso sob a sela: o cavaleiro sobe e desce com ele no galope
+    const osso = malhas.find(m => m.skeleton)?.skeleton.bones.find(b => cfg.osso.test(b.name))?.getTransformNode();
+    if (osso) corcel.alturaDorso = () => BABYLON.Vector3.TransformCoordinates(osso.getAbsolutePosition(), BABYLON.Matrix.Invert(no.getWorldMatrix())).y;
     corcel.pronto = true; tocar('parado', 1);
   }).catch(e => console.warn('montaria', e));
   function tocar(nome, vel) {

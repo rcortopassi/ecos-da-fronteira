@@ -1,6 +1,6 @@
 // Pet: Raposa de Brasa. Segue o jogador, morde o alvo que o jogador está atacando e,
 // enquanto está fora, o saque é recolhido num raio maior (ela busca).
-import { alturaEm } from '../motor/terreno.js?v=20261203101428';
+import { alturaEm } from '../motor/terreno.js?v=20261203101523';
 
 export function criarPet(cena, sombras, j) {
   const no = new BABYLON.TransformNode('pet', cena);
