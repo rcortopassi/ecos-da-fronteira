@@ -1,6 +1,6 @@
 // Polimento visual: céu em degradê, faíscas de impacto, rastro do golpe, tremor de câmera,
 // aura de arma refinada (+7), retículo de mira no chão.
-import { alturaEm } from './terreno.js?v=20261203100021';
+import { alturaEm } from './terreno.js?v=20261203101428';
 
 let texPonto;
 function pontoTex(cena) {

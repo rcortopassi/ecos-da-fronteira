@@ -1,5 +1,5 @@
 // Zona de guerra: definição dos soldados de cada facção, patentes por abates e bônus da patente.
-import { DADOS } from './dados.js?v=20261203100021';
+import { DADOS } from './dados.js?v=20261203101428';
 
 export function patenteDe(ficha) {
   const ps = DADOS.patentes, a = ficha.abates || 0;

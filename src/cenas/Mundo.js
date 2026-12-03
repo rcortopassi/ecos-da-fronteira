@@ -1,32 +1,32 @@
 // Mundo: monta o mapa atual (dados/mapas.json) com terreno, cenário, construções, NPCs, portais,
 // mobs, chefe, zona de guerra, saque, HUD e painéis. Troca de mapa recria a cena (main.js).
-import { criarCamera } from '../motor/camera.js?v=20261203100021';
-import { criarTerreno, configurarTerreno, espalharCenario, alturaEm, distCaminho, naAgua, naLavoura, paramsTerreno } from '../motor/terreno.js?v=20261203100021';
-import { posProcessamento, ceu, iluminacao, agua, vegetacao, ambiente } from '../motor/visual.js?v=20261203100021';
-import { criarBiblioteca, animador } from '../motor/modelos.js?v=20261203100021';
-import { criarBibliotecaMx } from '../motor/mixamo.js?v=20261203100021';
-import { criarCorcel } from '../entidades/Montaria.js?v=20261203100021';
-import { registrarAbate as missaoAbate, marcadorNpc } from '../sistemas/missoes.js?v=20261203100021';
-import { texPedra } from '../motor/texturas.js?v=20261203100021';
-import { criarCiclo, criarChuva } from '../motor/tempo.js?v=20261203100021';
-import { construirCenario } from '../motor/cenario.js?v=20261203100021';
-import { lerOpcoes, aplicarOpcoes } from '../motor/opcoes.js?v=20261203100021';
-import { criarPet } from '../entidades/Pet.js?v=20261203100021';
-import { coletar } from '../sistemas/profissoes.js?v=20261203100021';
-import { criarEntrada } from '../motor/entrada.js?v=20261203100021';
-import { faisca, rastroArco, criarTremor, criarAura, criarRetículo, criarPortal } from '../motor/efeitos.js?v=20261203100021';
-import { musica, som, definirOuvinte } from '../motor/audio.js?v=20261203100021';
-import { criarJogador } from '../entidades/Jogador.js?v=20261203100021';
-import { criarAlvo } from '../entidades/Alvo.js?v=20261203100021';
-import { criarMob } from '../entidades/Mob.js?v=20261203100021';
-import { criarSaque } from '../entidades/Saque.js?v=20261203100021';
-import { DADOS } from '../sistemas/dados.js?v=20261203100021';
-import { rolarDrop, adicionar, usar, indiceDe, item } from '../sistemas/itens.js?v=20261203100021';
-import { defSoldado, patenteDe, sortearTipo } from '../sistemas/guerra.js?v=20261203100021';
-import { salvar as salvarJogo, apagar as apagarSave } from '../sistemas/save.js?v=20261203100021';
-import { iniciarGui, textoFlutuante, rotulo } from '../ui/textoFlutuante.js?v=20261203100021';
-import { criarHud } from '../ui/hud.js?v=20261203100021';
-import { criarPaineis } from '../ui/paineis.js?v=20261203100021';
+import { criarCamera } from '../motor/camera.js?v=20261203101428';
+import { criarTerreno, configurarTerreno, espalharCenario, alturaEm, distCaminho, naAgua, naLavoura, paramsTerreno } from '../motor/terreno.js?v=20261203101428';
+import { posProcessamento, ceu, iluminacao, agua, vegetacao, ambiente } from '../motor/visual.js?v=20261203101428';
+import { criarBiblioteca, animador } from '../motor/modelos.js?v=20261203101428';
+import { criarBibliotecaMx } from '../motor/mixamo.js?v=20261203101428';
+import { criarCorcel } from '../entidades/Montaria.js?v=20261203101428';
+import { registrarAbate as missaoAbate, marcadorNpc } from '../sistemas/missoes.js?v=20261203101428';
+import { texPedra } from '../motor/texturas.js?v=20261203101428';
+import { criarCiclo, criarChuva } from '../motor/tempo.js?v=20261203101428';
+import { construirCenario } from '../motor/cenario.js?v=20261203101428';
+import { lerOpcoes, aplicarOpcoes } from '../motor/opcoes.js?v=20261203101428';
+import { criarPet } from '../entidades/Pet.js?v=20261203101428';
+import { coletar } from '../sistemas/profissoes.js?v=20261203101428';
+import { criarEntrada } from '../motor/entrada.js?v=20261203101428';
+import { faisca, rastroArco, criarTremor, criarAura, criarRetículo, criarPortal } from '../motor/efeitos.js?v=20261203101428';
+import { musica, som, definirOuvinte } from '../motor/audio.js?v=20261203101428';
+import { criarJogador } from '../entidades/Jogador.js?v=20261203101428';
+import { criarAlvo } from '../entidades/Alvo.js?v=20261203101428';
+import { criarMob } from '../entidades/Mob.js?v=20261203101428';
+import { criarSaque } from '../entidades/Saque.js?v=20261203101428';
+import { DADOS } from '../sistemas/dados.js?v=20261203101428';
+import { rolarDrop, adicionar, usar, indiceDe, item } from '../sistemas/itens.js?v=20261203101428';
+import { defSoldado, patenteDe, sortearTipo } from '../sistemas/guerra.js?v=20261203101428';
+import { salvar as salvarJogo, apagar as apagarSave } from '../sistemas/save.js?v=20261203101428';
+import { iniciarGui, textoFlutuante, rotulo } from '../ui/textoFlutuante.js?v=20261203101428';
+import { criarHud } from '../ui/hud.js?v=20261203101428';
+import { criarPaineis } from '../ui/paineis.js?v=20261203101428';
 
 export async function criarMundo(engine, canvas, estado, nav) {
   const mapaId = estado.mapa, M = DADOS.mapas[mapaId], ficha = estado.ficha;
@@ -287,22 +287,22 @@ export async function criarMundo(engine, canvas, estado, nav) {
     if (!montarias.length) { hud.aviso('Você não tem montaria (Dorin vende na vila)', 1500); return; }
     const mt = montarias[0].montaria;
     if (performance.now() - j.ultimoCombate < 3000) { hud.aviso('Não dá para montar em combate', 1500); return; }
-    corcel = criarCorcel(cena, sombras, mt.cor, { lobo: mt.lobo }); corcel.no.parent = j.pivo; j.montado = true; j.velMontaria = mt.vel; j.alturaSela = mt.lobo ? 0.95 : 1.0; montarPernas(!mt.lobo); som('portal');
+    corcel = criarCorcel(cena, sombras, mt.cor, { lobo: mt.lobo }); corcel.no.parent = j.pivo; j.montado = true; j.velMontaria = mt.vel; j.alturaSela = 1.0; montarPernas(true, corcel); som('portal');
   };
   mundo.desmontar = () => { if (!j.montado) return; corcel?.destruir(); corcel = null; j.montado = false; if (j.modelo) j.modelo.position.y = 0; montarPernas(false); };
   // a pose 'sentado' é de cadeira (coxas para a frente): no cavalo, abre as coxas para os lados e as inclina para baixo
   let obsPernas = null;
-  function montarPernas(ligar = true) {
+  function montarPernas(ligar = true, cc = null) {
     if (obsPernas) { cena.onAfterAnimationsObservable.remove(obsPernas); obsPernas = null; }
     if (!ligar || !j.modelo) return;
     const nos = j.modelo.getDescendants(false), acha = re => nos.find(n => re.test(n.name));
     const pernas = [[acha(/Left_?Up(per)?_?Leg$/i), -1], [acha(/Right_?Up(per)?_?Leg$/i), 1]].filter(([n]) => n);
     const quadril = acha(/hips$/i);
-    let ajustado = !quadril, quadros = 0;
+    let quadros = 0;
     obsPernas = cena.onAfterAnimationsObservable.add(() => {
-      // assento: põe o quadril ~1,74 m acima do chão (topo da sela), qualquer que seja o modelo
-      if (!ajustado && ++quadros > 3) { ajustado = true; const inv = BABYLON.Matrix.Invert(j.pivo.getWorldMatrix());
-        const y = BABYLON.Vector3.TransformCoordinates(quadril.getAbsolutePosition(), inv).y; j.alturaSela += 1.74 - y; }
+      // assento: põe o quadril na altura da sela da montaria, qualquer que seja o modelo do personagem
+      if (quadril && ++quadros > 2) { const inv = BABYLON.Matrix.Invert(j.pivo.getWorldMatrix()); // corrige aos poucos, a cada quadro
+        const y = BABYLON.Vector3.TransformCoordinates(quadril.getAbsolutePosition(), inv).y; j.alturaSela += ((cc?.assento ?? 1.74) - y) * (quadros < 10 ? 1 : 0.15); }
       const lado = j.pivo.getDirection(BABYLON.Axis.X), frente = j.pivo.getDirection(BABYLON.Axis.Z);
       for (const [n, s] of pernas) { n.rotate(lado, 0.75, BABYLON.Space.WORLD); n.rotate(frente, s * 0.55, BABYLON.Space.WORLD); }
     });
@@ -369,7 +369,7 @@ export async function criarMundo(engine, canvas, estado, nav) {
     if ((hudT += dt) > 0.1) { hudT = 0; hud.atualizar(); }
     cenario.atualizar(dt, j.pivo.position);
     if ((oclT += dt) > 0.1) { oclT = 0; ocluir(); for (const n of npcs) n.marca.text = marcadorNpc(ficha, n.id); }
-    if (corcel) { const p = j.pivo.position, v = ultimaPos ? Math.hypot(p.x - ultimaPos.x, p.z - ultimaPos.z) / Math.max(dt, 1e-3) : 0; corcel.animar(dt, v); ultimaPos = p.clone(); }
+    if (corcel) { const p = j.pivo.position, v = ultimaPos ? Math.hypot(p.x - ultimaPos.x, p.z - ultimaPos.z) / Math.max(dt, 1e-3) : 0; corcel.animar(dt, v, j.nadando); ultimaPos = p.clone(); }
     if ((salvarT += dt) > 30) { salvarT = 0; mundo.salvar(); }
     if ((pickT += dt) > 0.15) {
       pickT = 0;

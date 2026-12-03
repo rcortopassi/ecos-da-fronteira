@@ -1,6 +1,6 @@
 // Saco de saque no chão: aparece onde o mob morreu, é recolhido ao chegar perto, some após 60 s.
-import { alturaEm } from '../motor/terreno.js?v=20261203100021';
-import { rotulo } from '../ui/textoFlutuante.js?v=20261203100021';
+import { alturaEm } from '../motor/terreno.js?v=20261203101428';
+import { rotulo } from '../ui/textoFlutuante.js?v=20261203101428';
 
 export function criarSaque(cena, x, z, conteudo, sacos) {
   const m = BABYLON.MeshBuilder.CreateSphere('saque', { diameter: 0.5, segments: 8 }, cena);

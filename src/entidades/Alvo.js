@@ -1,6 +1,6 @@
 // Boneco de treino: recebe golpes, morre, renasce. Será base dos mobs na etapa 4.
-import { alturaEm } from '../motor/terreno.js?v=20261203100021';
-import { barraVida } from '../ui/textoFlutuante.js?v=20261203100021';
+import { alturaEm } from '../motor/terreno.js?v=20261203101428';
+import { barraVida } from '../ui/textoFlutuante.js?v=20261203101428';
 
 const STATS = { vidaMax: 300, ataque: 0, tipoDano: 'fisico', acerto: 12, esquiva: 0.05, critico: 0, multCritico: 1.5, defesa: 12, resistMagica: 8 };
 

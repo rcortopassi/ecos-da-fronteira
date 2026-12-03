@@ -23,7 +23,7 @@ def carimbar(texto):
     texto = re.sub(r"""((?:from|import)\s*\(?\s*['"])(\.{1,2}/[^'"]+?\.js)(['"])""", rf"\1\2?v={versao}\3", texto)
     # dados e modelos buscados por fetch
     texto = re.sub(r"(fetch\(`dados/\$\{n\}\.json)(`)", rf"\1?v={versao}\2", texto)
-    texto = re.sub(r"(fetch\('modelos/[^']+\.glb)(')", rf"\1?v={versao}\2", texto)
+    texto = re.sub(r"('modelos/[^']+\.glb)(')", rf"\1?v={versao}\2", texto)
     return texto
 
 
